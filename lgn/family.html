@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Center</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --surface-color: #f7f7f8;
+            --modal-bg: #ffffff;
+            --text-primary: #0d0d0d;
+            --text-secondary: #5d5d5d;
+            --border-color: #e5e5e5;
+            --input-bg: #ffffff;
+            --input-border: #d0d0d0;
+            --input-focus: #0d0d0d;
+            --btn-primary-bg: #111111;
+            --btn-primary-text: #ffffff;
+            --btn-primary-hover: #333333;
+            --btn-secondary-bg: #f0f0f0;
+            --btn-secondary-text: #111111;
+            --btn-danger-bg: #d93025;
+            --btn-danger-text: #ffffff;
+            --badge-on-bg: #e6f4ea;
+            --badge-on-text: #137333;
+            --badge-warn-bg: #fce8e6;
+            --badge-warn-text: #c5221f;
+            --badge-off-bg: #f1f3f4;
+            --badge-off-text: #5f6368;
+            --pill-bg: #f2f2f2;
+            --pill-border: #dedede;
+            --link-color: #0066cc;
+            --error-color: #d93025;
+            --success-color: #188038;
+            --overlay-bg: rgba(0, 0, 0, 0.55);
+        }
+
+        body.dark {
+            --bg-color: #000000;
+            --surface-color: #141414;
+            --modal-bg: #212121;
+            --text-primary: #ececec;
+            --text-secondary: #9b9b9b;
+            --border-color: #2f2f2f;
+            --input-bg: #212121;
+            --input-border: #424242;
+            --input-focus: #ffffff;
+            --btn-primary-bg: #ffffff;
+            --btn-primary-text: #0d0d0d;
+            --btn-primary-hover: #dcdcdc;
+            --btn-secondary-bg: #2f2f2f;
+            --btn-secondary-text: #ececec;
+            --btn-danger-bg: #e04338;
+            --btn-danger-text: #ffffff;
+            --badge-on-bg: #143620;
+            --badge-on-text: #81c995;
+            --badge-warn-bg: #401715;
+            --badge-warn-text: #f28b82;
+            --badge-off-bg: #262626;
+            --badge-off-text: #aaaaaa;
+            --pill-bg: #171717;
+            --pill-border: #323232;
+            --link-color: #4da3ff;
+            --error-color: #f28b82;
+            --success-color: #81c995;
+            --overlay-bg: rgba(0, 0, 0, 0.78);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .page-wrap {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 28px 20px 64px;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .back-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .back-link:hover { color: var(--text-primary); }
+
+        h1 { font-size: 28px; font-weight: 600; margin: 0 0 8px; }
+
+        .lead {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin: 0 0 26px;
+            line-height: 1.5;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title { font-size: 16px; font-weight: 600; margin: 0; }
+
+        .member-list { margin-bottom: 22px; }
+
+        .member-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 15px 6px;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .member-row.static { cursor: default; }
+        .member-row:not(.static):hover { background-color: var(--surface-color); }
+
+        .member-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .avatar-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            color: #ffffff;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .member-meta { min-width: 0; }
+
+        .member-name {
+            font-size: 15px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .member-sub {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .member-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .pill {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 12px;
+        }
+
+        .pill.active { background: var(--badge-on-bg); color: var(--badge-on-text); }
+        .pill.blocked { background: var(--badge-warn-bg); color: var(--badge-warn-text); }
+        .pill.neutral { background: var(--badge-off-bg); color: var(--badge-off-text); }
+
+        .empty-state {
+            padding: 20px 0;
+            font-size: 14px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .add-child-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--pill-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--pill-border);
+            padding: 11px 18px;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 24px;
+        }
+
+        .add-child-btn:hover { background: var(--surface-color); }
+
+        .kids-notice {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--overlay-bg);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.open { display: flex; }
+
+        .modal {
+            background: var(--modal-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 440px;
+            padding: 24px;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .modal-header h3 { margin: 0; font-size: 19px; font-weight: 600; }
+
+        .close-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 22px;
+            cursor: pointer;
+            padding: 4px 8px;
+            line-height: 1;
+        }
+
+        .close-btn:hover { color: var(--text-primary); }
+
+        .input-group { margin-bottom: 14px; }
+
+        .input-group label, .field-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .toggle-link {
+            color: var(--link-color);
+            cursor: pointer;
+            font-size: 13px;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .toggle-link:hover { text-decoration: underline; }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 15px;
+            border: 1px solid var(--input-border);
+            border-radius: 12px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        input:focus, select:focus { border-color: var(--input-focus); }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .helper-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.45;
+            margin: 0 0 14px;
+        }
+
+        .modal-status {
+            font-size: 13px;
+            min-height: 18px;
+            margin: 10px 0;
+            line-height: 1.4;
+        }
+
+        .modal-status.error { color: var(--error-color); }
+        .modal-status.success { color: var(--success-color); }
+
+        .modal-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 24px;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-primary { background: var(--btn-primary-bg); color: var(--btn-primary-text); }
+        .btn-primary:hover:not(:disabled) { background: var(--btn-primary-hover); }
+        .btn-secondary { background: var(--btn-secondary-bg); color: var(--btn-secondary-text); }
+        .btn-danger { background: var(--btn-danger-bg); color: var(--btn-danger-text); }
+
+        .divider {
+            border: 0;
+            border-top: 1px solid var(--border-color);
+            margin: 18px 0;
+        }
+
+        .danger-zone {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px;
+            margin-top: 12px;
+        }
+
+        .danger-zone h4 {
+            margin: 0 0 6px;
+            font-size: 14px;
+        }
+
+        /* Compromise Alert Popup */
+        .alert-modal {
+            border: 2px solid var(--btn-danger-bg);
+        }
+
+        .alert-banner {
+            background: var(--badge-warn-bg);
+            color: var(--badge-warn-text);
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            line-height: 1.45;
+        }
+
+        .alert-details {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .resend-wrap { text-align: right; margin-top: 6px; }
+        .auth-gate { text-align: center; padding: 60px 20px; }
+        .modal-step { display: none; }
+        .modal-step.active { display: block; }
+    </style>
+</head>
+<body>
+
+<div class="page-wrap" id="authGate" style="display: none;">
+    <div class="auth-gate">
+        <h1>Sign in required</h1>
+        <p class="lead">Please sign in to manage your Family &amp; Kids accounts.</p>
+        <button class="btn btn-primary" id="signInRedirectBtn">Sign in</button>
+    </div>
+</div>
+
+<div class="page-wrap" id="mainContent" style="display: none;">
+    <div class="top-bar">
+        <a class="back-link" id="backLink" href="4.html">&#8592; Back</a>
+        <span style="font-size: 13px; color: var(--text-secondary);" id="loggedInEmailLabel"></span>
+    </div>
+
+    <h1>Family Center</h1>
+    <p class="lead">Add family members, view or edit child details, block/unblock kids accounts, and receive instant security alerts.</p>
+
+    <div class="section-header">
+        <h2 class="section-title">Family members</h2>
+    </div>
+
+    <div class="member-list" id="memberList">
+        <div class="empty-state">Loading family members...</div>
+    </div>
+
+    <button class="add-child-btn" id="openAddChildBtn">+ Add child</button>
+    <div class="kids-notice" id="kidsNotice" style="display: none;">
+        Child profiles cannot add, edit, or block other family accounts.
+    </div>
+</div>
+
+<!-- MODAL 1: ADD CHILD (WITH OTP TO CHILD ACCOUNT) -->
+<div class="modal-overlay" id="addChildModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Add Child</h3>
+            <button class="close-btn" data-close="addChildModal">&times;</button>
+        </div>
+
+        <div class="modal-step active" id="addStepInput">
+            <div class="input-group">
+                <div class="field-label-row">
+                    <span id="addInputLabel">Child Email address</span>
+                    <button type="button" class="toggle-link" id="toggleAddModeBtn">Use phone</button>
+                </div>
+                <input type="email" id="childIdentifierInput" placeholder="child@email.com" autocomplete="off">
+            </div>
+
+            <div class="input-group">
+                <label>Relationship</label>
+                <select id="addRelationSelect">
+                    <option value="Son">Son</option>
+                    <option value="Daughter">Daughter</option>
+                    <option value="Child">Child</option>
+                </select>
+            </div>
+
+            <p class="helper-text">
+                We will send a 6-digit OTP to your child's email to link their account under your family controls.
+            </p>
+
+            <div class="modal-status" id="addStatusMsg"></div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" data-close="addChildModal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="sendAddOtpBtn">Send OTP</button>
+            </div>
+        </div>
+
+        <div class="modal-step" id="addStepOtp">
+            <p class="helper-text" id="addOtpPromptText">Enter the 6-digit OTP sent to the child account.</p>
+            <div class="input-group">
+                <label>6-Digit OTP</label>
+                <input type="text" id="addOtpInput" maxlength="6" placeholder="123456" autocomplete="off">
+                <div class="resend-wrap">
+                    <button type="button" class="toggle-link" id="resendAddOtpBtn">Resend OTP</button>
+                </div>
+            </div>
+
+            <div class="modal-status" id="addOtpStatusMsg"></div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" id="backAddStepBtn">Back</button>
+                <button type="button" class="btn btn-primary" id="verifyAddOtpBtn">Verify &amp; Add</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 2: SEE & CHANGE CHILD DETAILS + BLOCK/UNBLOCK + REMOVE -->
+<div class="modal-overlay" id="manageChildModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="manageChildTitle">Child Details</h3>
+            <button class="close-btn" data-close="manageChildModal">&times;</button>
+        </div>
+
+        <!-- View & Edit Details Step -->
+        <div class="modal-step active" id="manageStepDetails">
+            <div class="input-group">
+                <label>Account Email</label>
+                <input type="text" id="editChildEmail" disabled>
+            </div>
+
+            <div class="two-col">
+                <div class="input-group">
+                    <label>First Name</label>
+                    <input type="text" id="editChildFirstName" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label>Last Name</label>
+                    <input type="text" id="editChildLastName" autocomplete="off">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Relationship</label>
+                <select id="editChildRelation">
+                    <option value="Son">Son</option>
+                    <option value="Daughter">Daughter</option>
+                    <option value="Child">Child</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="text" id="editChildPhone" placeholder="+919876543210" autocomplete="off">
+            </div>
+
+            <div class="input-group">
+                <label>Recovery Email</label>
+                <input type="email" id="editChildRecEmail" placeholder="recovery@email.com" autocomplete="off">
+            </div>
+
+            <div class="modal-status" id="manageDetailsMsg"></div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" data-close="manageChildModal">Close</button>
+                <button type="button" class="btn btn-primary" id="saveChildDetailsBtn">Save Details</button>
+            </div>
+
+            <hr class="divider">
+
+            <!-- Block / Unblock Control -->
+            <div class="danger-zone">
+                <h4>Account Access Control</h4>
+                <p class="helper-text" id="blockStatusDesc" style="margin-bottom: 10px;">
+                    Blocking prevents sign-in on all devices and alerts you immediately if anyone tries to log in.
+                </p>
+                <div class="btn-row" style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <button type="button" class="btn btn-danger" id="toggleBlockChildBtn">Block Kids Account</button>
+                    <button type="button" class="btn btn-secondary" id="openChildPassResetBtn">Change Password</button>
+                    <button type="button" class="btn btn-secondary" id="startRemoveChildBtn">Remove Child</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Change Child Password Step -->
+        <div class="modal-step" id="manageStepPassword">
+            <p class="helper-text" id="childPassDesc">Set a new password for your child's account and invalidate existing tokens.</p>
+            <div class="input-group">
+                <label>New Password</label>
+                <input type="password" id="childNewPassInput">
+            </div>
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" id="childConfirmPassInput">
+            </div>
+            <div class="modal-status" id="childPassMsg"></div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" id="backFromPassBtn">Back</button>
+                <button type="button" class="btn btn-primary" id="saveChildPassBtn">Update Password</button>
+            </div>
+        </div>
+
+        <!-- Remove Child OTP Step -->
+        <div class="modal-step" id="manageStepRemoveOtp">
+            <p class="helper-text" id="removeOtpPromptText">Enter the 6-digit OTP sent to your child's email to unlink their account.</p>
+            <div class="input-group">
+                <label>6-Digit OTP</label>
+                <input type="text" id="removeOtpInput" maxlength="6" autocomplete="off">
+                <div class="resend-wrap">
+                    <button type="button" class="toggle-link" id="resendRemoveOtpBtn">Resend OTP</button>
+                </div>
+            </div>
+            <div class="modal-status" id="removeOtpMsg"></div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" id="backFromRemoveBtn">Back</button>
+                <button type="button" class="btn btn-danger" id="verifyRemoveOtpBtn">Verify &amp; Remove</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 3: COMPROMISED ACCOUNT POP-UP -->
+<div class="modal-overlay" id="compromisedModal">
+    <div class="modal alert-modal">
+        <div class="modal-header">
+            <h3 style="color: var(--error-color);">Security Alert</h3>
+            <button class="close-btn" id="dismissCompromiseX">&times;</button>
+        </div>
+
+        <div class="alert-banner" id="compromisedHeadline">
+            Your Son/Daughter Account is compromised
+        </div>
+
+        <p class="helper-text" id="compromisedMessage">
+            A sudden login activity came into record on your child's account which is currently blocked.
+        </p>
+
+        <div class="alert-details" id="compromisedDetailsBox"></div>
+
+        <div class="modal-status" id="compromisedStatusMsg"></div>
+
+        <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="keepBlockedDismissBtn">Keep Blocked &amp; Dismiss</button>
+            <button type="button" class="btn btn-danger" id="secureCompromisedBtn">Change Child Password</button>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+    import {
+        getFirestore,
+        collection,
+        getDocs,
+        query,
+        where,
+        updateDoc,
+        doc,
+        deleteField,
+        addDoc,
+        onSnapshot,
+        serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+    // 1. Primary DB (UARM)
+    const firebaseConfig = {
+        apiKey: "AIzaSyDPm2za3Ho0Hd8Henuhq0KxAHyUQh-Hi-U",
+        authDomain: "question-metabase.firebaseapp.com",
+        databaseURL: "https://question-metabase-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "question-metabase",
+        storageBucket: "question-metabase.firebasestorage.app",
+        messagingSenderId: "770698198753",
+        appId: "1:770698198753:web:59ae49d78b6013bab5c1a0"
+    };
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // 2. Secondary DB (cloud-computer-4891a for Email)
+    const mailFirebaseConfig = {
+        apiKey: "AIzaSyAo8Uzs4XZHDHTSTfgx59w5h5NlYuGC8s0",
+        authDomain: "cloud-computer-4891a.firebaseapp.com",
+        projectId: "cloud-computer-4891a",
+        storageBucket: "cloud-computer-4891a.firebasestorage.app",
+        messagingSenderId: "744203234287",
+        appId: "1:744203234287:web:81d943ae9b75fd77dce41a",
+        measurementId: "G-QE17C33TMN"
+    };
+    const mailApp = initializeApp(mailFirebaseConfig, "mailApp");
+    const mailDb = getFirestore(mailApp);
+
+    /* ================= URL PARAMS & THEME ================= */
+    const urlParams = new URLSearchParams(window.location.search);
+    const lotusParam = urlParams.get('lotus') || urlParams.get('Lotus') || '';
+    const continueUrl = urlParams.get('continue') || '4.html';
+    const theme = urlParams.get('theme') ? urlParams.get('theme').toLowerCase() : null;
+
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    function applyTheme() {
+        if (theme === "dark" || theme === "d") {
+            document.body.classList.add("dark");
+            return;
+        }
+        if (theme === "light" || theme === "l") {
+            document.body.classList.remove("dark");
+            return;
+        }
+        if (mediaQuery.matches) {
+            document.body.classList.add("dark");
+        } else {
+            document.body.classList.remove("dark");
+        }
+    }
+    applyTheme();
+    mediaQuery.addEventListener("change", () => { if (!theme) applyTheme(); });
+
+    document.getElementById('backLink').href = continueUrl;
+    document.getElementById('signInRedirectBtn').addEventListener('click', () => {
+        let target = `1.html?continue=${encodeURIComponent(window.location.href)}`;
+        if (theme) target += `&theme=${theme}`;
+        window.location.href = target;
+    });
+
+    /* ================= STATE ================= */
+    let currentUserDocId = null;
+    let currentUserData = null;
+    let guardianData = null;
+    let linkedChildren = []; // [{ id, data }]
+    let childrenUnsub = null;
+
+    let addInputMode = 'email';
+    let pendingAddChild = null;
+    let addOtp = '';
+    let addOtpExpiresAt = 0;
+
+    let activeManagedChild = null; // { id, data }
+    let removeOtp = '';
+    let removeOtpExpiresAt = 0;
+
+    let activeCompromisedChild = null; // { id, data }
+
+    /* ================= HELPERS ================= */
+    const avatarColors = ['#0066cc', '#d97706', '#059669', '#7c3aed', '#db2777', '#2563eb'];
+
+    function isKidsAccount(userData) {
+        if (!userData) return false;
+        return userData["Type"] === "kids" ||
+               userData["Family"] === "commited" ||
+               userData["Family"] === "commit" ||
+               Boolean(userData["Guardian"] || userData["guardian"]);
+    }
+
+    function getFullName(data) {
+        const full = `${data["First Name"] || ''} ${data["Last Name"] || ''}`.trim();
+        return full || data["Email"] || 'User';
+    }
+
+    function getInitials(data) {
+        const f = (data["First Name"] || '').trim();
+        const l = (data["Last Name"] || '').trim();
+        if (f && l) return (f[0] + l[0]).toUpperCase();
+        if (f) return f[0].toUpperCase();
+        return ((data["Email"] || 'U')[0] || 'U').toUpperCase();
+    }
+
+    function getColorForString(str) {
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) hash = str.charCodeAt(i) + ((hash << 5) - hash);
+        return avatarColors[Math.abs(hash) % avatarColors.length];
+    }
+
+    function setModalStatus(elId, msg, type = '') {
+        const el = document.getElementById(elId);
+        el.textContent = msg;
+        el.className = 'modal-status' + (type ? ` ${type}` : '');
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+
+    function normalizePhone(val) { return (val || '').replace(/[\s\-()]/g, '').trim(); }
+    function normalizeEmail(val) { return (val || '').trim().toLowerCase(); }
+    function generateNewLotus() {
+        return Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+    }
+
+    async function sendChildOtpEmail(childData, actionLabel) {
+        const otp = Math.floor(100000 + Math.random() * 900000).toString();
+        const childEmail = childData["Email"];
+        const childFirst = childData["First Name"] || "User";
+        const parentName = getFullName(currentUserData);
+        const parentEmail = currentUserData["Email"] || "";
+
+        await addDoc(collection(mailDb, "Email"), {
+            subject: "Family Center Verification OTP",
+            body: `Hello ${childFirst},\n\n${parentName} (${parentEmail}) requested to ${actionLabel} in Family Center.\n\nYour verification OTP is: ${otp}\n\nValid for 10 minutes.`,
+            from: "systemplx.mail",
+            to: childEmail,
+            timestamp: serverTimestamp()
+        });
+        return otp;
+    }
+
+    /* ================= INIT & REALTIME WATCHER ================= */
+    async function initPage() {
+        let storedUser = null;
+        try {
+            if (localStorage.getItem('active_user')) {
+                storedUser = JSON.parse(localStorage.getItem('active_user'));
+            }
+        } catch (e) { /* ignore */ }
+
+        try {
+            let snap = null;
+            if (lotusParam) {
+                snap = await getDocs(query(collection(db, "UARM"), where("Lotus", "==", lotusParam)));
+            } else if (storedUser && storedUser["Email"]) {
+                snap = await getDocs(query(collection(db, "UARM"), where("Email", "==", storedUser["Email"])));
+            }
+
+            if (!snap || snap.empty) {
+                document.getElementById('authGate').style.display = 'block';
+                return;
+            }
+
+            currentUserDocId = snap.docs[0].id;
+            currentUserData = snap.docs[0].data();
+            localStorage.setItem('active_user', JSON.stringify(currentUserData));
+
+            document.getElementById('loggedInEmailLabel').textContent = currentUserData["Email"] || "";
+
+            const isKids = isKidsAccount(currentUserData);
+            document.getElementById('openAddChildBtn').style.display = isKids ? 'none' : 'inline-flex';
+            document.getElementById('kidsNotice').style.display = isKids ? 'block' : 'none';
+
+            document.getElementById('mainContent').style.display = 'block';
+
+            const myGuardianEmail = currentUserData["Guardian"] || currentUserData["guardian"] || "";
+            if (myGuardianEmail) {
+                const gSnap = await getDocs(query(collection(db, "UARM"), where("Email", "==", myGuardianEmail)));
+                guardianData = !gSnap.empty ? gSnap.docs[0].data() : { "Email": myGuardianEmail };
+            }
+
+            if (isKids) {
+                renderMemberList(guardianData, [], true);
+            } else {
+                subscribeToChildren();
+            }
+        } catch (err) {
+            console.error("Init error:", err);
+            document.getElementById('authGate').style.display = 'block';
+        }
+    }
+
+    function subscribeToChildren() {
+        const myEmail = currentUserData["Email"] || "";
+        if (!myEmail) return;
+
+        if (childrenUnsub) childrenUnsub();
+
+        const q = query(collection(db, "UARM"), where("Guardian", "==", myEmail));
+        childrenUnsub = onSnapshot(q, (snap) => {
+            const list = [];
+            snap.forEach(d => list.push({ id: d.id, data: d.data() }));
+            linkedChildren = list;
+
+            renderMemberList(guardianData, linkedChildren, false);
+            checkCompromisedAlerts(linkedChildren);
+        }, (err) => {
+            console.error("Children listener error:", err);
+        });
+    }
+
+    function createAvatarHtml(data) {
+        const pic = data["Profile_Picture"] || data["Profile Picture"];
+        const name = getFullName(data);
+        if (pic) {
+            return `<div class="avatar-circle"><img src="${pic}" alt="${name}"></div>`;
+        }
+        return `<div class="avatar-circle" style="background:${getColorForString(data["Email"] || name)};">${getInitials(data)}</div>`;
+    }
+
+    function renderMemberList(guardian, children, isKids) {
+        const listEl = document.getElementById('memberList');
+        listEl.innerHTML = '';
+
+        if (guardian) {
+            const row = document.createElement('div');
+            row.className = 'member-row static';
+            row.innerHTML = `
+                <div class="member-left">
+                    ${createAvatarHtml(guardian)}
+                    <div class="member-meta">
+                        <div class="member-name">${getFullName(guardian)}</div>
+                        <div class="member-sub">${guardian["Email"] || ""}</div>
+                    </div>
+                </div>
+                <div class="member-right"><span class="pill neutral">Parent</span></div>
+            `;
+            listEl.appendChild(row);
+        }
+
+        const selfRow = document.createElement('div');
+        selfRow.className = 'member-row static';
+        selfRow.innerHTML = `
+            <div class="member-left">
+                ${createAvatarHtml(currentUserData)}
+                <div class="member-meta">
+                    <div class="member-name">${getFullName(currentUserData)} (You)</div>
+                    <div class="member-sub">${currentUserData["Email"] || ""}</div>
+                </div>
+            </div>
+            <div class="member-right"><span class="pill neutral">${isKids ? 'Child' : 'Parent'}</span></div>
+        `;
+        listEl.appendChild(selfRow);
+
+        if (!isKids) {
+            children.forEach(child => {
+                const d = child.data;
+                const isBlocked = Boolean(d["Blocked"]) || d["Account_Status"] === "blocked";
+                const alertActive = d["Compromised_Alert"] && d["Compromised_Alert"].active && !d["Compromised_Alert"].dismissed;
+                const relation = d["Relation"] || 'Child';
+
+                const row = document.createElement('div');
+                row.className = 'member-row';
+                row.innerHTML = `
+                    <div class="member-left">
+                        ${createAvatarHtml(d)}
+                        <div class="member-meta">
+                            <div class="member-name">
+                                <span>${getFullName(d)}</span>
+                                <span class="pill neutral">${relation}</span>
+                                ${alertActive ? '<span class="pill blocked">Compromised!</span>' : ''}
+                            </div>
+                            <div class="member-sub">${d["Email"] || ""}${d["Phone Number"] ? ' · ' + d["Phone Number"] : ''}</div>
+                        </div>
+                    </div>
+                    <div class="member-right">
+                        <span class="pill ${isBlocked ? 'blocked' : 'active'}">${isBlocked ? 'Blocked' : 'Active'}</span>
+                        <span>&#8250;</span>
+                    </div>
+                `;
+                row.addEventListener('click', () => openManageChildModal(child));
+                listEl.appendChild(row);
+            });
+
+            if (children.length === 0) {
+                const note = document.createElement('div');
+                note.className = 'empty-state';
+                note.textContent = 'No child accounts linked yet.';
+                listEl.appendChild(note);
+            }
+        }
+    }
+
+    /* ================= COMPROMISED ACCOUNT POP-UP ================= */
+    function checkCompromisedAlerts(children) {
+        const flagged = children.find(c => {
+            const alert = c.data["Compromised_Alert"];
+            const isBlocked = Boolean(c.data["Blocked"]) || c.data["Account_Status"] === "blocked";
+            return isBlocked && alert && alert.active && !alert.dismissed;
+        });
+
+        if (!flagged) return;
+        activeCompromisedChild = flagged;
+
+        const d = flagged.data;
+        const alert = d["Compromised_Alert"];
+        const name = d["First Name"] || getFullName(d);
+        const rel = (d["Relation"] === "Son" || d["Relation"] === "Daughter") ? d["Relation"] : "Son/Daughter";
+
+        document.getElementById('compromisedHeadline').textContent =
+            `Your ${rel} '${name}' Account is compromised`;
+        document.getElementById('compromisedMessage').textContent =
+            `Your ${rel} '${name}' Account is compromised — a sudden activity came into record with your account which is blocked.`;
+
+        const when = alert.detectedAt ? new Date(alert.detectedAt).toLocaleString() : 'Just now';
+        document.getElementById('compromisedDetailsBox').innerHTML = `
+            <strong>Account:</strong> ${d["Email"] || ""}<br>
+            <strong>Device:</strong> ${alert.device || "Unknown Device"}<br>
+            <strong>Location:</strong> ${alert.location || "Unknown"}<br>
+            <strong>Method Tried:</strong> ${alert.method || "Password"}<br>
+            <strong>Time:</strong> ${when}
+        `;
+        setModalStatus('compromisedStatusMsg', '');
+        openModal('compromisedModal');
+    }
+
+    async function dismissCompromiseAlert() {
+        if (!activeCompromisedChild) {
+            closeModal('compromisedModal');
+            return;
+        }
+        try {
+            const currentAlert = activeCompromisedChild.data["Compromised_Alert"] || {};
+            await updateDoc(doc(db, "UARM", activeCompromisedChild.id), {
+                "Compromised_Alert": { ...currentAlert, dismissed: true }
+            });
+            closeModal('compromisedModal');
+        } catch (err) {
+            console.error(err);
+            setModalStatus('compromisedStatusMsg', 'Failed to dismiss alert.', 'error');
+        }
+    }
+
+    document.getElementById('dismissCompromiseX').addEventListener('click', dismissCompromiseAlert);
+    document.getElementById('keepBlockedDismissBtn').addEventListener('click', dismissCompromiseAlert);
+
+    document.getElementById('secureCompromisedBtn').addEventListener('click', async () => {
+        if (!activeCompromisedChild) return;
+        const child = activeCompromisedChild;
+        await dismissCompromiseAlert();
+        openManageChildModal(child);
+        showManageStep('manageStepPassword');
+    });
+
+    /* ================= ADD CHILD FLOW ================= */
+    function showAddStep(stepId) {
+        document.querySelectorAll('#addChildModal .modal-step').forEach(s => s.classList.remove('active'));
+        document.getElementById(stepId).classList.add('active');
+    }
+
+    document.getElementById('openAddChildBtn').addEventListener('click', () => {
+        if (isKidsAccount(currentUserData)) return;
+        addInputMode = 'email';
+        pendingAddChild = null;
+        addOtp = '';
+        document.getElementById('addInputLabel').textContent = 'Child Email address';
+        document.getElementById('toggleAddModeBtn').textContent = 'Use phone';
+        const inp = document.getElementById('childIdentifierInput');
+        inp.type = 'email';
+        inp.placeholder = 'child@email.com';
+        inp.value = '';
+        document.getElementById('addRelationSelect').value = 'Son';
+        document.getElementById('addOtpInput').value = '';
+        setModalStatus('addStatusMsg', '');
+        setModalStatus('addOtpStatusMsg', '');
+        showAddStep('addStepInput');
+        openModal('addChildModal');
+    });
+
+    document.getElementById('toggleAddModeBtn').addEventListener('click', () => {
+        const inp = document.getElementById('childIdentifierInput');
+        inp.value = '';
+        setModalStatus('addStatusMsg', '');
+        if (addInputMode === 'email') {
+            addInputMode = 'phone';
+            document.getElementById('addInputLabel').textContent = 'Child Phone number';
+            document.getElementById('toggleAddModeBtn').textContent = 'Use email';
+            inp.type = 'text';
+            inp.placeholder = '+919876543210';
+        } else {
+            addInputMode = 'email';
+            document.getElementById('addInputLabel').textContent = 'Child Email address';
+            document.getElementById('toggleAddModeBtn').textContent = 'Use phone';
+            inp.type = 'email';
+            inp.placeholder = 'child@email.com';
+        }
+    });
+
+    async function findChildAccount(rawVal) {
+        if (addInputMode === 'email') {
+            const variants = Array.from(new Set([rawVal.trim(), normalizeEmail(rawVal)]));
+            for (const em of variants) {
+                const snap = await getDocs(query(collection(db, "UARM"), where("Email", "==", em)));
+                if (!snap.empty) return { id: snap.docs[0].id, data: snap.docs[0].data() };
+            }
+            return null;
+        }
+        const variants = Array.from(new Set([rawVal.trim(), normalizePhone(rawVal)]));
+        for (const field of ["Phone Number", "Phone_Number"]) {
+            for (const ph of variants) {
+                const snap = await getDocs(query(collection(db, "UARM"), where(field, "==", ph)));
+                if (!snap.empty) return { id: snap.docs[0].id, data: snap.docs[0].data() };
+            }
+        }
+        return null;
+    }
+
+    document.getElementById('sendAddOtpBtn').addEventListener('click', async () => {
+        if (isKidsAccount(currentUserData)) return;
+        const val = document.getElementById('childIdentifierInput').value.trim();
+        if (!val) return setModalStatus('addStatusMsg', `Please enter child's ${addInputMode}.`, 'error');
+
+        const btn = document.getElementById('sendAddOtpBtn');
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        setModalStatus('addStatusMsg', '');
+
+        try {
+            const found = await findChildAccount(val);
+            if (!found) return setModalStatus('addStatusMsg', `No account found with that ${addInputMode}.`, 'error');
+
+            const childEmail = found.data["Email"] || "";
+            const myEmail = currentUserData["Email"] || "";
+
+            if (normalizeEmail(childEmail) === normalizeEmail(myEmail)) {
+                return setModalStatus('addStatusMsg', 'You cannot add your own account as a child.', 'error');
+            }
+            const existingGuardian = found.data["Guardian"] || found.data["guardian"] || "";
+            if (existingGuardian) {
+                return setModalStatus('addStatusMsg',
+                    normalizeEmail(existingGuardian) === normalizeEmail(myEmail)
+                        ? 'This child is already in your family.'
+                        : 'This account is already linked to another guardian.',
+                    'error'
+                );
+            }
+            if (!childEmail) return setModalStatus('addStatusMsg', 'Child account has no email for OTP.', 'error');
+
+            pendingAddChild = found;
+            addOtp = await sendChildOtpEmail(found.data, 'link this account to your Family Center');
+            addOtpExpiresAt = Date.now() + 10 * 60 * 1000;
+
+            document.getElementById('addOtpPromptText').textContent = `Enter the 6-digit OTP sent to ${childEmail}.`;
+            document.getElementById('addOtpInput').value = '';
+            setModalStatus('addOtpStatusMsg', 'OTP sent!', 'success');
+            showAddStep('addStepOtp');
+        } catch (err) {
+            console.error(err);
+            setModalStatus('addStatusMsg', 'Failed to send OTP.', 'error');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Send OTP';
+        }
+    });
+
+    document.getElementById('backAddStepBtn').addEventListener('click', () => showAddStep('addStepInput'));
+
+    document.getElementById('resendAddOtpBtn').addEventListener('click', async () => {
+        if (!pendingAddChild) return;
+        try {
+            addOtp = await sendChildOtpEmail(pendingAddChild.data, 'link this account to your Family Center');
+            addOtpExpiresAt = Date.now() + 10 * 60 * 1000;
+            setModalStatus('addOtpStatusMsg', 'New OTP sent!', 'success');
+        } catch (e) {
+            setModalStatus('addOtpStatusMsg', 'Failed to resend OTP.', 'error');
+        }
+    });
+
+    document.getElementById('verifyAddOtpBtn').addEventListener('click', async () => {
+        if (isKidsAccount(currentUserData) || !pendingAddChild) return;
+        const code = document.getElementById('addOtpInput').value.trim();
+        if (!code) return setModalStatus('addOtpStatusMsg', 'Enter the 6-digit OTP.', 'error');
+        if (Date.now() > addOtpExpiresAt) return setModalStatus('addOtpStatusMsg', 'OTP expired.', 'error');
+        if (code !== addOtp) return setModalStatus('addOtpStatusMsg', 'Incorrect OTP.', 'error');
+
+        const btn = document.getElementById('verifyAddOtpBtn');
+        btn.disabled = true;
+
+        try {
+            const relation = document.getElementById('addRelationSelect').value;
+            await updateDoc(doc(db, "UARM", pendingAddChild.id), {
+                "Guardian": currentUserData["Email"],
+                "Type": "kids",
+                "Family": "commited",
+                "Relation": relation,
+                "Blocked": false,
+                "Account_Status": "active"
+            });
+            closeModal('addChildModal');
+        } catch (err) {
+            console.error(err);
+            setModalStatus('addOtpStatusMsg', 'Failed to add child.', 'error');
+        } finally {
+            btn.disabled = false;
+        }
+    });
+
+    /* ================= MANAGE CHILD DETAILS + BLOCK/UNBLOCK + PASSWORD + REMOVE ================= */
+    function showManageStep(stepId) {
+        document.querySelectorAll('#manageChildModal .modal-step').forEach(s => s.classList.remove('active'));
+        document.getElementById(stepId).classList.add('active');
+    }
+
+    function openManageChildModal(child) {
+        if (isKidsAccount(currentUserData)) return;
+        activeManagedChild = child;
+        const d = child.data;
+        const isBlocked = Boolean(d["Blocked"]) || d["Account_Status"] === "blocked";
+
+        document.getElementById('manageChildTitle').textContent = getFullName(d);
+        document.getElementById('editChildEmail').value = d["Email"] || '';
+        document.getElementById('editChildFirstName').value = d["First Name"] || '';
+        document.getElementById('editChildLastName').value = d["Last Name"] || '';
+        document.getElementById('editChildRelation').value = d["Relation"] || 'Child';
+        document.getElementById('editChildPhone').value = d["Phone Number"] || '';
+        document.getElementById('editChildRecEmail').value = d["Recovery_Email"] || d["Recovery Email"] || '';
+
+        const blockBtn = document.getElementById('toggleBlockChildBtn');
+        if (isBlocked) {
+            blockBtn.textContent = 'Unblock Kids Account';
+            blockBtn.className = 'btn btn-primary';
+            document.getElementById('blockStatusDesc').textContent =
+                'This account is currently BLOCKED. Unblocking will allow sign-in again.';
+        } else {
+            blockBtn.textContent = 'Block Kids Account';
+            blockBtn.className = 'btn btn-danger';
+            document.getElementById('blockStatusDesc').textContent =
+                'Blocking prevents sign-in on all devices and triggers a compromised alert if anyone tries to log in.';
+        }
+
+        setModalStatus('manageDetailsMsg', '');
+        setModalStatus('childPassMsg', '');
+        setModalStatus('removeOtpMsg', '');
+        showManageStep('manageStepDetails');
+        openModal('manageChildModal');
+    }
+
+    document.getElementById('saveChildDetailsBtn').addEventListener('click', async () => {
+        if (!activeManagedChild || isKidsAccount(currentUserData)) return;
+        const first = document.getElementById('editChildFirstName').value.trim();
+        const last = document.getElementById('editChildLastName').value.trim();
+        const relation = document.getElementById('editChildRelation').value;
+        const phone = document.getElementById('editChildPhone').value.trim();
+        const recEmail = document.getElementById('editChildRecEmail').value.trim();
+
+        const btn = document.getElementById('saveChildDetailsBtn');
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+
+        try {
+            const updates = {
+                "First Name": first,
+                "Last Name": last,
+                "Relation": relation,
+                "Phone Number": phone ? normalizePhone(phone) : deleteField(),
+                "Recovery_Email": recEmail || deleteField(),
+                "Recovery Email": recEmail || deleteField()
+            };
+            await updateDoc(doc(db, "UARM", activeManagedChild.id), updates);
+            setModalStatus('manageDetailsMsg', 'Child details updated!', 'success');
+        } catch (err) {
+            console.error(err);
+            setModalStatus('manageDetailsMsg', 'Failed to save changes.', 'error');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Save Details';
+        }
+    });
+
+    document.getElementById('toggleBlockChildBtn').addEventListener('click', async () => {
+        if (!activeManagedChild || isKidsAccount(currentUserData)) return;
+        const d = activeManagedChild.data;
+        const currentlyBlocked = Boolean(d["Blocked"]) || d["Account_Status"] === "blocked";
+        const newBlockedState = !currentlyBlocked;
+
+        const btn = document.getElementById('toggleBlockChildBtn');
+        btn.disabled = true;
+
+        try {
+            const payload = {
+                "Blocked": newBlockedState,
+                "Account_Status": newBlockedState ? "blocked" : "active",
+                "Blocked_At": newBlockedState ? new Date().toISOString() : deleteField()
+            };
+            if (!newBlockedState) {
+                payload["Compromised_Alert"] = deleteField();
+            }
+            await updateDoc(doc(db, "UARM", activeManagedChild.id), payload);
+
+            // Refresh modal UI
+            activeManagedChild.data["Blocked"] = newBlockedState;
+            activeManagedChild.data["Account_Status"] = newBlockedState ? "blocked" : "active";
+            openManageChildModal(activeManagedChild);
+            setModalStatus('manageDetailsMsg',
+                newBlockedState ? 'Kids account has been blocked.' : 'Kids account has been unblocked.',
+                'success'
+            );
+        } catch (err) {
+            console.error(err);
+            setModalStatus('manageDetailsMsg', 'Failed to update block status.', 'error');
+        } finally {
+            btn.disabled = false;
+        }
+    });
+
+    /* Change Child Password */
+    document.getElementById('openChildPassResetBtn').addEventListener('click', () => {
+        document.getElementById('childNewPassInput').value = '';
+        document.getElementById('childConfirmPassInput').value = '';
+        setModalStatus('childPassMsg', '');
+        showManageStep('manageStepPassword');
+    });
+    document.getElementById('backFromPassBtn').addEventListener('click', () => showManageStep('manageStepDetails'));
+
+    document.getElementById('saveChildPassBtn').addEventListener('click', async () => {
+        if (!activeManagedChild) return;
+        const np = document.getElementById('childNewPassInput').value;
+        const cp = document.getElementById('childConfirmPassInput').value;
+        if (!np || !cp) return setModalStatus('childPassMsg', 'Enter and confirm password.', 'error');
+        if (np !== cp) return setModalStatus('childPassMsg', 'Passwords do not match.', 'error');
+
+        const btn = document.getElementById('saveChildPassBtn');
+        btn.disabled = true;
+        try {
+            await updateDoc(doc(db, "UARM", activeManagedChild.id), {
+                "Password": np,
+                "Lotus": generateNewLotus()
+            });
+            showManageStep('manageStepDetails');
+            setModalStatus('manageDetailsMsg', 'Child password updated and sessions rotated!', 'success');
+        } catch (err) {
+            console.error(err);
+            setModalStatus('childPassMsg', 'Failed to update password.', 'error');
+        } finally {
+            btn.disabled = false;
+        }
+    });
+
+    /* Remove Child (OTP) */
+    document.getElementById('startRemoveChildBtn').addEventListener('click', async () => {
+        if (!activeManagedChild) return;
+        const childEmail = activeManagedChild.data["Email"] || "";
+        if (!childEmail) return setModalStatus('manageDetailsMsg', 'Child has no email for OTP.', 'error');
+
+        setModalStatus('manageDetailsMsg', 'Sending OTP to child account...', '');
+        try {
+            removeOtp = await sendChildOtpEmail(activeManagedChild.data, 'remove this account from Family Center');
+            removeOtpExpiresAt = Date.now() + 10 * 60 * 1000;
+            document.getElementById('removeOtpPromptText').textContent = `Enter the 6-digit OTP sent to ${childEmail}.`;
+            document.getElementById('removeOtpInput').value = '';
+            setModalStatus('removeOtpMsg', 'OTP sent!', 'success');
+            showManageStep('manageStepRemoveOtp');
+        } catch (e) {
+            setModalStatus('manageDetailsMsg', 'Failed to send OTP.', 'error');
+        }
+    });
+
+    document.getElementById('backFromRemoveBtn').addEventListener('click', () => showManageStep('manageStepDetails'));
+
+    document.getElementById('resendRemoveOtpBtn').addEventListener('click', async () => {
+        if (!activeManagedChild) return;
+        try {
+            removeOtp = await sendChildOtpEmail(activeManagedChild.data, 'remove this account from Family Center');
+            removeOtpExpiresAt = Date.now() + 10 * 60 * 1000;
+            setModalStatus('removeOtpMsg', 'New OTP sent!', 'success');
+        } catch (e) {
+            setModalStatus('removeOtpMsg', 'Failed to resend OTP.', 'error');
+        }
+    });
+
+    document.getElementById('verifyRemoveOtpBtn').addEventListener('click', async () => {
+        if (!activeManagedChild) return;
+        const code = document.getElementById('removeOtpInput').value.trim();
+        if (!code) return setModalStatus('removeOtpMsg', 'Enter the 6-digit OTP.', 'error');
+        if (Date.now() > removeOtpExpiresAt) return setModalStatus('removeOtpMsg', 'OTP expired.', 'error');
+        if (code !== removeOtp) return setModalStatus('removeOtpMsg', 'Incorrect OTP.', 'error');
+
+        const btn = document.getElementById('verifyRemoveOtpBtn');
+        btn.disabled = true;
+        try {
+            await updateDoc(doc(db, "UARM", activeManagedChild.id), {
+                "Guardian": deleteField(),
+                "guardian": deleteField(),
+                "Family": deleteField(),
+                "Type": "personal",
+                "Blocked": deleteField(),
+                "Account_Status": deleteField(),
+                "Compromised_Alert": deleteField()
+            });
+            closeModal('manageChildModal');
+        } catch (err) {
+            console.error(err);
+            setModalStatus('removeOtpMsg', 'Failed to remove child.', 'error');
+        } finally {
+            btn.disabled = false;
+        }
+    });
+
+    initPage();
+</script>
+</body>
+</html>
