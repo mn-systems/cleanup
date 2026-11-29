@@ -23,6 +23,8 @@
             --modal-bg: #ffffff;
             --overlay-bg: rgba(0, 0, 0, 0.5);
             --error-color: #d93025;
+            --warn-bg: #fce8e6;
+            --warn-text: #c5221f;
         }
 
         body.dark {
@@ -43,6 +45,8 @@
             --modal-bg: #212121;
             --overlay-bg: rgba(0, 0, 0, 0.72);
             --error-color: #f28b82;
+            --warn-bg: #401715;
+            --warn-text: #f28b82;
         }
 
         body {
@@ -80,6 +84,18 @@
             border-radius: 50%;
             object-fit: cover;
             display: none;
+        }
+
+        .blocked-banner {
+            display: none;
+            background: var(--warn-bg);
+            color: var(--warn-text);
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.45;
+            margin-bottom: 16px;
+            text-align: left;
         }
 
         .input-group { position: relative; margin-bottom: 10px; text-align: left; }
@@ -193,9 +209,7 @@
         .modal h3 { margin: 0 0 8px; font-size: 19px; }
         .modal p { margin: 0 0 16px; font-size: 13px; color: var(--text-secondary); line-height: 1.45; }
 
-        .modal input[type="password"] {
-            margin-bottom: 8px;
-        }
+        .modal input[type="password"] { margin-bottom: 8px; }
 
         .modal-err {
             font-size: 13px;
@@ -239,6 +253,8 @@
         <img id="userAvatar" alt="Profile Picture" />
         <span id="userEmailDisplay">Loading...</span>
     </div>
+
+    <div class="blocked-banner" id="blockedBanner"></div>
 
     <div class="input-group">
         <label>Password</label>
@@ -318,7 +334,7 @@
     
     let currentUserDocId = null;
     let currentUserData = null;
-    let matchedDevicePasskey = null; // { serverPk, localEntry }
+    let matchedDevicePasskey = null;
 
     if (theme === "dark" || theme === "d" || (!theme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
         document.body.classList.add("dark");
@@ -337,7 +353,7 @@
         window.location.href = getForgotPasswordUrl();
     });
 
-    /* ================= SHA-256 HELPER (HTTPS + HTTP + FILE://) ================= */
+    /* ================= SHA-256 HELPER ================= */
     async function sha256Hex(message) {
         if (window.crypto && window.crypto.subtle) {
             const msgUint8 = new TextEncoder().encode(message);
@@ -458,7 +474,6 @@
             localPasskeys = JSON.parse(localStorage.getItem('custom_passkeys') || '[]');
         } catch (e) { localPasskeys = []; }
 
-        // Find a passkey on this device that matches the account's server passkeys
         for (const spk of serverPasskeys) {
             const localMatch = localPasskeys.find(lp => lp.id === spk.id);
             if (localMatch && spk.secretHash) {
@@ -473,7 +488,6 @@
             btn.style.display = 'block';
         }
 
-        // If user has any passkeys on another device (or wants to receive one), show transfer link
         if (serverPasskeys.length > 0 && !matchedDevicePasskey) {
             const transferLink = document.getElementById('transferPasskeyLink');
             transferLink.href = buildPasskeyPageUrl({ mode: 'transfer', from: 'login' });
@@ -487,24 +501,12 @@
 
     function detectDeviceType() {
         const ua = navigator.userAgent;
-        if (/iPad|tablet|PlayBook|Silk/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
-            return "Tablet";
-        }
-        if (/Macintosh|Mac OS X/i.test(ua)) {
-            return "Macbook";
-        }
-        if (/Windows NT/i.test(ua)) {
-            return "Windows";
-        }
-        if (/Android/i.test(ua)) {
-            return "Android";
-        }
-        if (/iPhone|iPod/i.test(ua)) {
-            return "iPhone";
-        }
-        if (/Linux/i.test(ua)) {
-            return "PC";
-        }
+        if (/iPad|tablet|PlayBook|Silk/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return "Tablet";
+        if (/Macintosh|Mac OS X/i.test(ua)) return "Macbook";
+        if (/Windows NT/i.test(ua)) return "Windows";
+        if (/Android/i.test(ua)) return "Android";
+        if (/iPhone|iPod/i.test(ua)) return "iPhone";
+        if (/Linux/i.test(ua)) return "PC";
         return "Device";
     }
 
@@ -517,11 +519,75 @@
                     return `${data.city}, ${data.country_name}`;
                 }
             }
-        } catch (e) {
-            // Network fallback
-        }
+        } catch (e) { /* fallback */ }
         const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown Region";
         return tz.replace("_", " ");
+    }
+
+    /* ================= BLOCKED ACCOUNT COMPROMISE HANDLER ================= */
+    async function handleBlockedAccountAttempt(methodLabel = "password") {
+        const device = detectDeviceType();
+        const location = await getApproximateLocation();
+        const firstName = currentUserData["First Name"] || "Child";
+        const userEmail = currentUserData["Email"] || "";
+        const relation = (currentUserData["Relation"] === "Son" || currentUserData["Relation"] === "Daughter")
+            ? currentUserData["Relation"]
+            : "Son/Daughter";
+
+        // 1. Flag Compromised_Alert on child's UARM doc for family.html popup
+        try {
+            await updateDoc(doc(db, "UARM", currentUserDocId), {
+                "Compromised_Alert": {
+                    active: true,
+                    dismissed: false,
+                    childName: firstName,
+                    childEmail: userEmail,
+                    method: methodLabel,
+                    device: device,
+                    location: location,
+                    detectedAt: new Date().toISOString()
+                }
+            });
+        } catch (err) {
+            console.error("Failed to record Compromised_Alert:", err);
+        }
+
+        // 2. Email Guardian & Child about sudden blocked login activity
+        try {
+            const guardianEmail = currentUserData["Guardian"] || currentUserData["guardian"];
+            const alertBody = `URGENT SECURITY ALERT:
+Your ${relation} '${firstName}' Account (${userEmail}) is compromised!
+A sudden sign-in activity came into record using ${methodLabel} while the account is blocked.
+On ${device} Near ${location}
+
+Please open Family Center right away to review and change your child's password.`;
+
+            if (guardianEmail) {
+                await addDoc(collection(mailDb, "Email"), {
+                    subject: `URGENT: Your ${relation} '${firstName}' Account is compromised`,
+                    body: alertBody,
+                    from: "systemplx.mail",
+                    to: guardianEmail,
+                    timestamp: serverTimestamp()
+                });
+            }
+            if (userEmail) {
+                await addDoc(collection(mailDb, "Email"), {
+                    subject: "Blocked Account Sign-In Attempt",
+                    body: alertBody,
+                    from: "systemplx.mail",
+                    to: userEmail,
+                    timestamp: serverTimestamp()
+                });
+            }
+        } catch (mailErr) {
+            console.warn("Failed to send compromised alert email:", mailErr);
+        }
+
+        // 3. Show blocked banner & prevent login
+        const banner = document.getElementById('blockedBanner');
+        banner.textContent = "This account is blocked by your Parent/Guardian. Suspicious login activity has been recorded and reported.";
+        banner.style.display = 'block';
     }
 
     // --- Send Security Email Function (User + Guardian) ---
@@ -589,17 +655,21 @@ Knox-app.github.io/cloud/links/task#review-account`;
     }
 
     async function completeAuthenticatedLogin(methodLabel = "password", extraUserUpdates = {}) {
-        // 1. Send Security Alert Emails (to User and Guardian)
+        // BLOCK CHECK: Stop login & alert Guardian if account is blocked
+        const isBlocked = Boolean(currentUserData["Blocked"]) || currentUserData["Account_Status"] === "blocked";
+        if (isBlocked) {
+            await handleBlockedAccountAttempt(methodLabel);
+            return false;
+        }
+
         await sendLoginAlertEmail(methodLabel);
 
-        // 2. Refresh user Lotus (+ any passkey updates)
         const newLotus = generateNewLotus();
         const updatePayload = { "Lotus": newLotus, ...extraUserUpdates };
         await updateDoc(doc(db, "UARM", currentUserDocId), updatePayload);
         currentUserData["Lotus"] = newLotus;
         Object.assign(currentUserData, extraUserUpdates);
 
-        // 3. Notify QR Device via ASPX Keys
         if (session) {
             try {
                 await setDoc(doc(db, "ASPX Keys", session), {
@@ -616,7 +686,6 @@ Knox-app.github.io/cloud/links/task#review-account`;
             }
         }
 
-        // 4. Save locally on this phone/device
         let accounts = JSON.parse(localStorage.getItem('saved_accounts') || '[]');
         accounts = accounts.filter(acc => acc.email !== currentUserData["Email"]);
         accounts.push({
@@ -627,8 +696,8 @@ Knox-app.github.io/cloud/links/task#review-account`;
         localStorage.setItem('saved_accounts', JSON.stringify(accounts));
         localStorage.setItem('active_user', JSON.stringify(currentUserData));
 
-        // 5. Redirect current device
         window.location.href = continueUrl;
+        return true;
     }
 
     /* ================= PASSWORD LOGIN ================= */
@@ -644,7 +713,10 @@ Knox-app.github.io/cloud/links/task#review-account`;
 
         try {
             if (currentUserData["Password"] === pass) {
-                await completeAuthenticatedLogin("password");
+                const ok = await completeAuthenticatedLogin("password");
+                if (!ok) {
+                    document.getElementById('loginBtn').innerText = "Login";
+                }
             } else {
                 alert("Incorrect password");
                 document.getElementById('loginBtn').innerText = "Login";
@@ -677,7 +749,10 @@ Knox-app.github.io/cloud/links/task#review-account`;
             pk.id === serverPk.id ? { ...pk, lastUsedAt: new Date().toISOString() } : pk
         );
 
-        await completeAuthenticatedLogin(`passkey: ${serverPk.name}`, { "Passkeys": updatedPasskeys });
+        const ok = await completeAuthenticatedLogin(`passkey: ${serverPk.name}`, { "Passkeys": updatedPasskeys });
+        if (!ok) {
+            document.getElementById('passkeyPinModal').classList.remove('open');
+        }
         return null;
     }
 
@@ -700,14 +775,11 @@ Knox-app.github.io/cloud/links/task#review-account`;
         btn.textContent = "Verifying Passkey...";
         try {
             const err = await verifyAndLoginWithPasskey('');
-            if (err) {
-                alert(err);
-                btn.disabled = false;
-                btn.textContent = `Sign in with Passkey (${serverPk.name || 'Device'})`;
-            }
+            if (err) alert(err);
         } catch (e) {
             console.error("Passkey login error:", e);
             alert("Passkey login failed.");
+        } finally {
             btn.disabled = false;
             btn.textContent = `Sign in with Passkey (${serverPk.name || 'Device'})`;
         }
