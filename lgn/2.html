@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enter Password</title>
+    <title>Hi</title>
+    <link id="favicon" rel="icon" type="image/png" href="https://raw.githubusercontent.com/knox-app/cloud/d235b91b67a58037117f8f0c2d1391ffd209a463/logo/ca81fecf-2d54-4aea-8de0-f189a43e1002.png">
+    <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/knox-app/cloud/d235b91b67a58037117f8f0c2d1391ffd209a463/logo/ca81fecf-2d54-4aea-8de0-f189a43e1002.png">
     <style>
         :root {
             --bg-color: #ffffff;
@@ -23,6 +25,9 @@
             --modal-bg: #ffffff;
             --overlay-bg: rgba(0, 0, 0, 0.5);
             --error-color: #d93025;
+            --error-bg: #fdecea;
+            --error-border: #f5c2c0;
+            --error-text: #b42318;
             --warn-bg: #fce8e6;
             --warn-text: #c5221f;
         }
@@ -45,6 +50,9 @@
             --modal-bg: #212121;
             --overlay-bg: rgba(0, 0, 0, 0.72);
             --error-color: #f28b82;
+            --error-bg: #2c1215;
+            --error-border: #5c2226;
+            --error-text: #ff8a80;
             --warn-bg: #401715;
             --warn-text: #f28b82;
         }
@@ -54,7 +62,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
             background-color: var(--bg-color);
             color: var(--text-primary);
@@ -98,6 +106,23 @@
             text-align: left;
         }
 
+        .error-banner {
+            display: none;
+            background-color: var(--error-bg);
+            border: 1px solid var(--error-border);
+            color: var(--error-text);
+            font-size: 13.5px;
+            line-height: 1.4;
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .error-banner.visible {
+            display: block;
+        }
+
         .input-group { position: relative; margin-bottom: 10px; text-align: left; }
         .input-group label {
             position: absolute;
@@ -107,6 +132,7 @@
             padding: 0 5px;
             font-size: 12px;
             color: var(--text-secondary);
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
         input[type="password"] {
@@ -119,9 +145,11 @@
             outline: none;
             background-color: var(--input-bg);
             color: var(--text-primary);
+            transition: border-color 0.2s, background-color 0.3s, color 0.3s;
         }
 
         input[type="password"]:focus { border-color: var(--input-focus); }
+        input[type="password"].input-error { border-color: var(--error-text); }
 
         .forgot-row {
             text-align: left;
@@ -130,6 +158,7 @@
         }
 
         .forgot-row a {
+            display: inline-block;
             color: var(--link-color);
             font-size: 14px;
             text-decoration: none;
@@ -170,10 +199,13 @@
             font-size: 14px;
             display: flex;
             flex-direction: column;
+            align-items: center;
             gap: 10px;
         }
 
         .links a {
+            display: inline-block;
+            width: fit-content;
             color: var(--link-color);
             text-decoration: none;
             cursor: pointer;
@@ -255,19 +287,22 @@
     </div>
 
     <div class="blocked-banner" id="blockedBanner"></div>
+    <div id="errorMessage" class="error-banner" role="alert" aria-live="polite"></div>
 
     <div class="input-group">
-        <label>Password</label>
+        <label for="password">Password</label>
         <input type="password" id="password" placeholder="">
     </div>
 
     <div class="forgot-row">
-        <a id="forgotPasswordLink" href="http://knox-app.github.io/cloud/links/task#find-account&=">Forgot Password</a>
+        <a id="forgotPasswordLink" href="/find?session=&get=password">Forgot Password</a>
     </div>
 
     <button class="btn" id="loginBtn">Login</button>
 
     <button class="btn btn-secondary" id="passkeyLoginBtn" style="display: none;">Sign in with Passkey</button>
+
+    <button type="button" class="btn btn-secondary" id="anotherWaysBtn">Another Ways</button>
 
     <div class="links">
         <a id="transferPasskeyLink" href="passkey.html" style="display: none;">Transfer Passkey from another device</a>
@@ -298,7 +333,8 @@
         where, 
         updateDoc, 
         doc, 
-        setDoc, 
+        getDoc,
+        deleteDoc,
         addDoc, 
         serverTimestamp 
     } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
@@ -326,9 +362,10 @@
     const mailDb = getFirestore(mailApp);
 
     const urlParams = new URLSearchParams(window.location.search);
-    const session = urlParams.get('session') || '';
-    const lotus = urlParams.get('lotus') || urlParams.get('Lotus');
-    const continueUrl = urlParams.get('continue') || '4.html';
+    const rawSession = urlParams.get('session');
+    const session = rawSession ? rawSession.trim() : '';
+    const hasContinueParam = urlParams.has('continue') && urlParams.get('continue').trim() !== '';
+    let continueUrl = hasContinueParam ? urlParams.get('continue') : '4.html';
     const provider = urlParams.get('provider') || '';
     const theme = urlParams.get("theme") ? urlParams.get("theme").toLowerCase() : null;
     
@@ -336,21 +373,94 @@
     let currentUserData = null;
     let matchedDevicePasskey = null;
 
-    if (theme === "dark" || theme === "d" || (!theme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-        document.body.classList.add("dark");
+    /* ================= INLINE ERROR HELPERS ================= */
+    const errorEl = document.getElementById('errorMessage');
+    const passwordInput = document.getElementById('password');
+
+    function showError(message) {
+        if (errorEl) {
+            errorEl.textContent = message;
+            errorEl.classList.add('visible');
+        }
+        if (passwordInput) {
+            passwordInput.classList.add('input-error');
+        }
     }
 
-    /* ================= FORGOT PASSWORD URL BUILDER ================= */
-    function getForgotPasswordUrl() {
-        const queryAfterQuestionMark = window.location.search.substring(1);
-        return `http://knox-app.github.io/cloud/links/task#find-account&=${queryAfterQuestionMark}`;
+    function clearError() {
+        if (errorEl) {
+            errorEl.textContent = '';
+            errorEl.classList.remove('visible');
+        }
+        if (passwordInput) {
+            passwordInput.classList.remove('input-error');
+        }
+    }
+
+    if (passwordInput) {
+        passwordInput.addEventListener('input', clearError);
+    }
+
+    /* ================= LIVE THEME ================= */
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function applyTheme() {
+        if (theme === "dark" || theme === "d") {
+            document.body.classList.add("dark");
+            return;
+        }
+        if (theme === "light" || theme === "l") {
+            document.body.classList.remove("dark");
+            return;
+        }
+        if (mediaQuery.matches) {
+            document.body.classList.add("dark");
+        } else {
+            document.body.classList.remove("dark");
+        }
+    }
+
+    applyTheme();
+
+    mediaQuery.addEventListener("change", () => {
+        if (!theme) {
+            applyTheme();
+        }
+    });
+
+    /* ================= URL BUILDERS ================= */
+    function buildStep1Url() {
+        const p = new URLSearchParams();
+        if (session) p.set('session', session);
+        if (hasContinueParam) p.set('continue', continueUrl);
+        if (provider) p.set('provider', provider);
+        if (theme) p.set('theme', theme);
+        const qs = p.toString();
+        return qs ? `1.html?${qs}` : '1.html';
+    }
+
+    function buildFindUrl(getMode, extraParams = {}) {
+        const p = new URLSearchParams();
+        p.set('session', session);
+        p.set('get', getMode);
+        Object.entries(extraParams).forEach(([k, v]) => {
+            if (v !== undefined && v !== null && v !== '') {
+                p.set(k, v);
+            }
+        });
+        if (theme) p.set('theme', theme);
+        return `/find?${p.toString()}`;
     }
 
     const forgotPasswordLink = document.getElementById('forgotPasswordLink');
-    forgotPasswordLink.href = getForgotPasswordUrl();
+    forgotPasswordLink.href = buildFindUrl('password');
     forgotPasswordLink.addEventListener('click', (e) => {
         e.preventDefault();
-        window.location.href = getForgotPasswordUrl();
+        window.location.href = buildFindUrl('password');
+    });
+
+    document.getElementById('anotherWaysBtn').addEventListener('click', () => {
+        window.location.href = buildFindUrl('recover', { from: 'p' });
     });
 
     /* ================= SHA-256 HELPER ================= */
@@ -425,7 +535,6 @@
     function buildPasskeyPageUrl(extra = {}) {
         const p = new URLSearchParams();
         if (session) p.set('session', session);
-        if (lotus) p.set('Lotus', lotus);
         if (continueUrl) p.set('continue', continueUrl);
         if (provider) p.set('provider', provider);
         if (theme) p.set('theme', theme);
@@ -435,34 +544,109 @@
         return `passkey.html?${p.toString()}`;
     }
 
+    function applyUserUi(userData) {
+        const firstName = (userData["First Name"] || userData["Name"] || "").trim();
+        document.title = firstName ? `Hi, ${firstName}` : "Hi";
+
+        document.getElementById('userEmailDisplay').innerText = userData["Email"] || userData["Phone Number"] || "";
+
+        const profilePicUrl = userData["Profile_Picture"] || userData["Profile Picture"];
+        if (profilePicUrl) {
+            const avatar = document.getElementById('userAvatar');
+            avatar.src = profilePicUrl;
+            avatar.style.display = "inline-block";
+        }
+    }
+
     async function fetchUser() {
         try {
-            if (!lotus) return window.location.href = '1.html';
-            const q = query(collection(db, "UARM"), where("Lotus", "==", lotus));
-            const querySnapshot = await getDocs(q);
-            
-            if (!querySnapshot.empty) {
+            if (!session) {
+                window.location.href = buildStep1Url();
+                return;
+            }
+
+            const sessionRef = doc(db, "ASPX Keys", session);
+            const sessionSnap = await getDoc(sessionRef);
+
+            if (!sessionSnap.exists()) {
+                window.location.href = buildStep1Url();
+                return;
+            }
+
+            const sessionData = sessionSnap.data();
+
+            // Use stored Continue from ASPX Keys if not explicitly overridden by URL
+            if (!hasContinueParam && sessionData["Continue"]) {
+                continueUrl = sessionData["Continue"];
+            }
+
+            // 1. If Lotus is in ASPX Keys (internal login), log in without password & rotate Lotus ID
+            const lotusFromAspx = sessionData["Lotus"] ? String(sessionData["Lotus"]).trim() : "";
+            if (lotusFromAspx) {
+                const loginBtn = document.getElementById('loginBtn');
+                loginBtn.disabled = true;
+                loginBtn.innerText = "Logging in...";
+
+                const q = query(collection(db, "UARM"), where("Lotus", "==", lotusFromAspx));
+                const querySnapshot = await getDocs(q);
+
+                if (!querySnapshot.empty) {
+                    currentUserDocId = querySnapshot.docs[0].id;
+                    currentUserData = querySnapshot.docs[0].data();
+                    applyUserUi(currentUserData);
+
+                    const ok = await completeAuthenticatedLogin("lotus");
+                    if (!ok) {
+                        loginBtn.disabled = false;
+                        loginBtn.innerText = "Login";
+                    }
+                    return;
+                } else {
+                    loginBtn.disabled = false;
+                    loginBtn.innerText = "Login";
+                    showError("Invalid session token. Please sign in again.");
+                    return;
+                }
+            }
+
+            // 2. Get Email from ASPX Keys (or resolve Email from Phone Number if only Phone Number is stored)
+            const emailFromAspx = sessionData["Email"] ? String(sessionData["Email"]).trim() : "";
+            const phoneFromAspx = sessionData["Phone Number"]
+                ? String(sessionData["Phone Number"]).trim()
+                : (sessionData["Phone"] ? String(sessionData["Phone"]).trim() : "");
+
+            let querySnapshot = null;
+
+            if (emailFromAspx) {
+                const q = query(collection(db, "UARM"), where("Email", "==", emailFromAspx));
+                querySnapshot = await getDocs(q);
+            } else if (phoneFromAspx) {
+                const q = query(collection(db, "UARM"), where("Phone Number", "==", phoneFromAspx));
+                querySnapshot = await getDocs(q);
+
+                // If phone links to multiple accounts, send to /find?session=<id>&get=email
+                if (querySnapshot.size > 1) {
+                    window.location.href = buildFindUrl('email');
+                    return;
+                }
+            } else {
+                window.location.href = buildStep1Url();
+                return;
+            }
+
+            if (querySnapshot && !querySnapshot.empty) {
                 currentUserDocId = querySnapshot.docs[0].id;
                 currentUserData = querySnapshot.docs[0].data();
 
-                document.getElementById('userEmailDisplay').innerText = currentUserData["Email"] || "";
-
-                const profilePicUrl = currentUserData["Profile_Picture"] || currentUserData["Profile Picture"];
-                if (profilePicUrl) {
-                    const avatar = document.getElementById('userAvatar');
-                    avatar.src = profilePicUrl;
-                    avatar.style.display = "inline-block";
-                }
-
+                applyUserUi(currentUserData);
                 checkDevicePasskey();
             } else {
-                alert("Security token invalid.");
-                window.location.href = '1.html';
+                document.getElementById('userEmailDisplay').innerText = "Unknown Account";
+                showError("No user found from this Credentials");
             }
         } catch (error) {
             console.error("Fetch user error:", error);
-            alert("Database connection error.");
-            window.location.href = '1.html';
+            showError("Database connection error. Please try again.");
         }
     }
     fetchUser();
@@ -664,67 +848,83 @@ Knox-app.github.io/cloud/links/task#review-account`;
 
         await sendLoginAlertEmail(methodLabel);
 
+        // Rotate Lotus ID on every authenticated login (including Lotus ID logins)
         const newLotus = generateNewLotus();
         const updatePayload = { "Lotus": newLotus, ...extraUserUpdates };
         await updateDoc(doc(db, "UARM", currentUserDocId), updatePayload);
         currentUserData["Lotus"] = newLotus;
         Object.assign(currentUserData, extraUserUpdates);
 
-        if (session) {
-            try {
-                await setDoc(doc(db, "ASPX Keys", session), {
-                    status: "authenticated",
-                    userData: {
-                        "Email": currentUserData["Email"] || "",
-                        "First Name": currentUserData["First Name"] || "",
-                        "Lotus": newLotus
-                    },
-                    authenticatedAt: new Date().toISOString()
-                });
-            } catch (err) {
-                console.error("Failed to notify QR device:", err);
-            }
+        // Save updated user info to localStorage
+        let accounts = [];
+        try {
+            accounts = JSON.parse(localStorage.getItem('saved_accounts') || '[]');
+        } catch (e) {
+            accounts = [];
         }
-
-        let accounts = JSON.parse(localStorage.getItem('saved_accounts') || '[]');
         accounts = accounts.filter(acc => acc.email !== currentUserData["Email"]);
         accounts.push({
-            email: currentUserData["Email"],
+            email: currentUserData["Email"] || "",
             firstName: currentUserData["First Name"] || "",
             lotus: newLotus
         });
         localStorage.setItem('saved_accounts', JSON.stringify(accounts));
         localStorage.setItem('active_user', JSON.stringify(currentUserData));
 
+        // Delete ASPX Keys session document after user is logged in
+        if (session) {
+            try {
+                await deleteDoc(doc(db, "ASPX Keys", session));
+            } catch (err) {
+                console.error("Failed to delete session document:", err);
+            }
+        }
+
         window.location.href = continueUrl;
         return true;
     }
 
     /* ================= PASSWORD LOGIN ================= */
-    document.getElementById('password').addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') document.getElementById('loginBtn').click();
+    document.getElementById('password').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            document.getElementById('loginBtn').click();
+        }
     });
 
     document.getElementById('loginBtn').addEventListener('click', async () => {
+        clearError();
         const pass = document.getElementById('password').value;
-        if (!pass || !currentUserData) return;
+        if (!pass) {
+            showError("Please enter your password.");
+            return;
+        }
+        if (!currentUserData) {
+            showError("Account details are still loading. Please try again.");
+            return;
+        }
 
-        document.getElementById('loginBtn').innerText = "Verifying...";
+        const loginBtn = document.getElementById('loginBtn');
+        loginBtn.innerText = "Verifying...";
+        loginBtn.disabled = true;
 
         try {
             if (currentUserData["Password"] === pass) {
                 const ok = await completeAuthenticatedLogin("password");
                 if (!ok) {
-                    document.getElementById('loginBtn').innerText = "Login";
+                    loginBtn.innerText = "Login";
+                    loginBtn.disabled = false;
                 }
             } else {
-                alert("Incorrect password");
-                document.getElementById('loginBtn').innerText = "Login";
+                showError("Incorrect password");
+                loginBtn.innerText = "Login";
+                loginBtn.disabled = false;
             }
         } catch (error) {
             console.error("Login verification failed:", error);
-            alert("Error verifying password. Please try again.");
-            document.getElementById('loginBtn').innerText = "Login";
+            showError("Error verifying password. Please try again.");
+            loginBtn.innerText = "Login";
+            loginBtn.disabled = false;
         }
     });
 
@@ -757,6 +957,7 @@ Knox-app.github.io/cloud/links/task#review-account`;
     }
 
     document.getElementById('passkeyLoginBtn').addEventListener('click', async () => {
+        clearError();
         if (!matchedDevicePasskey) return;
         const { serverPk } = matchedDevicePasskey;
 
@@ -775,10 +976,10 @@ Knox-app.github.io/cloud/links/task#review-account`;
         btn.textContent = "Verifying Passkey...";
         try {
             const err = await verifyAndLoginWithPasskey('');
-            if (err) alert(err);
+            if (err) showError(err);
         } catch (e) {
             console.error("Passkey login error:", e);
-            alert("Passkey login failed.");
+            showError("Passkey login failed.");
         } finally {
             btn.disabled = false;
             btn.textContent = `Sign in with Passkey (${serverPk.name || 'Device'})`;
@@ -789,8 +990,11 @@ Knox-app.github.io/cloud/links/task#review-account`;
         document.getElementById('passkeyPinModal').classList.remove('open');
     });
 
-    document.getElementById('passkeyPinInput').addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') document.getElementById('confirmPinLoginBtn').click();
+    document.getElementById('passkeyPinInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            document.getElementById('confirmPinLoginBtn').click();
+        }
     });
 
     document.getElementById('confirmPinLoginBtn').addEventListener('click', async () => {
