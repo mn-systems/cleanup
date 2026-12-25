@@ -9,22 +9,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://www.youtube.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- YouTube IFrame API -->
   <script src="https://www.youtube.com/iframe_api" async></script>
 
   <style>
     :root {
-      --bg-color: #0f1014;
-      --surface-bg: #16181f;
-      --card-bg: #1b1e28;
+      --bg-color: #090a0f;
+      --surface-bg: #11131c;
+      --card-bg: #161924;
       --accent-blue: #1480f0;
-      --accent-gold: #eab308;
       --text-main: #ffffff;
       --text-muted: #94a3b8;
-      --border-color: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(255, 255, 255, 0.22);
+      --border-color: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(255, 255, 255, 0.24);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -50,20 +49,20 @@
 
     body.modal-open { overflow: hidden; }
 
-    /* Top Navigation Bar */
+    /* Sticky Top Header on Scroll */
     .sticky-top-nav {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: 58px;
+      height: 60px;
       z-index: 100;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       padding: 0 28px;
-      transition: background-color 0.28s var(--ease-out), backdrop-filter 0.28s var(--ease-out), border-color 0.28s ease;
+      transition: background-color 0.3s var(--ease-out), backdrop-filter 0.3s var(--ease-out), border-color 0.3s ease;
       pointer-events: none;
       border-bottom: 1px solid transparent;
     }
@@ -71,7 +70,7 @@
       .sticky-top-nav { padding: 0 16px; }
     }
     .sticky-top-nav.scrolled {
-      background: rgba(15, 16, 20, 0.92);
+      background: rgba(9, 10, 15, 0.9);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom-color: var(--border-color);
@@ -87,8 +86,8 @@
       text-overflow: ellipsis;
       max-width: 75%;
       opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+      transform: translateY(8px);
+      transition: opacity 0.28s var(--ease-out), transform 0.28s var(--ease-out);
       will-change: opacity, transform;
     }
     .sticky-top-nav.scrolled .sticky-nav-title {
@@ -105,26 +104,26 @@
     }
 
     .nav-close-btn {
-      background: rgba(15, 16, 20, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 16, 23, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #fff;
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: transform 0.18s var(--ease-out), background-color 0.18s ease;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.18s var(--ease-out), background-color 0.18s ease, border-color 0.18s ease;
     }
-    .sticky-top-nav.scrolled .nav-close-btn {
-      background: transparent;
-      border-color: transparent;
+    .nav-close-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.35);
+      transform: scale(1.06);
     }
-    .nav-close-btn:hover { background: rgba(255, 255, 255, 0.14); transform: scale(1.06); }
-    .nav-close-btn:active { transform: scale(0.92); }
+    .nav-close-btn:active { transform: scale(0.9); background: rgba(255,255,255,0.22); }
     .nav-close-btn svg { width: 20px; height: 20px; fill: #fff; }
 
     /* ==========================================================
@@ -137,41 +136,42 @@
       flex-direction: column;
       justify-content: flex-end;
       gap: 16px;
+      background: radial-gradient(circle at 70% 35%, rgba(20, 128, 240, 0.08), transparent 60%);
     }
     @media (max-width: 899px) {
       .loader-wrap {
         min-height: auto;
-        padding: 0 16px 24px;
+        padding: 20px 16px;
         align-items: center;
       }
     }
     .skel {
-      background: linear-gradient(90deg, #161821 25%, #202330 50%, #161821 75%);
+      background: linear-gradient(90deg, #131620 25%, #1c2130 50%, #131620 75%);
       background-size: 200% 100%;
       animation: skelShimmer 1.4s infinite linear;
       border-radius: 10px;
     }
     .skel-banner-mob { display: none; }
     @media (max-width: 899px) {
-      .skel-banner-mob { display: block; width: 100vw; aspect-ratio: 16/9; border-radius: 0; margin-bottom: 12px; }
+      .skel-banner-mob { display: block; width: 100%; aspect-ratio: 16/9; border-radius: 14px; margin-bottom: 12px; }
     }
-    .skel-logo { width: 220px; height: 58px; }
-    .skel-meta { width: 240px; height: 18px; border-radius: 6px; }
+    .skel-logo { width: 240px; height: 60px; }
+    .skel-meta { width: 220px; height: 18px; border-radius: 6px; }
     .skel-cta  { width: 100%; max-width: 420px; height: 48px; }
-    .skel-desc { width: 100%; max-width: 460px; height: 52px; }
+    .skel-desc { width: 100%; max-width: 460px; height: 48px; }
     .loader-error {
       text-align: center;
       padding: 160px 20px;
       color: var(--text-muted);
       font-weight: 600;
-      font-size: 15px;
+      font-size: 16px;
     }
     @keyframes skelShimmer {
       0% { background-position: 200% 0; }
       100% { background-position: -200% 0; }
     }
 
-    #previewMain { animation: pageReveal 0.4s var(--ease-out) forwards; }
+    #previewMain { animation: pageReveal 0.45s var(--ease-out) forwards; }
     @keyframes pageReveal {
       from { opacity: 0; }
       to { opacity: 1; }
@@ -183,11 +183,11 @@
     .hero-billboard-wrap {
       position: relative;
       width: 100%;
-      min-height: 78vh;
+      min-height: 82vh;
       display: flex;
       align-items: flex-end;
       justify-content: flex-start;
-      padding: 90px 48px 44px;
+      padding: 100px 48px 48px;
       overflow: hidden;
     }
     @media (max-width: 899px) {
@@ -204,16 +204,16 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      background-color: #0b0c10;
+      background-color: #0b0c13;
       overflow: hidden;
       z-index: 1;
     }
     @media (max-width: 899px) {
       .hero-media-box {
         position: relative;
-        width: 100%;
         aspect-ratio: 16/9;
-        margin-bottom: -28px;
+        border-radius: 0;
+        margin-bottom: 10px;
       }
     }
 
@@ -224,7 +224,7 @@
       object-position: center 20%;
       opacity: 0;
       transform: scale(1.02);
-      transition: opacity 0.6s var(--ease-out), transform 0.8s var(--ease-out);
+      transition: opacity 0.65s var(--ease-out), transform 0.85s var(--ease-out);
       will-change: opacity, transform;
     }
     .hero-banner-img.loaded {
@@ -237,7 +237,7 @@
       inset: 0;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.7s var(--ease-out);
+      transition: opacity 0.75s var(--ease-out);
       background: #000;
       overflow: hidden;
       will-change: opacity;
@@ -262,29 +262,28 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, #0f1014 0%, rgba(15, 16, 20, 0.94) 36%, rgba(15, 16, 20, 0.56) 62%, rgba(15, 16, 20, 0.1) 90%, transparent 100%),
-        linear-gradient(0deg, #0f1014 0%, rgba(15, 16, 20, 0.78) 20%, transparent 50%),
-        linear-gradient(180deg, rgba(15, 16, 20, 0.45) 0%, transparent 20%);
+        linear-gradient(90deg, #090a0f 0%, rgba(9, 10, 15, 0.94) 36%, rgba(9, 10, 15, 0.58) 60%, rgba(9, 10, 15, 0.12) 88%, transparent 100%),
+        linear-gradient(0deg, #090a0f 0%, rgba(9, 10, 15, 0.75) 18%, transparent 48%),
+        linear-gradient(180deg, rgba(9, 10, 15, 0.45) 0%, transparent 18%);
       pointer-events: none;
       z-index: 2;
     }
     @media (max-width: 899px) {
       .hero-desktop-gradient {
-        background:
-          linear-gradient(180deg, rgba(15, 16, 20, 0.32) 0%, transparent 30%, rgba(15, 16, 20, 0.75) 75%, #0f1014 100%);
+        background: linear-gradient(180deg, rgba(9, 10, 15, 0.25) 0%, transparent 40%, rgba(9, 10, 15, 0.95) 95%, #090a0f 100%);
       }
     }
 
     .trailer-status-text {
       position: absolute;
-      top: 22px;
+      top: 24px;
       left: 48px;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.92);
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
       z-index: 10;
       display: none;
       align-items: center;
@@ -292,8 +291,8 @@
     }
     .trailer-status-text.live-dot::before {
       content: '';
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--accent-blue);
       box-shadow: 0 0 8px var(--accent-blue);
@@ -309,12 +308,12 @@
 
     .mute-toggle-btn {
       position: absolute;
-      bottom: 24px;
+      bottom: 28px;
       right: 48px;
-      background: rgba(15, 16, 20, 0.65);
+      background: rgba(15, 16, 23, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.2);
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -323,13 +322,17 @@
       z-index: 10;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      transition: transform 0.18s var(--ease-out), background-color 0.18s ease;
+      transition: transform 0.18s var(--ease-out), background-color 0.18s ease, border-color 0.18s ease;
     }
-    .mute-toggle-btn:hover { background: rgba(255, 255, 255, 0.16); transform: scale(1.06); }
+    .mute-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: scale(1.06);
+    }
     .mute-toggle-btn:active { transform: scale(0.92); }
-    .mute-toggle-btn svg { width: 17px; height: 17px; fill: #fff; }
+    .mute-toggle-btn svg { width: 18px; height: 18px; fill: #fff; }
     @media (max-width: 899px) {
-      .mute-toggle-btn { bottom: 38px; right: 14px; width: 34px; height: 34px; }
+      .mute-toggle-btn { bottom: 12px; right: 14px; width: 34px; height: 34px; }
       .mute-toggle-btn svg { width: 15px; height: 15px; }
     }
 
@@ -337,75 +340,72 @@
     .billboard-foreground-content {
       position: relative;
       z-index: 5;
-      max-width: 560px;
+      max-width: 580px;
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       text-align: left;
-      animation: contentSlideUp 0.5s var(--ease-out) forwards;
+      animation: contentSlideUp 0.55s var(--ease-out) forwards;
     }
     @keyframes contentSlideUp {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
     @media (max-width: 899px) {
       .billboard-foreground-content {
         max-width: 100%;
-        align-items: center;
-        text-align: center;
+        align-items: stretch;
+        text-align: left;
         padding: 0 16px;
       }
     }
 
     .brand-logo-img {
-      max-width: 280px;
+      max-width: 300px;
       max-height: 110px;
       object-fit: contain;
       object-position: left center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.85));
     }
     @media (max-width: 899px) {
-      .brand-logo-img { object-position: center; max-width: 210px; max-height: 88px; margin-bottom: 12px; }
+      .brand-logo-img {
+        align-self: center;
+        object-position: center;
+        max-width: 220px;
+        max-height: 82px;
+      }
     }
 
     .title-fallback-text {
-      font-size: 38px;
+      font-size: 40px;
       font-weight: 800;
       line-height: 1.15;
       margin-bottom: 12px;
       color: #ffffff;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.95);
       letter-spacing: -0.5px;
     }
     @media (max-width: 899px) {
-      .title-fallback-text { font-size: 26px; }
+      .title-fallback-text { font-size: 26px; text-align: center; }
     }
 
-    /* Status / Watchlist / New Release Line */
-    .status-highlight-row {
+    /* Watchlist Indicator Tag (like provided image) */
+    .watchlist-status-tag {
       display: none;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       font-size: 13px;
       font-weight: 600;
-      margin-bottom: 8px;
+      color: #eab308;
+      margin-bottom: 10px;
     }
+    .watchlist-status-tag svg { width: 14px; height: 14px; fill: #eab308; flex-shrink: 0; }
     @media (max-width: 899px) {
-      .status-highlight-row { justify-content: center; }
+      .watchlist-status-tag { justify-content: center; }
     }
-    .status-wl-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      color: #f4b860;
-    }
-    .status-wl-tag svg { width: 14px; height: 14px; fill: currentColor; }
-    .status-new-tag { color: #3898ff; font-weight: 600; }
-    .status-dot { color: #64748b; font-size: 10px; }
 
-    /* Meta Row */
     .meta-pills-row {
       display: flex;
       align-items: center;
@@ -414,21 +414,22 @@
       font-size: 13.5px;
       font-weight: 600;
       color: #e2e8f0;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+      letter-spacing: 0.1px;
     }
     @media (max-width: 899px) { .meta-pills-row { justify-content: center; } }
-    .meta-pills-row span.sep { color: #64748b; font-size: 10px; }
+    .meta-pills-row span.sep { color: var(--text-muted); font-size: 10px; }
     .meta-badge-pill {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       padding: 2px 7px;
-      border-radius: 5px;
+      border-radius: 4px;
       font-size: 12px;
-      font-weight: 700;
-      color: #f8fafc;
+      font-weight: 600;
+      color: #f1f5f9;
     }
 
-    /* Primary & Secondary CTA Buttons (JioHotstar Style) */
-    .cta-stack-container {
+    /* Primary & Secondary CTA Buttons (White Subscribe/Play + Dark Secondary) */
+    .cta-buttons-stack {
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -436,193 +437,207 @@
       max-width: 460px;
       margin-bottom: 18px;
     }
-    @media (min-width: 900px) {
-      .cta-stack-container {
-        flex-direction: row;
-        flex-wrap: wrap;
-        max-width: 540px;
-      }
+    @media (max-width: 899px) {
+      .cta-buttons-stack { max-width: 100%; }
     }
 
-    .btn-hotstar-primary {
+    .btn-primary-white {
       position: relative;
-      overflow: hidden;
-      height: 48px;
-      padding: 0 22px;
-      border-radius: 10px;
-      background: #f1f5f9;
-      color: #0f1014;
-      font-size: 15px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      flex: 1;
-      min-width: 200px;
-      transition: transform 0.18s var(--ease-out), background-color 0.18s ease;
-    }
-    .btn-hotstar-primary:hover { background: #ffffff; transform: translateY(-1px); }
-    .btn-hotstar-primary:active { transform: scale(0.98); }
-    .btn-hotstar-primary svg { width: 17px; height: 17px; fill: currentColor; flex-shrink: 0; }
-    .btn-hotstar-primary .cta-sub-tag {
-      font-weight: 500;
-      color: #64748b;
-      margin-left: 2px;
-    }
-    .btn-progress-track {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 3.5px;
-      background: rgba(15, 16, 20, 0.16);
-    }
-    .btn-progress-fill {
-      height: 100%;
-      background: #0d8bff;
-      border-radius: 0 2px 2px 0;
-    }
-
-    .btn-hotstar-secondary {
+      width: 100%;
       height: 48px;
       padding: 0 20px;
       border-radius: 10px;
-      background: #1c1f29;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #ffffff;
+      background: #ffffff;
+      color: #0b0c10;
       font-size: 15px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 9px;
       text-decoration: none;
       cursor: pointer;
-      flex: 1;
-      min-width: 200px;
-      transition: transform 0.18s var(--ease-out), background-color 0.18s ease;
+      border: none;
+      overflow: hidden;
+      transition: transform 0.18s var(--ease-out), background-color 0.18s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
-    .btn-hotstar-secondary:hover { background: #262a37; transform: translateY(-1px); }
-    .btn-hotstar-secondary:active { transform: scale(0.98); }
-    .btn-hotstar-secondary svg { width: 17px; height: 17px; fill: currentColor; flex-shrink: 0; }
-    .btn-hotstar-secondary .cta-sub-tag {
+    .btn-primary-white:hover {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+    .btn-primary-white:active { transform: scale(0.98); }
+    .btn-primary-white svg { width: 17px; height: 17px; fill: #0b0c10; flex-shrink: 0; }
+    .btn-primary-white .cta-sub-tag {
       font-weight: 500;
-      color: #94a3b8;
-      margin-left: 2px;
+      color: #64748b;
+      font-size: 14px;
     }
 
-    /* Genres Line (Placed Below CTA) */
-    .genres-tags-line {
-      font-size: 13.5px;
-      font-weight: 600;
+    .resume-progress-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3.5px;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.14);
+    }
+    .resume-progress-fill {
+      height: 100%;
+      background: var(--accent-blue);
+      border-radius: 0 2px 2px 0;
+    }
+
+    .btn-secondary-dark {
+      width: 100%;
+      height: 46px;
+      padding: 0 20px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
       color: #ffffff;
-      margin-bottom: 10px;
-      letter-spacing: 0.1px;
-      max-width: 100%;
+      font-size: 14.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s var(--ease-out), background-color 0.18s ease;
     }
-    .genres-tags-line span.pipe {
-      color: rgba(148, 163, 184, 0.55);
-      margin: 0 8px;
-      font-weight: 400;
+    .btn-secondary-dark:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
     }
+    .btn-secondary-dark:active { transform: scale(0.98); }
+    .btn-secondary-dark svg { width: 16px; height: 16px; fill: #ffffff; flex-shrink: 0; }
+    .btn-secondary-dark .cta-sub-tag {
+      font-weight: 500;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    /* Genres Pipe-Separated Carousel (matches image) */
     .genres-carousel-wrap {
       position: relative;
       display: flex;
       align-items: center;
       width: 100%;
-      max-width: 540px;
-      gap: 6px;
+      max-width: 580px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
     .genres-carousel-track {
       display: flex;
       align-items: center;
       overflow-x: auto;
+      scroll-snap-type: x proximity;
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       padding: 2px 0;
-      white-space: nowrap;
+      width: 100%;
     }
     .genres-carousel-track::-webkit-scrollbar { display: none; }
-    .genre-inline-item {
+
+    .genre-text-item {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
       font-size: 13.5px;
       font-weight: 600;
-      color: #f8fafc;
+      color: #ffffff;
       white-space: nowrap;
     }
+    .genre-pipe-sep {
+      flex: 0 0 auto;
+      color: rgba(148, 163, 184, 0.45);
+      margin: 0 10px;
+      font-size: 13px;
+      font-weight: 400;
+    }
 
-    /* Description */
+    .carousel-nav-arrow {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+    .carousel-nav-arrow:hover { background: rgba(255, 255, 255, 0.22); transform: scale(1.06); }
+    .carousel-nav-arrow:active { transform: scale(0.92); }
+    .carousel-nav-arrow svg { width: 16px; height: 16px; fill: currentColor; }
+    @media (max-width: 899px) {
+      .genres-carousel-wrap .carousel-nav-arrow { display: none; }
+    }
+
+    /* Description + Inline "..more" */
     .description-para {
-      font-size: 13.5px;
+      font-size: 14px;
       line-height: 1.55;
       color: #94a3b8;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       max-width: 540px;
-    }
-    @media (max-width: 899px) {
-      .description-para { text-align: left; width: 100%; }
+      font-weight: 400;
     }
     .desc-more-btn {
       background: none;
       border: none;
       color: #ffffff;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       padding: 0 2px;
       display: inline;
+      transition: color 0.15s ease;
     }
-    .desc-more-btn:hover { text-decoration: underline; }
+    .desc-more-btn:hover { color: #60a5fa; text-decoration: underline; }
 
-    /* Companion Icon + Label Row (Watchlist, Share, Rate) */
-    .companion-actions-row {
+    /* Icon + Text Actions Row (Watchlist & Share only — NO Rate Now) */
+    .icon-actions-row {
       display: flex;
       align-items: center;
-      gap: 28px;
-      margin-top: 4px;
+      gap: 36px;
     }
-    @media (max-width: 899px) {
-      .companion-actions-row {
-        width: 100%;
-        justify-content: flex-start;
-        padding-left: 4px;
-        gap: 36px;
-      }
-    }
-
-    .btn-labeled-action {
+    .icon-action-btn {
       background: none;
       border: none;
       color: #e2e8f0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       gap: 6px;
       cursor: pointer;
       padding: 4px 6px;
-      transition: transform 0.18s var(--ease-out), color 0.18s ease;
+      transition: color 0.18s ease, transform 0.18s var(--ease-out);
     }
-    .btn-labeled-action:hover { color: #ffffff; transform: translateY(-1px); }
-    .btn-labeled-action:active { transform: scale(0.92); }
-    .btn-labeled-action svg { width: 22px; height: 22px; fill: currentColor; }
-    .btn-labeled-action span { font-size: 12px; font-weight: 500; color: #94a3b8; }
-    .btn-labeled-action.active { color: #3898ff; }
-    .btn-labeled-action.active span { color: #3898ff; font-weight: 600; }
-    .btn-labeled-action.rated { color: #f43f5e; }
-    .btn-labeled-action.rated span { color: #f43f5e; font-weight: 600; }
+    .icon-action-btn:hover { color: #ffffff; transform: translateY(-1px); }
+    .icon-action-btn:active { transform: scale(0.92); }
+    .icon-action-btn svg { width: 22px; height: 22px; fill: currentColor; }
+    .icon-action-btn span {
+      font-size: 12px;
+      font-weight: 500;
+      color: #94a3b8;
+      letter-spacing: 0.1px;
+    }
+    .icon-action-btn.active { color: #60a5fa; }
+    .icon-action-btn.active span { color: #60a5fa; }
 
     @keyframes bouncePop {
       0% { transform: scale(1); }
-      45% { transform: scale(1.28); }
-      100% { transform: scale(1); }
+      40% { transform: scale(1.28) rotate(-8deg); }
+      75% { transform: scale(0.92) rotate(4deg); }
+      100% { transform: scale(1) rotate(0deg); }
     }
-    .btn-labeled-action.animating svg {
-      animation: bouncePop 0.35s var(--ease-out);
+    .icon-action-btn.animating svg {
+      animation: bouncePop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
     /* Lower Flow */
@@ -631,14 +646,23 @@
       z-index: 10;
       width: 100%;
       max-width: 1380px;
-      margin: 12px auto 64px;
+      margin: 20px auto 64px;
       padding: 0 48px;
+      content-visibility: auto;
+      contain-intrinsic-size: 500px;
     }
     @media (max-width: 899px) {
-      .lower-content-container { padding: 0 16px; margin: 10px auto 44px; }
+      .lower-content-container { padding: 0 16px; margin: 12px auto 44px; }
     }
 
-    .section-container { width: 100%; margin-bottom: 34px; text-align: left; }
+    .section-container { width: 100%; margin-bottom: 36px; text-align: left; }
+    .section-header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
     .section-heading {
       font-size: 18px;
       font-weight: 700;
@@ -646,15 +670,24 @@
       color: #fff;
       letter-spacing: -0.2px;
     }
+    .section-header-flex .section-heading { margin-bottom: 0; }
+    .rec-carousel-arrows {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    @media (max-width: 899px) {
+      .rec-carousel-arrows { display: none; }
+    }
 
     /* TV Show Episodes List */
-    .episodes-wrapper { display: none; position: relative; }
+    .episodes-wrapper { display: none; }
 
     .episodes-header-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       gap: 12px;
     }
     .episodes-header-row .section-heading { margin-bottom: 0; }
@@ -663,17 +696,18 @@
       background: transparent;
       border: none;
       color: #fff;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       cursor: pointer;
-      padding: 4px 8px;
+      padding: 5px 8px;
       border-radius: 8px;
-      transition: background-color 0.18s ease;
+      transition: background-color 0.18s ease, transform 0.15s ease;
     }
     .year-picker-btn:hover { background: rgba(255, 255, 255, 0.08); }
+    .year-picker-btn:active { transform: scale(0.96); }
     .year-picker-btn svg { width: 19px; height: 19px; fill: currentColor; }
 
     .season-tab-row,
@@ -731,35 +765,25 @@
       color: #fff;
       transition: background-color 0.2s ease, transform 0.2s var(--ease-out);
     }
-    .ep-card:hover {
-      background: rgba(255, 255, 255, 0.04);
-      transform: translateY(-1px);
-    }
+    .ep-card:hover { background: rgba(255, 255, 255, 0.04); }
     .ep-main-link {
       display: flex;
       align-items: center;
       gap: 14px;
       flex: 1;
       min-width: 0;
+      padding: 4px;
       text-decoration: none;
       color: inherit;
-      padding: 4px;
     }
     .ep-thumb-wrap {
       position: relative;
-      width: 132px;
-      min-width: 132px;
+      width: 142px;
+      min-width: 142px;
       aspect-ratio: 16/9;
       border-radius: 8px;
       overflow: hidden;
-      background: #181a22;
-    }
-    .ep-thumb-wrap::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
-      pointer-events: none;
+      background: #151821;
     }
     .ep-thumb-wrap img {
       width: 100%;
@@ -769,16 +793,21 @@
     }
     .ep-card:hover .ep-thumb-wrap img { transform: scale(1.05); }
 
+    /* Rounded Play Icon directly on thumbnail (NO background circle) */
     .ep-play-icon {
       position: absolute;
-      bottom: 6px;
+      bottom: 7px;
       left: 7px;
-      z-index: 2;
+      width: 16px;
+      height: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.85));
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.85));
+      pointer-events: none;
+      transition: transform 0.2s var(--ease-out);
     }
+    .ep-card:hover .ep-play-icon { transform: scale(1.15); }
     .ep-play-icon svg { width: 15px; height: 15px; fill: #ffffff; }
 
     .ep-info { flex: 1; min-width: 0; }
@@ -794,36 +823,34 @@
     }
     .ep-subtext {
       font-size: 12.5px;
-      font-weight: 500;
-      color: #94a3b8;
+      color: var(--text-muted);
       margin-top: 5px;
+      font-weight: 500;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Floating Pill View More Button (Matching Image 1) */
     .view-more-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      margin: 18px auto 4px;
-      padding: 11px 22px;
+      gap: 6px;
+      margin: 22px auto 4px;
+      padding: 10px 22px;
       border-radius: 999px;
-      background: #202430;
+      background: #232734;
       border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
       color: #fff;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 600;
       cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
       transition: background-color 0.2s ease, transform 0.18s var(--ease-out);
     }
-    .view-more-btn:hover { background: #292e3d; transform: translateY(-1px); }
+    .view-more-btn:hover { background: #2d3242; transform: translateY(-1px); }
     .view-more-btn:active { transform: scale(0.96); }
-    .view-more-btn svg { width: 18px; height: 18px; fill: currentColor; transition: transform 0.2s ease; }
-    .view-more-btn.expanded svg { transform: rotate(180deg); }
+    .view-more-btn svg { width: 18px; height: 18px; fill: currentColor; }
 
     /* Select Year Modal / Bottom Sheet */
     .year-modal-overlay {
@@ -850,7 +877,7 @@
       display: flex;
       flex-direction: column;
       background: #171a24;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 20px;
       padding: 22px 22px 18px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
@@ -932,12 +959,13 @@
       }
     }
 
-    /* 16:9 Recommendations */
+    /* 16:9 Recommendations Carousel */
     .rec-scroll-row {
       display: flex;
       gap: 14px;
       overflow-x: auto;
       scroll-snap-type: x proximity;
+      scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
       padding: 4px 2px 14px;
       scrollbar-width: none;
@@ -945,8 +973,8 @@
     .rec-scroll-row::-webkit-scrollbar { display: none; }
 
     .rec-16-9-card {
-      min-width: 230px;
-      width: 230px;
+      min-width: 240px;
+      width: 240px;
       scroll-snap-align: start;
       text-decoration: none;
       color: #fff;
@@ -957,9 +985,9 @@
       will-change: transform;
     }
     @media (max-width: 599px) {
-      .rec-16-9-card { min-width: 190px; width: 190px; }
+      .rec-16-9-card { min-width: 196px; width: 196px; }
     }
-    .rec-16-9-card:hover { transform: translateY(-3px); }
+    .rec-16-9-card:hover { transform: translateY(-4px); }
     .rec-16-9-card:active { transform: scale(0.96); }
 
     .rec-16-9-thumb {
@@ -971,9 +999,12 @@
       background: var(--card-bg);
       border: 1px solid var(--border-color);
       margin-bottom: 8px;
-      transition: border-color 0.24s ease;
+      transition: border-color 0.24s ease, box-shadow 0.24s ease;
     }
-    .rec-16-9-card:hover .rec-16-9-thumb { border-color: rgba(255, 255, 255, 0.28); }
+    .rec-16-9-card:hover .rec-16-9-thumb {
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+    }
     .rec-16-9-thumb img {
       width: 100%;
       height: 100%;
@@ -1020,8 +1051,8 @@
       max-width: 560px;
       max-height: 82vh;
       overflow-y: auto;
-      background: linear-gradient(180deg, #171a24 0%, #101219 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(180deg, #161a26 0%, #0f121b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 20px;
       padding: 24px 24px 26px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
@@ -1034,7 +1065,7 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .desc-modal-title { font-size: 20px; font-weight: 700; color: #fff; line-height: 1.25; }
     .desc-modal-close {
@@ -1043,34 +1074,25 @@
       height: 34px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background-color 0.18s ease;
+      transition: background-color 0.18s ease, transform 0.18s ease;
     }
-    .desc-modal-close:hover { background: rgba(255, 255, 255, 0.2); }
+    .desc-modal-close:hover { background: rgba(255, 255, 255, 0.2); transform: scale(1.06); }
     .desc-modal-close svg { width: 18px; height: 18px; fill: #fff; }
     .desc-modal-meta { font-size: 13px; font-weight: 500; color: var(--text-muted); margin-bottom: 14px; }
-    .desc-modal-body { font-size: 14.5px; line-height: 1.68; color: #cbd5e1; user-select: text; white-space: pre-line; }
+    .desc-modal-body { font-size: 14.5px; line-height: 1.65; color: #cbd5e1; user-select: text; white-space: pre-line; }
     .desc-modal-genres {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      align-items: center;
       margin-top: 18px;
       padding-top: 16px;
       border-top: 1px solid var(--border-color);
-    }
-    .genre-pill-chip {
-      padding: 5px 12px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #f8fafc;
     }
     @media (max-width: 599px) {
       .desc-modal-overlay { align-items: flex-end; padding: 0; }
@@ -1082,12 +1104,12 @@
       bottom: 36px;
       left: 50%;
       transform: translate(-50%, 10px);
-      background: rgba(22, 24, 33, 0.96);
+      background: rgba(18, 21, 30, 0.94);
       backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
       color: #fff;
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-radius: 24px;
       font-size: 13px;
       font-weight: 600;
@@ -1125,7 +1147,7 @@
     <!-- Hero Billboard Section -->
     <div class="hero-billboard-wrap">
 
-      <!-- Background Media Box (Banner + Trailer) -->
+      <!-- Background Media Box (Banner Only + Trailer) -->
       <div class="hero-media-box" id="heroMediaBox">
         <img id="heroBanner" class="hero-banner-img" src="" alt="Banner" decoding="async" fetchpriority="high">
         <div id="heroTrailerHost" class="hero-trailer-host"></div>
@@ -1142,12 +1164,16 @@
         <img id="contentLogo" class="brand-logo-img" src="" alt="Logo" style="display: none;">
         <h1 id="contentTitle" class="title-fallback-text" style="display: none;"></h1>
 
-        <div class="status-highlight-row" id="statusHighlightRow"></div>
+        <div class="watchlist-status-tag" id="watchlistStatusTag">
+          <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+          <span>In Your Watchlist</span>
+        </div>
+
         <div class="meta-pills-row" id="metaPillsRow"></div>
-        <div class="cta-stack-container" id="ctaContainer"></div>
-        <div class="genres-tags-line" id="genresTagsLine" style="display: none;"></div>
+        <div class="cta-buttons-stack" id="ctaContainer"></div>
+        <div class="genres-carousel-wrap" id="genresTagsLine" style="display: none;"></div>
         <div class="description-para" id="contentDescription" style="display: none;"></div>
-        <div class="companion-actions-row" id="companionActionsRow"></div>
+        <div class="icon-actions-row" id="iconActionsRow"></div>
       </div>
 
     </div>
@@ -1155,7 +1181,7 @@
     <!-- Lower Content (Episodes & Recommendations) -->
     <div class="lower-content-container">
 
-      <!-- TV Shows / Shows Episodes Section -->
+      <!-- TV Shows Episodes Section -->
       <div class="section-container episodes-wrapper" id="episodesSection">
         <div class="episodes-header-row">
           <div class="section-heading">Episodes</div>
@@ -1167,15 +1193,22 @@
         <div class="month-tab-row" id="monthTabsRow" style="display: none;"></div>
         <div class="season-tab-row" id="seasonTabsRow" style="display: none;"></div>
         <div class="episodes-list" id="episodesList"></div>
-        <button class="view-more-btn" id="btnViewMoreEpisodes" style="display: none;">
-          <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-          <span>View More</span>
-        </button>
+        <button class="view-more-btn" id="btnViewMoreEpisodes" style="display: none;"></button>
       </div>
 
-      <!-- 16:9 Recommendations (Poster.h) -->
+      <!-- 16:9 Recommendations Carousel -->
       <div class="section-container">
-        <div class="section-heading">More Like This</div>
+        <div class="section-header-flex">
+          <div class="section-heading">More Like This</div>
+          <div class="rec-carousel-arrows">
+            <button type="button" class="carousel-nav-arrow" id="recPrevBtn" aria-label="Scroll recommendations left">
+              <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            </button>
+            <button type="button" class="carousel-nav-arrow" id="recNextBtn" aria-label="Scroll recommendations right">
+              <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </button>
+          </div>
+        </div>
         <div class="rec-scroll-row" id="recommendationsGrid"></div>
       </div>
 
@@ -1245,6 +1278,9 @@
     const userApp = initializeApp(userConfig, "userApp");
     const userDb = getFirestore(userApp);
 
+    // Rounded Play Icon SVG (used across CTAs & Episode thumbnails)
+    const ROUNDED_PLAY_SVG = `<svg viewBox="0 0 24 24"><path d="M7.5 5.6C7.5 4.72 8.46 4.18 9.21 4.64L19.01 10.64C19.73 11.08 19.73 12.12 19.01 12.56L9.21 18.56C8.46 19.02 7.5 18.48 7.5 17.6V5.6Z"/></svg>`;
+
     // Month Constants (supports JAN, FEB/FAB, MAR, APR/APRL, MAY, JUN, JUL, AUG, SEP, OCT, NOV, DEC)
     const MONTH_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const MONTH_TOKEN_MAP = {
@@ -1285,7 +1321,6 @@
     let availableYears = [];
     let selectedYear = null;
     let selectedMonthIdx = null;
-    let latestEpisodeInfo = null;
 
     const urlParams = new URLSearchParams(window.location.search);
     const contentId = urlParams.get('preview') || urlParams.get('watch');
@@ -1351,7 +1386,6 @@
       return null;
     }
 
-    // Parse keys like "DEC-2026", "FAB-2025", "APRL-2024", "JAN_2026"
     function parseMonthYearKey(key) {
       const m = String(key || '').trim().match(/^([A-Za-z]+)[-_ ]+(\d{4})$/);
       if (!m) return null;
@@ -1360,7 +1394,6 @@
       return { monthIdx, year: m[2] };
     }
 
-    // Parse date strings from episode Release_Date if present in legacy Season arrays
     function parseDateToYearMonth(val) {
       if (!val) return null;
       const str = String(val).trim();
@@ -1392,23 +1425,9 @@
       return null;
     }
 
-    function formatShortDayMonth(dateStr, fallbackMonthIdx) {
-      if (dateStr) {
-        const s = String(dateStr).trim();
-        const m = s.match(/(\d{1,2})\s+([A-Za-z]{3,})/);
-        if (m) return `${m[1]} ${m[2].slice(0, 3)}`;
-        const iso = s.match(/^\d{4}[-/](\d{1,2})[-/](\d{1,2})/);
-        if (iso) {
-          const mi = parseInt(iso[1], 10) - 1;
-          if (MONTH_LABELS[mi]) return `${parseInt(iso[2], 10)} ${MONTH_LABELS[mi]}`;
-        }
-      }
-      return fallbackMonthIdx !== null && MONTH_LABELS[fallbackMonthIdx] ? MONTH_LABELS[fallbackMonthIdx] : '';
-    }
-
     function buildTVShowYearMonthData(item) {
       const grouped = {};
-      if (!item) return { grouped, years: [], latest: null };
+      if (!item) return { grouped, years: [] };
 
       const addEp = (year, monthIdx, epObj, seasonKey, monthKey, epIndex) => {
         if (!epObj || typeof epObj !== 'object') return;
@@ -1453,24 +1472,40 @@
       }
 
       const years = Object.keys(grouped).sort((a, b) => Number(b) - Number(a));
-      let latest = null;
-      if (years.length > 0) {
-        const latestYr = years[0];
-        const months = Object.keys(grouped[latestYr]).map(Number).sort((a, b) => a - b);
+      return { grouped, years };
+    }
+
+    function getLatestEpisodeInfo() {
+      if (currentCollection === "TV Shows" && availableYears.length > 0) {
+        const latestYr = availableYears[0];
+        const months = Object.keys(tvEpisodesByYear[latestYr] || {}).map(Number).sort((a, b) => a - b);
         const latestMo = months[months.length - 1];
-        const eps = grouped[latestYr][latestMo] || [];
-        if (eps.length > 0) {
-          const ep = eps[eps.length - 1];
-          latest = {
-            year: latestYr,
-            monthIdx: latestMo,
-            ep,
-            shortDate: formatShortDayMonth(ep.Release_Date || ep.Release_date || ep["Release Date"], latestMo)
+        const list = tvEpisodesByYear[latestYr]?.[latestMo] || [];
+        const latestEp = list[list.length - 1];
+        if (latestEp) {
+          const epSeasonParam = latestEp._seasonKey ? `&season=${encodeURIComponent(latestEp._seasonKey)}` : '';
+          const epMonthParam = latestEp._monthKey ? `&month=${encodeURIComponent(latestEp._monthKey)}` : '';
+          const epNum = (latestEp._epIndex ?? (list.length - 1)) + 1;
+          const dateLabel = latestEp.Release_Date || latestEp.Release_date || latestEp["Release Date"] || `${MONTH_LABELS[latestMo]} ${latestYr}`;
+          return {
+            href: `1.html?watch=${currentItem.id}${epSeasonParam}${epMonthParam}&ep=${epNum}`,
+            subTag: dateLabel
           };
         }
       }
 
-      return { grouped, years, latest };
+      const seasons = Object.keys(currentItem).filter(k => k.toLowerCase().startsWith('season'));
+      if (seasons.length > 0) {
+        const lastSeason = seasons[seasons.length - 1];
+        const arr = Array.isArray(currentItem[lastSeason]) ? currentItem[lastSeason] : [];
+        const sNum = lastSeason.replace(/\D/g, '') || '1';
+        const epNum = Math.max(1, arr.length);
+        return {
+          href: `1.html?watch=${currentItem.id}&season=${encodeURIComponent(lastSeason)}&ep=${epNum}`,
+          subTag: `S${sNum} E${epNum}`
+        };
+      }
+      return null;
     }
 
     // Description Modal Open / Close Helpers
@@ -1484,7 +1519,9 @@
 
       const genresWrap = document.getElementById('descModalGenres');
       if (Array.isArray(genreItems) && genreItems.length > 0) {
-        genresWrap.innerHTML = genreItems.map(g => `<span class="genre-pill-chip">${escapeHtml(g)}</span>`).join('');
+        genresWrap.innerHTML = genreItems.map((g, i) =>
+          `${i > 0 ? '<span class="genre-pipe-sep">|</span>' : ''}<span class="genre-text-item">${escapeHtml(g)}</span>`
+        ).join('');
         genresWrap.style.display = 'flex';
       } else {
         genresWrap.style.display = 'none';
@@ -1756,7 +1793,6 @@
           const parsedTV = buildTVShowYearMonthData(currentItem);
           tvEpisodesByYear = parsedTV.grouped;
           availableYears = parsedTV.years;
-          latestEpisodeInfo = parsedTV.latest;
           if (availableYears.length > 0) {
             selectedYear = availableYears[0];
             const monthsInYear = Object.keys(tvEpisodesByYear[selectedYear]).map(Number).sort((a, b) => a - b);
@@ -1770,32 +1806,6 @@
       }
 
       return currentItem;
-    }
-
-    function renderStatusHighlightRow() {
-      const row = document.getElementById('statusHighlightRow');
-      const isInWatchlist = userWatchlist.includes(currentItem.id);
-      const badge = currentItem.Badge || currentItem.Tag || '';
-      const parts = [];
-
-      if (isInWatchlist) {
-        parts.push(`
-          <span class="status-wl-tag">
-            <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
-            <span>Up Next from your Watchlist</span>
-          </span>
-        `);
-      }
-      if (badge) {
-        parts.push(`<span class="status-new-tag">${escapeHtml(badge)}</span>`);
-      }
-
-      if (parts.length > 0) {
-        row.innerHTML = parts.join('<span class="status-dot">•</span>');
-        row.style.display = 'flex';
-      } else {
-        row.style.display = 'none';
-      }
     }
 
     function renderPreviewUI() {
@@ -1845,8 +1855,6 @@
         titleFallback.style.display = 'block';
       }
 
-      renderStatusHighlightRow();
-
       const metaRow = document.getElementById('metaPillsRow');
       const metaParts = [];
       const plainMetaParts = [];
@@ -1869,7 +1877,7 @@
       const duration = currentItem.Duration || currentItem.duration || currentItem.Runtime || currentItem.runtime;
       if (duration) { metaParts.push(`<span>${escapeHtml(duration)}</span>`); plainMetaParts.push(duration); }
 
-      const lang = Array.isArray(currentItem.Language) ? `${currentItem.Language.length} Languages` : currentItem.Language;
+      const lang = Array.isArray(currentItem.Language) ? currentItem.Language.join(', ') : currentItem.Language;
       if (lang) { metaParts.push(`<span>${escapeHtml(lang)}</span>`); plainMetaParts.push(lang); }
 
       const rating = currentItem.Rating || currentItem.rating || currentItem.IMDb || currentItem.imdb;
@@ -1877,7 +1885,10 @@
 
       metaRow.innerHTML = metaParts.join(' <span class="sep">•</span> ');
 
-      // Genres Line (Below CTA, matches Image 4 & 5)
+      // Render CTA Buttons (White Play/Subscribe + Dark Secondary)
+      renderCTAButtons();
+
+      // Genres: pipe-separated white text inside horizontal carousel
       const genresEl = document.getElementById('genresTagsLine');
       const rawGenres = currentItem.Genres || currentItem.genres || '';
       const genreItems = rawGenres
@@ -1885,23 +1896,34 @@
         : [];
 
       if (genreItems.length > 0) {
-        if (genreItems.length > 4) {
-          genresEl.innerHTML = `
-            <div class="genres-carousel-wrap">
-              <div class="genres-carousel-track">
-                ${genreItems.map(g => `<span class="genre-inline-item">${escapeHtml(g)}</span>`).join('<span class="pipe">|</span>')}
-              </div>
-            </div>
-          `;
-        } else {
-          genresEl.innerHTML = genreItems.map(g => escapeHtml(g)).join(' <span class="pipe">|</span> ');
+        const itemsHtml = genreItems.map((g, idx) =>
+          `${idx > 0 ? '<span class="genre-pipe-sep">|</span>' : ''}<span class="genre-text-item">${escapeHtml(g)}</span>`
+        ).join('');
+
+        genresEl.innerHTML = `
+          <div class="genres-carousel-track" id="genresCarouselTrack">
+            ${itemsHtml}
+          </div>
+          ${genreItems.length > 3 ? `
+          <button type="button" class="carousel-nav-arrow" id="genrePrevBtn" aria-label="Scroll genres left">
+            <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+          </button>
+          <button type="button" class="carousel-nav-arrow" id="genreNextBtn" aria-label="Scroll genres right">
+            <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+          </button>` : ''}
+        `;
+        genresEl.style.display = 'flex';
+
+        if (genreItems.length > 3) {
+          const track = document.getElementById('genresCarouselTrack');
+          document.getElementById('genrePrevBtn').onclick = () => track.scrollBy({ left: -180, behavior: 'smooth' });
+          document.getElementById('genreNextBtn').onclick = () => track.scrollBy({ left: 180, behavior: 'smooth' });
         }
-        genresEl.style.display = 'block';
       } else {
         genresEl.style.display = 'none';
       }
 
-      // Description with "..more" popup trigger
+      // Description with "..more" popup trigger if long
       const descEl = document.getElementById('contentDescription');
       const rawDesc = String(currentItem.Discription || currentItem.Description || currentItem.description || '').trim();
       const MAX_DESC_CHARS = 155;
@@ -1927,8 +1949,9 @@
         descEl.style.display = 'none';
       }
 
-      renderCTAButtons();
-      renderCompanionActions();
+      // Icon + Text Actions (Watchlist & Share only — NO Rate Now)
+      renderIconActions();
+      updateWatchlistButtonState();
 
       if (contentType === 'show') {
         renderEpisodesSection();
@@ -1941,16 +1964,15 @@
       const ctaBox = document.getElementById('ctaContainer');
       let html = '';
 
+      const firstEpTag = contentType === 'show' ? 'S1 E1' : '';
+
       if (!hasAccess) {
         const studioParam = currentItem.Studio || currentItem.Channel || currentItem.Partner || '';
-        const epTag = contentType === 'show'
-          ? (latestEpisodeInfo?.shortDate || 'S1 E1')
-          : '';
         html = `
-          <a class="btn-hotstar-primary" href="1.html?action=subscribe&studio=${encodeURIComponent(studioParam)}">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <a class="btn-primary-white" href="1.html?action=subscribe&studio=${encodeURIComponent(studioParam)}">
+            ${ROUNDED_PLAY_SVG}
             <span>Subscribe to Watch</span>
-            ${epTag ? `<span class="cta-sub-tag">${escapeHtml(epTag)}</span>` : ''}
+            ${firstEpTag ? `<span class="cta-sub-tag">${firstEpTag}</span>` : ''}
           </a>
         `;
       } else {
@@ -1959,58 +1981,41 @@
           resumeKey = `${currentItem.id}_${currentSeasonKey}_ep0`;
         }
         const savedTime = parseFloat(localStorage.getItem(`progress_${resumeKey}`) || '0');
-        const savedPct = parseFloat(localStorage.getItem(`progress_pct_${resumeKey}`) || '22');
         const hasWatchedBefore = savedTime > 15;
 
-        const latestHref = latestEpisodeInfo
-          ? `1.html?watch=${currentItem.id}${latestEpisodeInfo.ep._seasonKey ? `&season=${encodeURIComponent(latestEpisodeInfo.ep._seasonKey)}` : ''}${latestEpisodeInfo.ep._monthKey ? `&month=${encodeURIComponent(latestEpisodeInfo.ep._monthKey)}` : ''}&ep=${(latestEpisodeInfo.ep._epIndex ?? 0) + 1}`
-          : `1.html?watch=${currentItem.id}&action=starting`;
-
         if (hasWatchedBefore && contentType !== 'live') {
-          const resumeTag = contentType === 'show' ? (latestEpisodeInfo?.shortDate || 'Continue') : '';
-          const secondaryHtml = (contentType === 'show' && latestEpisodeInfo)
-            ? `
-              <a class="btn-hotstar-secondary" href="${latestHref}">
-                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          const latestInfo = contentType === 'show' ? getLatestEpisodeInfo() : null;
+
+          html = `
+            <a class="btn-primary-white" href="1.html?watch=${currentItem.id}&action=resume">
+              ${ROUNDED_PLAY_SVG}
+              <span>Resume</span>
+              ${firstEpTag ? `<span class="cta-sub-tag">${firstEpTag}</span>` : ''}
+              <div class="resume-progress-bar"><div class="resume-progress-fill" style="width: 24%;"></div></div>
+            </a>
+            ${latestInfo ? `
+              <a class="btn-secondary-dark" href="${latestInfo.href}">
+                ${ROUNDED_PLAY_SVG}
                 <span>Watch Latest Episode</span>
-                ${latestEpisodeInfo.shortDate ? `<span class="cta-sub-tag">${escapeHtml(latestEpisodeInfo.shortDate)}</span>` : ''}
+                <span class="cta-sub-tag">${escapeHtml(latestInfo.subTag)}</span>
               </a>
-            `
-            : `
-              <a class="btn-hotstar-secondary" href="1.html?watch=${currentItem.id}&action=starting">
-                <svg viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+            ` : `
+              <a class="btn-secondary-dark" href="1.html?watch=${currentItem.id}&action=starting">
+                ${ROUNDED_PLAY_SVG}
                 <span>Watch from Beginning</span>
               </a>
-            `;
-
-          html = `
-            <a class="btn-hotstar-primary" href="1.html?watch=${currentItem.id}&action=resume">
-              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              <span>Resume</span>
-              ${resumeTag ? `<span class="cta-sub-tag">${escapeHtml(resumeTag)}</span>` : ''}
-              <div class="btn-progress-track"><div class="btn-progress-fill" style="width:${Math.min(100, Math.max(8, savedPct))}%"></div></div>
-            </a>
-            ${secondaryHtml}
-          `;
-        } else if (contentType === 'show' && latestEpisodeInfo) {
-          html = `
-            <a class="btn-hotstar-primary" href="${latestHref}">
-              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              <span>Watch Latest Episode</span>
-              ${latestEpisodeInfo.shortDate ? `<span class="cta-sub-tag">${escapeHtml(latestEpisodeInfo.shortDate)}</span>` : ''}
-            </a>
+            `}
           `;
         } else {
           let label = "Watch Movie";
-          let subTag = "";
-          if (contentType === 'show') { label = "Watch Now"; subTag = "S1 E1"; }
-          else if (contentType === 'live') { label = "Watch Live"; }
+          if (contentType === 'show') label = "Watch Show";
+          else if (contentType === 'live') label = "Watch Live";
 
           html = `
-            <a class="btn-hotstar-primary" href="1.html?watch=${currentItem.id}&action=starting">
-              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <a class="btn-primary-white" href="1.html?watch=${currentItem.id}&action=starting">
+              ${ROUNDED_PLAY_SVG}
               <span>${label}</span>
-              ${subTag ? `<span class="cta-sub-tag">${subTag}</span>` : ''}
+              ${firstEpTag ? `<span class="cta-sub-tag">${firstEpTag}</span>` : ''}
             </a>
           `;
         }
@@ -2019,30 +2024,18 @@
       ctaBox.innerHTML = html;
     }
 
-    function renderCompanionActions() {
-      const box = document.getElementById('companionActionsRow');
-      const isRated = localStorage.getItem(`rated_${currentItem.id}`) === '1';
-
-      box.innerHTML = `
-        <button type="button" class="btn-labeled-action" id="btnWatchlist" title="Watchlist">
+    function renderIconActions() {
+      const row = document.getElementById('iconActionsRow');
+      row.innerHTML = `
+        <button type="button" class="icon-action-btn" id="btnWatchlist" title="Add to Watchlist">
           <svg id="wlIcon" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-          <span id="wlLabel">Watchlist</span>
+          <span>Watchlist</span>
         </button>
-        <button type="button" class="btn-labeled-action" id="btnShare" title="Share">
-          <svg viewBox="0 0 24 24"><path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z"/></svg>
+        <button type="button" class="icon-action-btn" id="btnShare" title="Share Content">
+          <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
           <span>Share</span>
         </button>
-        <button type="button" class="btn-labeled-action ${isRated ? 'rated' : ''}" id="btnRate" title="Rate">
-          <svg id="rateIcon" viewBox="0 0 24 24">
-            ${isRated
-              ? '<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>'
-              : '<path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/>'}
-          </svg>
-          <span>${isRated ? 'Rated' : 'Rate'}</span>
-        </button>
       `;
-
-      updateWatchlistButtonState();
       attachActionListeners();
     }
 
@@ -2054,14 +2047,20 @@
       clearTimeout(trailerTimeout);
       trailerTimeout = setTimeout(() => {
         if (!trailerUrl) {
-          trailerStatusText.style.display = "none";
+          trailerStatusText.innerText = "TRAILER UNAVAILABLE";
+          trailerStatusText.classList.remove('live-dot');
+          trailerStatusText.style.display = "flex";
           return;
         }
 
         const ytId = extractYouTubeId(trailerUrl);
 
         if (ytId) {
-          if (typeof YT === 'undefined' || !YT.Player) return;
+          if (typeof YT === 'undefined' || !YT.Player) {
+            trailerStatusText.innerText = "TRAILER UNAVAILABLE";
+            trailerStatusText.style.display = "flex";
+            return;
+          }
 
           host.innerHTML = `<div id="ytTrailerActualPlayer"></div>`;
           host.classList.add('playing');
@@ -2087,7 +2086,8 @@
               },
               onError: () => {
                 host.classList.remove('playing');
-                trailerStatusText.style.display = 'none';
+                trailerStatusText.classList.remove('live-dot');
+                trailerStatusText.innerText = "TRAILER UNAVAILABLE";
               }
             }
           });
@@ -2103,6 +2103,10 @@
             host.classList.remove('playing');
             trailerStatusText.style.display = 'none';
           };
+        } else {
+          trailerStatusText.innerText = "TRAILER UNAVAILABLE";
+          trailerStatusText.classList.remove('live-dot');
+          trailerStatusText.style.display = "flex";
         }
       }, 2400);
     }
@@ -2132,6 +2136,9 @@
 
       const thumbUrl = getHorizontalImage(currentItem);
       const fallbackThumb = safeUrl(currentItem.Banner || currentItem.Poster || '');
+
+      const chevronDown = `<svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>`;
+      const chevronUp = `<svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6 1.41 1.41z"/></svg>`;
 
       // TV Shows: Year & Months mode
       if (currentCollection === "TV Shows" && availableYears.length > 0) {
@@ -2172,21 +2179,18 @@
           const epSeasonParam = ep._seasonKey ? `&season=${encodeURIComponent(ep._seasonKey)}` : '';
           const epMonthParam = ep._monthKey ? `&month=${encodeURIComponent(ep._monthKey)}` : '';
           const epNum = (ep._epIndex ?? idx) + 1;
-          const seasonNum = ep._seasonKey ? (ep._seasonKey.replace(/\D/g, '') || '') : '';
-          const sePrefix = seasonNum ? `S${seasonNum} E${epNum}` : `E${epNum}`;
-          const subParts = [sePrefix, epDate];
-          if (ep.Duration) subParts.push(ep.Duration);
+          const seasonPrefix = ep._seasonKey ? `S${ep._seasonKey.replace(/\D/g, '') || '1'} E${epNum} • ` : '';
 
           return `
             <div class="ep-card">
               <a class="ep-main-link" href="1.html?watch=${currentItem.id}${epSeasonParam}${epMonthParam}&ep=${epNum}">
                 <div class="ep-thumb-wrap">
                   <img src="${epThumb}" alt="${escapeHtml(ep.Name || '')}" loading="lazy" onerror="if(this.src!=='${fallbackThumb}') this.src='${fallbackThumb}';">
-                  <div class="ep-play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                  <div class="ep-play-icon">${ROUNDED_PLAY_SVG}</div>
                 </div>
                 <div class="ep-info">
                   <div class="ep-name">${escapeHtml(ep.Name || ep.Title || `Episode ${epNum}`)}</div>
-                  <div class="ep-subtext">${escapeHtml(subParts.join(' • '))}</div>
+                  <div class="ep-subtext">${escapeHtml(seasonPrefix + epDate)}${ep.Duration ? ` • ${escapeHtml(ep.Duration)}` : ''}</div>
                 </div>
               </a>
             </div>
@@ -2195,8 +2199,7 @@
 
         if (epList.length > 8) {
           viewMoreBtn.style.display = 'flex';
-          viewMoreBtn.classList.toggle('expanded', showAllEpisodes);
-          viewMoreBtn.querySelector('span').innerText = showAllEpisodes ? 'View Less' : 'View More';
+          viewMoreBtn.innerHTML = showAllEpisodes ? `${chevronUp}<span>View Less</span>` : `${chevronDown}<span>View More</span>`;
           viewMoreBtn.onclick = () => {
             showAllEpisodes = !showAllEpisodes;
             renderEpisodesSection();
@@ -2233,21 +2236,16 @@
 
       listEl.innerHTML = slice.map((ep, idx) => {
         const epThumb = safeUrl(ep.Thumbnail || ep.Poster || thumbUrl);
-        const subParts = [`S${seasonNum} E${idx + 1}`];
-        const epDate = ep.Release_Date || ep.Release_date || ep["Release Date"];
-        if (epDate) subParts.push(epDate);
-        if (ep.Duration) subParts.push(ep.Duration);
-
         return `
           <div class="ep-card">
             <a class="ep-main-link" href="1.html?watch=${currentItem.id}&season=${encodeURIComponent(currentSeasonKey)}&ep=${idx + 1}">
               <div class="ep-thumb-wrap">
                 <img src="${epThumb}" alt="${escapeHtml(ep.Name || '')}" loading="lazy" onerror="if(this.src!=='${fallbackThumb}') this.src='${fallbackThumb}';">
-                <div class="ep-play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                <div class="ep-play-icon">${ROUNDED_PLAY_SVG}</div>
               </div>
               <div class="ep-info">
                 <div class="ep-name">${escapeHtml(ep.Name || `Episode ${idx + 1}`)}</div>
-                <div class="ep-subtext">${escapeHtml(subParts.join(' • '))}</div>
+                <div class="ep-subtext">S${seasonNum} E${idx + 1}${ep.Duration ? ` • ${escapeHtml(ep.Duration)}` : ''}</div>
               </div>
             </a>
           </div>
@@ -2256,8 +2254,7 @@
 
       if (epList.length > 6) {
         viewMoreBtn.style.display = 'flex';
-        viewMoreBtn.classList.toggle('expanded', showAllEpisodes);
-        viewMoreBtn.querySelector('span').innerText = showAllEpisodes ? 'View Less' : 'View More';
+        viewMoreBtn.innerHTML = showAllEpisodes ? `${chevronUp}<span>View Less</span>` : `${chevronDown}<span>View More</span>`;
         viewMoreBtn.onclick = () => {
           showAllEpisodes = !showAllEpisodes;
           renderEpisodesSection();
@@ -2281,6 +2278,7 @@
 
     function updateWatchlistButtonState() {
       const btn = document.getElementById('btnWatchlist');
+      const statusTag = document.getElementById('watchlistStatusTag');
       if (!btn || !currentItem) return;
       const isAdded = userWatchlist.includes(currentItem.id);
       btn.classList.toggle('active', isAdded);
@@ -2288,9 +2286,7 @@
       document.getElementById('wlIcon').innerHTML = isAdded
         ? '<path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/>'
         : '<path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>';
-      const lbl = document.getElementById('wlLabel');
-      if (lbl) lbl.innerText = isAdded ? 'Added' : 'Watchlist';
-      renderStatusHighlightRow();
+      if (statusTag) statusTag.style.display = isAdded ? 'flex' : 'none';
     }
 
     function attachActionListeners() {
@@ -2396,28 +2392,15 @@
           }
         };
       }
-
-      const rateBtn = document.getElementById('btnRate');
-      if (rateBtn) {
-        rateBtn.onclick = () => {
-          rateBtn.classList.remove('animating');
-          void rateBtn.offsetWidth;
-          rateBtn.classList.add('animating');
-
-          const nextRated = !(localStorage.getItem(`rated_${currentItem.id}`) === '1');
-          localStorage.setItem(`rated_${currentItem.id}`, nextRated ? '1' : '0');
-          rateBtn.classList.toggle('rated', nextRated);
-          rateBtn.querySelector('span').innerText = nextRated ? 'Rated' : 'Rate';
-          document.getElementById('rateIcon').innerHTML = nextRated
-            ? '<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>'
-            : '<path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/>';
-          showToast(nextRated ? "Thanks for rating!" : "Rating removed");
-        };
-      }
     }
 
     async function fetchRecommendations() {
       const grid = document.getElementById('recommendationsGrid');
+      const recPrev = document.getElementById('recPrevBtn');
+      const recNext = document.getElementById('recNextBtn');
+      if (recPrev) recPrev.onclick = () => grid.scrollBy({ left: -520, behavior: 'smooth' });
+      if (recNext) recNext.onclick = () => grid.scrollBy({ left: 520, behavior: 'smooth' });
+
       try {
         const snap = await getDocs(collection(contentDb, currentCollection));
         let items = [];
