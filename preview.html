@@ -105,29 +105,6 @@
       pointer-events: auto;
     }
 
-    .nav-downloads-link {
-      height: 38px;
-      padding: 0 14px;
-      border-radius: 20px;
-      background: rgba(15, 16, 23, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      backdrop-filter: blur(12px);
-      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease-out);
-    }
-    .nav-downloads-link:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.35);
-      transform: scale(1.03);
-    }
-    .nav-downloads-link svg { width: 16px; height: 16px; fill: currentColor; }
-
     .nav-close-btn {
       background: rgba(15, 16, 23, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -598,7 +575,7 @@
     .btn-hotstar-secondary:active { transform: scale(0.96); background: rgba(255, 255, 255, 0.22); }
     .btn-hotstar-secondary svg { width: 17px; height: 17px; fill: currentColor; }
 
-    /* Square Companion Buttons (Watchlist, Download, Share) */
+    /* Square Companion Buttons (Watchlist, Share) */
     .btn-square-companion {
       width: 52px;
       height: 52px;
@@ -627,17 +604,6 @@
       border-color: var(--accent-blue);
       color: #60a5fa;
       box-shadow: 0 0 18px rgba(20, 128, 240, 0.22);
-    }
-    .btn-square-companion.downloaded {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: #10b981;
-      color: #34d399;
-    }
-    .dl-pct-label {
-      font-size: 11px;
-      font-weight: 800;
-      color: #60a5fa;
-      line-height: 1;
     }
 
     @keyframes bouncePop {
@@ -676,31 +642,69 @@
 
     /* TV Show Episodes List */
     .episodes-wrapper { display: none; }
-    .season-tab-row {
+
+    .episodes-header-row {
       display: flex;
-      gap: 22px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+    .episodes-header-row .section-heading {
+      margin-bottom: 0;
+    }
+
+    .year-picker-btn {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 10px;
+      transition: background-color 0.18s ease, transform 0.15s ease;
+    }
+    .year-picker-btn:hover { background: rgba(255, 255, 255, 0.08); }
+    .year-picker-btn:active { transform: scale(0.96); }
+    .year-picker-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+    .season-tab-row,
+    .month-tab-row {
+      display: flex;
+      gap: 24px;
       border-bottom: 1px solid var(--border-color);
       padding-bottom: 10px;
       margin-bottom: 18px;
       overflow-x: auto;
       scrollbar-width: none;
+      scroll-behavior: smooth;
     }
-    .season-tab-row::-webkit-scrollbar { display: none; }
-    .season-btn {
+    .season-tab-row::-webkit-scrollbar,
+    .month-tab-row::-webkit-scrollbar { display: none; }
+
+    .season-btn,
+    .month-btn {
       background: none;
       border: none;
       color: var(--text-muted);
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       position: relative;
-      padding-bottom: 6px;
+      padding: 4px 2px 6px;
       transition: color 0.18s ease;
     }
-    .season-btn:hover { color: #e2e8f0; }
-    .season-btn.active { color: #fff; }
-    .season-btn.active::after {
+    .season-btn:hover,
+    .month-btn:hover { color: #e2e8f0; }
+    .season-btn.active,
+    .month-btn.active { color: #fff; }
+    .season-btn.active::after,
+    .month-btn.active::after {
       content: '';
       position: absolute;
       bottom: -11px;
@@ -708,7 +712,7 @@
       right: 0;
       height: 2.5px;
       border-radius: 2px;
-      background: linear-gradient(90deg, var(--accent-blue), #fff);
+      background: #fff;
     }
 
     .episodes-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
@@ -792,30 +796,6 @@
     }
     .ep-subtext { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
 
-    .ep-dl-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      font-size: 10.5px;
-      font-weight: 800;
-      transition: background-color 0.18s ease, border-color 0.18s ease;
-    }
-    .ep-dl-btn:hover { background: rgba(255, 255, 255, 0.18); }
-    .ep-dl-btn.downloaded {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: #10b981;
-      color: #34d399;
-    }
-    .ep-dl-btn svg { width: 17px; height: 17px; fill: currentColor; }
-
     .view-more-btn {
       display: flex;
       align-items: center;
@@ -839,6 +819,128 @@
       transform: translateY(-1px);
     }
     .view-more-btn:active { transform: scale(0.96); }
+
+    /* Select Year Modal / Bottom Sheet */
+    .year-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 320;
+      background: rgba(5, 6, 10, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease-out);
+    }
+    .year-modal-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .year-modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      background: #171a24;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 22px 22px 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.28s var(--ease-out);
+    }
+    .year-modal-overlay.open .year-modal-card { transform: translateY(0) scale(1); }
+
+    .year-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .year-modal-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .year-modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+    .year-modal-close:hover { background: rgba(255, 255, 255, 0.12); }
+    .year-modal-close svg { width: 22px; height: 22px; fill: #fff; }
+
+    .year-modal-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-bottom: 8px;
+    }
+    .year-option-row {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .year-option-row:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+    }
+    .year-option-row.active {
+      color: #ffffff;
+    }
+    .year-option-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .year-check-slot {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .year-check-slot svg { width: 18px; height: 18px; fill: #ffffff; }
+    .year-option-count {
+      font-size: 15px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+    .year-option-row.active .year-option-count {
+      color: #cbd5e1;
+    }
+
+    @media (max-width: 599px) {
+      .year-modal-overlay { align-items: flex-end; padding: 0; }
+      .year-modal-card {
+        max-width: 100%;
+        border-radius: 22px 22px 0 0;
+        max-height: 75vh;
+        padding: 22px 20px 26px;
+      }
+    }
 
     /* 16:9 Recommendations */
     .rec-scroll-row {
@@ -1007,10 +1109,6 @@
   <div class="sticky-top-nav" id="stickyTopNav">
     <div class="sticky-nav-title" id="stickyNavTitle"></div>
     <div class="nav-right-actions">
-      <a class="nav-downloads-link" href="download.html" title="Offline Downloads">
-        <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm7-18v10.17l3.59-3.58L17 10l-5 5-5-5 1.41-1.41L11 12.17V2h1z"/></svg>
-        <span>Downloads</span>
-      </a>
       <button class="nav-close-btn" onclick="window.history.back()" title="Close">
         <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
       </button>
@@ -1061,8 +1159,15 @@
 
       <!-- TV Shows Episodes Section -->
       <div class="section-container episodes-wrapper" id="episodesSection">
-        <div class="section-heading">Episodes</div>
-        <div class="season-tab-row" id="seasonTabsRow"></div>
+        <div class="episodes-header-row">
+          <div class="section-heading">Episodes</div>
+          <button type="button" class="year-picker-btn" id="yearPickerBtn" style="display: none;">
+            <span id="selectedYearText"></span>
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </button>
+        </div>
+        <div class="month-tab-row" id="monthTabsRow" style="display: none;"></div>
+        <div class="season-tab-row" id="seasonTabsRow" style="display: none;"></div>
         <div class="episodes-list" id="episodesList"></div>
         <button class="view-more-btn" id="btnViewMoreEpisodes" style="display: none;">View More</button>
       </div>
@@ -1075,6 +1180,19 @@
 
     </div>
 
+  </div>
+
+  <!-- Select Year Modal / Bottom Sheet -->
+  <div class="year-modal-overlay" id="yearModalOverlay" aria-hidden="true">
+    <div class="year-modal-card" role="dialog" aria-modal="true" aria-labelledby="yearModalTitle">
+      <div class="year-modal-header">
+        <h2 class="year-modal-title" id="yearModalTitle">Select Year</h2>
+        <button type="button" class="year-modal-close" id="yearModalCloseBtn" title="Close">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="year-modal-list" id="yearModalList"></div>
+    </div>
   </div>
 
   <!-- Full Description Popup Modal -->
@@ -1098,11 +1216,6 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getFirestore, doc, getDoc, getDocs, collection, updateDoc, arrayUnion, arrayRemove, query, where } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-
-    // Register Service Worker so download.html opens even when completely offline
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
 
     // 1. Content Database (internal-systems-46728)
     const contentConfig = {
@@ -1131,117 +1244,22 @@
     const userApp = initializeApp(userConfig, "userApp");
     const userDb = getFirestore(userApp);
 
-    // ==========================================================
-    // PRIVATE INDEXEDDB OFFLINE STORAGE (Invisible in Native Gallery)
-    // ==========================================================
-    const OFFLINE_DB_NAME = 'HotstarOfflineDB';
-    const OFFLINE_STORE = 'downloads';
-
-    function openOfflineDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(OFFLINE_DB_NAME, 1);
-        req.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(OFFLINE_STORE)) {
-            db.createObjectStore(OFFLINE_STORE, { keyPath: 'id' });
-          }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function getOfflineVideo(id) {
-      try {
-        const db = await openOfflineDB();
-        return new Promise((resolve) => {
-          const tx = db.transaction(OFFLINE_STORE, 'readonly');
-          const req = tx.objectStore(OFFLINE_STORE).get(id);
-          req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => resolve(null);
-        });
-      } catch (e) { return null; }
-    }
-
-    async function saveOfflineVideo(record) {
-      const db = await openOfflineDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(OFFLINE_STORE, 'readwrite');
-        tx.objectStore(OFFLINE_STORE).put(record);
-        tx.oncomplete = () => resolve(true);
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-
-    function getVideoUrl(obj) {
-      if (!obj) return '';
-      const raw = obj.Video || obj.video || obj.Video_Url || obj.VideoUrl || obj.video_url ||
-                  obj.Stream || obj.stream || obj.Link || obj.link || obj.URL || obj.url ||
-                  obj.File || obj.file || obj.Movie || obj.movie || '';
-      return safeUrl(raw);
-    }
-
-    async function downloadVideoToPrivateStorage({ downloadId, title, subtext, description, videoUrl, thumbUrl, type, onProgress }) {
-      if (!videoUrl) {
-        throw new Error('Video source URL not found on this item.');
-      }
-      if (extractYouTubeId(videoUrl)) {
-        throw new Error('YouTube videos cannot be saved for offline playback.');
-      }
-
-      const response = await fetch(videoUrl, { mode: 'cors' });
-      if (!response.ok) {
-        throw new Error(`Download failed (${response.status})`);
-      }
-
-      const contentLength = Number(response.headers.get('content-length') || 0);
-      let videoBlob = null;
-
-      if (response.body && response.body.getReader) {
-        const reader = response.body.getReader();
-        const chunks = [];
-        let received = 0;
-
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          chunks.push(value);
-          received += value.length;
-          if (onProgress) {
-            const pct = contentLength ? Math.min(99, Math.round((received / contentLength) * 100)) : null;
-            onProgress(pct, received);
-          }
-        }
-        const mimeType = response.headers.get('content-type') || 'video/mp4';
-        videoBlob = new Blob(chunks, { type: mimeType });
-      } else {
-        videoBlob = await response.blob();
-      }
-
-      // Also cache thumbnail Blob so it shows when offline
-      let thumbBlob = null;
-      if (thumbUrl) {
-        try {
-          const tRes = await fetch(thumbUrl, { mode: 'cors' });
-          if (tRes.ok) thumbBlob = await tRes.blob();
-        } catch (e) {}
-      }
-
-      await saveOfflineVideo({
-        id: downloadId,
-        contentId: currentItem.id,
-        title: title || 'Untitled',
-        subtext: subtext || '',
-        description: description || '',
-        type: type || contentType,
-        sizeBytes: videoBlob.size,
-        videoBlob,
-        thumbBlob,
-        downloadedAt: Date.now()
-      });
-
-      return true;
-    }
+    // Month Constants (supports JAN, FEB/FAB, MAR, APR/APRL, MAY, JUN, JUL, AUG, SEP, OCT, NOV, DEC)
+    const MONTH_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const MONTH_TOKEN_MAP = {
+      JAN: 0, JANUARY: 0,
+      FEB: 1, FAB: 1, FEBRUARY: 1,
+      MAR: 2, MARCH: 2,
+      APR: 3, APRL: 3, APRIL: 3,
+      MAY: 4,
+      JUN: 5, JUNE: 5,
+      JUL: 6, JULY: 6,
+      AUG: 7, AUGUST: 7,
+      SEP: 8, SEPT: 8, SEPTEMBER: 8,
+      OCT: 9, OCTOBER: 9,
+      NOV: 10, NOVEMBER: 10,
+      DEC: 11, DECEMBER: 11
+    };
 
     // State
     let currentItem = null;
@@ -1260,7 +1278,12 @@
     let showAllEpisodes = false;
     let isMuted = true;
     let watchlistPending = false;
-    let isDownloadingMain = false;
+
+    // TV Shows Year/Month State
+    let tvEpisodesByYear = {};
+    let availableYears = [];
+    let selectedYear = null;
+    let selectedMonthIdx = null;
 
     const urlParams = new URLSearchParams(window.location.search);
     const contentId = urlParams.get('preview') || urlParams.get('watch');
@@ -1326,7 +1349,106 @@
       return null;
     }
 
-    // Modal Open / Close Helpers
+    // Parse keys like "DEC-2026", "FAB-2025", "APRL-2024", "JAN_2026"
+    function parseMonthYearKey(key) {
+      const m = String(key || '').trim().match(/^([A-Za-z]+)[-_ ]+(\d{4})$/);
+      if (!m) return null;
+      const monthIdx = MONTH_TOKEN_MAP[m[1].toUpperCase()];
+      if (monthIdx === undefined) return null;
+      return { monthIdx, year: m[2] };
+    }
+
+    // Parse date strings from episode Release_Date if present in legacy Season arrays
+    function parseDateToYearMonth(val) {
+      if (!val) return null;
+      const str = String(val).trim();
+
+      const keyMatch = parseMonthYearKey(str);
+      if (keyMatch) return keyMatch;
+
+      // YYYY-MM-DD or YYYY/MM/DD
+      let m = str.match(/^(\d{4})[-/](\d{1,2})(?:[-/]\d{1,2})?/);
+      if (m) {
+        const monthIdx = parseInt(m[2], 10) - 1;
+        if (monthIdx >= 0 && monthIdx <= 11) return { year: m[1], monthIdx };
+      }
+
+      // DD-MM-YYYY or DD/MM/YYYY
+      m = str.match(/^\d{1,2}[-/](\d{1,2})[-/](\d{4})/);
+      if (m) {
+        const monthIdx = parseInt(m[1], 10) - 1;
+        if (monthIdx >= 0 && monthIdx <= 11) return { year: m[2], monthIdx };
+      }
+
+      // Named month + 4-digit year anywhere (e.g. "24 Dec 2026", "Dec 24, 2026")
+      const upper = str.toUpperCase();
+      const yearMatch = upper.match(/\b(19\d{2}|20\d{2})\b/);
+      if (yearMatch) {
+        for (const [token, idx] of Object.entries(MONTH_TOKEN_MAP)) {
+          if (new RegExp(`\\b${token}\\b`).test(upper)) {
+            return { year: yearMatch[1], monthIdx: idx };
+          }
+        }
+      }
+      return null;
+    }
+
+    // Build Year -> Month -> Episodes index for TV Shows
+    function buildTVShowYearMonthData(item) {
+      const grouped = {};
+      if (!item) return { grouped, years: [] };
+
+      const addEp = (year, monthIdx, epObj, seasonKey, monthKey, epIndex) => {
+        if (!epObj || typeof epObj !== 'object') return;
+        if (!grouped[year]) grouped[year] = {};
+        if (!grouped[year][monthIdx]) grouped[year][monthIdx] = [];
+        grouped[year][monthIdx].push({
+          ...epObj,
+          _seasonKey: seasonKey || '',
+          _monthKey: monthKey || '',
+          _epIndex: epIndex
+        });
+      };
+
+      const seasonKeys = Object.keys(item).filter(k => k.toLowerCase().startsWith('season'));
+
+      for (const sKey of seasonKeys) {
+        const val = item[sKey];
+
+        // Case 1: Season is a Map of { "DEC-2026": [ ... ] }
+        if (val && typeof val === 'object' && !Array.isArray(val)) {
+          for (const [mKey, epArr] of Object.entries(val)) {
+            const parsed = parseMonthYearKey(mKey);
+            if (parsed && Array.isArray(epArr)) {
+              epArr.forEach((ep, idx) => addEp(parsed.year, parsed.monthIdx, ep, sKey, mKey, idx));
+            }
+          }
+        }
+        // Case 2: Season is an Array of episodes with Release_Date
+        else if (Array.isArray(val)) {
+          val.forEach((ep, idx) => {
+            const rawDate = ep?.Release_Date || ep?.Release_date || ep?.["Release Date"] || ep?.Date || '';
+            const parsed = parseDateToYearMonth(rawDate);
+            if (parsed) {
+              addEp(parsed.year, parsed.monthIdx, ep, sKey, '', idx);
+            }
+          });
+        }
+      }
+
+      // Case 3: Top-level MMM-YYYY arrays directly on document
+      for (const [k, val] of Object.entries(item)) {
+        const parsed = parseMonthYearKey(k);
+        if (parsed && Array.isArray(val)) {
+          val.forEach((ep, idx) => addEp(parsed.year, parsed.monthIdx, ep, '', k, idx));
+        }
+      }
+
+      const years = Object.keys(grouped).sort((a, b) => Number(b) - Number(a));
+      return { grouped, years };
+    }
+
+    // Description Modal Open / Close Helpers
     function openDescriptionModal(title, metaText, fullDesc, genreItems) {
       const overlay = document.getElementById('descModalOverlay');
       document.getElementById('descModalTitle').innerText = title || 'Overview';
@@ -1352,15 +1474,80 @@
       const overlay = document.getElementById('descModalOverlay');
       overlay.classList.remove('open');
       overlay.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('modal-open');
+      if (!document.getElementById('yearModalOverlay').classList.contains('open')) {
+        document.body.classList.remove('modal-open');
+      }
     }
 
     document.getElementById('descModalCloseBtn').onclick = closeDescriptionModal;
     document.getElementById('descModalOverlay').onclick = (e) => {
       if (e.target.id === 'descModalOverlay') closeDescriptionModal();
     };
+
+    // Select Year Modal Open / Close Helpers
+    function openYearModal() {
+      const overlay = document.getElementById('yearModalOverlay');
+      const list = document.getElementById('yearModalList');
+
+      list.innerHTML = availableYears.map(yr => {
+        const monthsMap = tvEpisodesByYear[yr] || {};
+        const totalEps = Object.values(monthsMap).reduce((sum, arr) => sum + arr.length, 0);
+        const isActive = yr === selectedYear;
+
+        return `
+          <button type="button" class="year-option-row ${isActive ? 'active' : ''}" data-year="${escapeHtml(yr)}">
+            <span class="year-option-left">
+              <span class="year-check-slot">
+                ${isActive ? '<svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>' : ''}
+              </span>
+              <span>${escapeHtml(yr)}</span>
+            </span>
+            <span class="year-option-count">${totalEps} Episode${totalEps === 1 ? '' : 's'}</span>
+          </button>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.year-option-row').forEach(btn => {
+        btn.onclick = () => {
+          const yr = btn.dataset.year;
+          if (yr !== selectedYear) {
+            selectedYear = yr;
+            const monthsInYear = Object.keys(tvEpisodesByYear[selectedYear] || {}).map(Number).sort((a, b) => a - b);
+            if (!monthsInYear.includes(selectedMonthIdx)) {
+              selectedMonthIdx = monthsInYear[monthsInYear.length - 1] ?? null;
+            }
+            showAllEpisodes = false;
+            renderEpisodesSection();
+          }
+          closeYearModal();
+        };
+      });
+
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeYearModal() {
+      const overlay = document.getElementById('yearModalOverlay');
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+      if (!document.getElementById('descModalOverlay').classList.contains('open')) {
+        document.body.classList.remove('modal-open');
+      }
+    }
+
+    document.getElementById('yearPickerBtn').onclick = openYearModal;
+    document.getElementById('yearModalCloseBtn').onclick = closeYearModal;
+    document.getElementById('yearModalOverlay').onclick = (e) => {
+      if (e.target.id === 'yearModalOverlay') closeYearModal();
+    };
+
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeDescriptionModal();
+      if (e.key === 'Escape') {
+        closeDescriptionModal();
+        closeYearModal();
+      }
     });
 
     function resolveActiveProfileIndex(profiles) {
@@ -1534,9 +1721,22 @@
       currentItem = { id, ...match.data };
 
       const seasons = Object.keys(currentItem).filter(k => k.toLowerCase().startsWith('season'));
-      if (currentCollection === "TV Shows" || currentCollection === "Shows" || seasons.length > 0) {
+      const hasMonthKeys = Object.keys(currentItem).some(k => parseMonthYearKey(k));
+
+      if (currentCollection === "TV Shows" || currentCollection === "Shows" || seasons.length > 0 || hasMonthKeys) {
         contentType = 'show';
         currentSeasonKey = seasons[0] || 'Season 1';
+
+        if (currentCollection === "TV Shows") {
+          const parsedTV = buildTVShowYearMonthData(currentItem);
+          tvEpisodesByYear = parsedTV.grouped;
+          availableYears = parsedTV.years;
+          if (availableYears.length > 0) {
+            selectedYear = availableYears[0]; // Latest year
+            const monthsInYear = Object.keys(tvEpisodesByYear[selectedYear]).map(Number).sort((a, b) => a - b);
+            selectedMonthIdx = monthsInYear[monthsInYear.length - 1] ?? null; // Latest month
+          }
+        }
       } else if (currentCollection === "Movies") {
         contentType = 'movie';
       } else {
@@ -1684,7 +1884,6 @@
 
       renderCTAButtons();
       updateWatchlistButtonState();
-      updateMainDownloadButtonState();
 
       if (contentType === 'show') {
         renderEpisodesSection();
@@ -1739,34 +1938,17 @@
         }
       }
 
-      const showDownloadBtn = hasAccess && contentType === 'movie';
-
       ctaBox.innerHTML = `
         ${primaryBtnHtml}
         <button class="btn-square-companion" id="btnWatchlist" title="Add to Watchlist">
           <svg id="wlIcon" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
         </button>
-        ${showDownloadBtn ? `
-        <button class="btn-square-companion" id="btnDownload" title="Download Offline">
-          <svg id="dlIcon" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm7-18v10.17l3.59-3.58L17 10l-5 5-5-5 1.41-1.41L11 12.17V2h1z"/></svg>
-        </button>` : ''}
         <button class="btn-square-companion" id="btnShare" title="Share Content">
           <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
         </button>
       `;
 
       attachActionListeners();
-    }
-
-    async function updateMainDownloadButtonState() {
-      const btn = document.getElementById('btnDownload');
-      if (!btn || !currentItem) return;
-      const existing = await getOfflineVideo(currentItem.id);
-      if (existing) {
-        btn.classList.add('downloaded');
-        btn.title = 'Downloaded — View in Downloads';
-        btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>';
-      }
     }
 
     function scheduleTrailerPlayback() {
@@ -1855,11 +2037,92 @@
         : '<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>';
     };
 
-    async function renderEpisodesSection() {
+    function renderEpisodesSection() {
       const epWrap = document.getElementById('episodesSection');
-      const tabsRow = document.getElementById('seasonTabsRow');
+      const yearPickerBtn = document.getElementById('yearPickerBtn');
+      const selectedYearText = document.getElementById('selectedYearText');
+      const monthTabsRow = document.getElementById('monthTabsRow');
+      const seasonTabsRow = document.getElementById('seasonTabsRow');
       const listEl = document.getElementById('episodesList');
       const viewMoreBtn = document.getElementById('btnViewMoreEpisodes');
+
+      const thumbUrl = getHorizontalImage(currentItem);
+      const fallbackThumb = safeUrl(currentItem.Banner || currentItem.Poster || '');
+
+      // TV Shows: Year & Months mode
+      if (currentCollection === "TV Shows" && availableYears.length > 0) {
+        epWrap.style.display = 'block';
+        seasonTabsRow.style.display = 'none';
+        yearPickerBtn.style.display = 'inline-flex';
+        monthTabsRow.style.display = 'flex';
+
+        selectedYearText.innerText = selectedYear;
+
+        const monthsMap = tvEpisodesByYear[selectedYear] || {};
+        const availableMonths = Object.keys(monthsMap).map(Number).sort((a, b) => a - b);
+
+        if (selectedMonthIdx === null || !availableMonths.includes(selectedMonthIdx)) {
+          selectedMonthIdx = availableMonths[availableMonths.length - 1] ?? 0;
+        }
+
+        monthTabsRow.innerHTML = availableMonths.map(mIdx => `
+          <button type="button" class="month-btn ${mIdx === selectedMonthIdx ? 'active' : ''}" onclick="window.selectMonthTab(${mIdx})">
+            ${MONTH_LABELS[mIdx]}
+          </button>
+        `).join('');
+
+        // Keep active month scrolled into view
+        requestAnimationFrame(() => {
+          const activeTab = monthTabsRow.querySelector('.month-btn.active');
+          if (activeTab) {
+            activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }
+        });
+
+        const epList = monthsMap[selectedMonthIdx] || [];
+        const limit = showAllEpisodes ? epList.length : 8;
+        const slice = epList.slice(0, limit);
+
+        listEl.innerHTML = slice.map((ep, idx) => {
+          const epThumb = safeUrl(ep.Thumbnail || ep.Poster || thumbUrl);
+          const epDate = ep.Release_Date || ep.Release_date || ep["Release Date"] || `${MONTH_LABELS[selectedMonthIdx]} ${selectedYear}`;
+          const epSeasonParam = ep._seasonKey ? `&season=${encodeURIComponent(ep._seasonKey)}` : '';
+          const epMonthParam = ep._monthKey ? `&month=${encodeURIComponent(ep._monthKey)}` : '';
+          const epNum = (ep._epIndex ?? idx) + 1;
+
+          return `
+            <div class="ep-card">
+              <a class="ep-main-link" href="1.html?watch=${currentItem.id}${epSeasonParam}${epMonthParam}&ep=${epNum}">
+                <div class="ep-thumb-wrap">
+                  <img src="${epThumb}" alt="${escapeHtml(ep.Name || '')}" loading="lazy" onerror="if(this.src!=='${fallbackThumb}') this.src='${fallbackThumb}';">
+                  <div class="ep-play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                </div>
+                <div class="ep-info">
+                  <div class="ep-name">${escapeHtml(ep.Name || ep.Title || `Episode ${epNum}`)}</div>
+                  <div class="ep-subtext">${escapeHtml(epDate)}${ep.Duration ? ` • ${escapeHtml(ep.Duration)}` : ''}</div>
+                </div>
+              </a>
+            </div>
+          `;
+        }).join('');
+
+        if (epList.length > 8) {
+          viewMoreBtn.style.display = 'flex';
+          viewMoreBtn.innerText = showAllEpisodes ? 'View Less' : 'View More';
+          viewMoreBtn.onclick = () => {
+            showAllEpisodes = !showAllEpisodes;
+            renderEpisodesSection();
+          };
+        } else {
+          viewMoreBtn.style.display = 'none';
+        }
+        return;
+      }
+
+      // Fallback: Standard Seasons mode (for "Shows" or TV Shows without year/month keys)
+      yearPickerBtn.style.display = 'none';
+      monthTabsRow.style.display = 'none';
+      seasonTabsRow.style.display = 'flex';
 
       const seasons = Object.keys(currentItem).filter(k => k.toLowerCase().startsWith('season'));
       if (seasons.length === 0) {
@@ -1868,26 +2131,19 @@
       }
 
       epWrap.style.display = 'block';
-      tabsRow.innerHTML = seasons.map(s => `
+      seasonTabsRow.innerHTML = seasons.map(s => `
         <button class="season-btn ${s === currentSeasonKey ? 'active' : ''}" onclick="window.selectSeasonTab('${s}')">
-          ${s}
+          ${escapeHtml(s)}
         </button>
       `).join('');
 
-      const epList = currentItem[currentSeasonKey] || [];
+      const rawSeasonVal = currentItem[currentSeasonKey];
+      const epList = Array.isArray(rawSeasonVal) ? rawSeasonVal : [];
       const seasonNum = currentSeasonKey.replace(/\D/g, '') || '1';
       const limit = showAllEpisodes ? epList.length : 6;
-      const thumbUrl = getHorizontalImage(currentItem);
-      const fallbackThumb = safeUrl(currentItem.Banner || currentItem.Poster || '');
-
       const slice = epList.slice(0, limit);
-      const dlChecks = await Promise.all(
-        slice.map((_, idx) => getOfflineVideo(`${currentItem.id}_${currentSeasonKey}_ep${idx + 1}`))
-      );
 
       listEl.innerHTML = slice.map((ep, idx) => {
-        const epDlId = `${currentItem.id}_${currentSeasonKey}_ep${idx + 1}`;
-        const isDl = Boolean(dlChecks[idx]);
         const epThumb = safeUrl(ep.Thumbnail || ep.Poster || thumbUrl);
         return `
           <div class="ep-card">
@@ -1901,55 +2157,9 @@
                 <div class="ep-subtext">S${seasonNum} E${idx + 1}${ep.Duration ? ` • ${escapeHtml(ep.Duration)}` : ''}</div>
               </div>
             </a>
-            ${hasAccess ? `
-            <button type="button" class="ep-dl-btn ${isDl ? 'downloaded' : ''}" data-ep-idx="${idx}" data-dl-id="${epDlId}" title="${isDl ? 'Saved Offline' : 'Download Episode'}">
-              ${isDl
-                ? '<svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>'
-                : '<svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm7-18v10.17l3.59-3.58L17 10l-5 5-5-5 1.41-1.41L11 12.17V2h1z"/></svg>'
-              }
-            </button>` : ''}
           </div>
         `;
       }).join('');
-
-      listEl.querySelectorAll('.ep-dl-btn').forEach(btn => {
-        btn.onclick = async () => {
-          const idx = Number(btn.dataset.epIdx);
-          const dlId = btn.dataset.dlId;
-          const existing = await getOfflineVideo(dlId);
-          if (existing) {
-            window.location.href = `download.html?play=${encodeURIComponent(dlId)}`;
-            return;
-          }
-          const ep = epList[idx];
-          const epVideoUrl = getVideoUrl(ep);
-          const epThumb = safeUrl(ep?.Thumbnail || ep?.Poster || thumbUrl);
-          try {
-            btn.disabled = true;
-            btn.innerText = '0%';
-            await downloadVideoToPrivateStorage({
-              downloadId: dlId,
-              title: `${currentItem.Name || 'Show'} - ${ep?.Name || `Episode ${idx + 1}`}`,
-              subtext: `S${seasonNum} E${idx + 1}${ep?.Duration ? ` • ${ep.Duration}` : ''}`,
-              description: ep?.Description || currentItem.Description || currentItem.Discription || '',
-              videoUrl: epVideoUrl,
-              thumbUrl: epThumb,
-              type: 'episode',
-              onProgress: (pct) => {
-                btn.innerText = pct !== null ? `${pct}%` : '...';
-              }
-            });
-            btn.classList.add('downloaded');
-            btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>';
-            showToast('Episode saved to offline Downloads!');
-          } catch (err) {
-            btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm7-18v10.17l3.59-3.58L17 10l-5 5-5-5 1.41-1.41L11 12.17V2h1z"/></svg>';
-            showToast(err.message || 'Unable to download episode');
-          } finally {
-            btn.disabled = false;
-          }
-        };
-      });
 
       if (epList.length > 6) {
         viewMoreBtn.style.display = 'flex';
@@ -1963,8 +2173,15 @@
       }
     }
 
+    window.selectMonthTab = function(monthIdx) {
+      selectedMonthIdx = monthIdx;
+      showAllEpisodes = false;
+      renderEpisodesSection();
+    };
+
     window.selectSeasonTab = function(seasonKey) {
       currentSeasonKey = seasonKey;
+      showAllEpisodes = false;
       renderEpisodesSection();
     };
 
@@ -2060,54 +2277,6 @@
             console.error("Watchlist sync failed:", err);
           } finally {
             watchlistPending = false;
-          }
-        };
-      }
-
-      const dlBtn = document.getElementById('btnDownload');
-      if (dlBtn) {
-        dlBtn.onclick = async () => {
-          if (isDownloadingMain) return;
-          const existing = await getOfflineVideo(currentItem.id);
-          if (existing) {
-            window.location.href = `download.html?play=${encodeURIComponent(currentItem.id)}`;
-            return;
-          }
-
-          const videoUrl = getVideoUrl(currentItem);
-          const thumbUrl = getHorizontalImage(currentItem) || getBannerImage(currentItem);
-          const metaParts = [
-            currentItem.Release_Date || currentItem.Year || '',
-            currentItem.Duration || '',
-            Array.isArray(currentItem.Language) ? currentItem.Language.join(', ') : (currentItem.Language || '')
-          ].filter(Boolean);
-
-          isDownloadingMain = true;
-          dlBtn.innerHTML = `<span class="dl-pct-label">0%</span>`;
-          showToast("Downloading for offline playback...");
-
-          try {
-            await downloadVideoToPrivateStorage({
-              downloadId: currentItem.id,
-              title: currentItem.Name || currentItem.Title || 'Movie',
-              subtext: metaParts.join(' • '),
-              description: currentItem.Discription || currentItem.Description || currentItem.description || '',
-              videoUrl,
-              thumbUrl,
-              type: contentType,
-              onProgress: (pct) => {
-                dlBtn.innerHTML = `<span class="dl-pct-label">${pct !== null ? `${pct}%` : '...'}</span>`;
-              }
-            });
-            dlBtn.classList.add('downloaded');
-            dlBtn.title = 'Downloaded — View in Downloads';
-            dlBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>';
-            showToast("Saved! Available offline in Downloads");
-          } catch (err) {
-            dlBtn.innerHTML = '<svg id="dlIcon" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm7-18v10.17l3.59-3.58L17 10l-5 5-5-5 1.41-1.41L11 12.17V2h1z"/></svg>';
-            showToast(err.message || "Download failed (check CORS or video URL)");
-          } finally {
-            isDownloadingMain = false;
           }
         };
       }
