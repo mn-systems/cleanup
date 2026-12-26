@@ -391,7 +391,7 @@
       .title-fallback-text { font-size: 26px; text-align: center; }
     }
 
-    /* Watchlist Indicator Tag (like provided image) */
+    /* Watchlist Indicator Tag */
     .watchlist-status-tag {
       display: none;
       align-items: center;
@@ -428,7 +428,7 @@
       color: #f1f5f9;
     }
 
-    /* Primary & Secondary CTA Buttons (White Subscribe/Play + Dark Secondary) */
+    /* Primary & Secondary CTA Buttons */
     .cta-buttons-stack {
       display: flex;
       flex-direction: column;
@@ -518,7 +518,7 @@
       font-size: 13.5px;
     }
 
-    /* Genres Pipe-Separated Carousel (matches image) */
+    /* Genres Pipe-Separated Carousel */
     .genres-carousel-wrap {
       position: relative;
       display: flex;
@@ -1278,7 +1278,7 @@
     const userApp = initializeApp(userConfig, "userApp");
     const userDb = getFirestore(userApp);
 
-    // Rounded Play Icon SVG (used across CTAs & Episode thumbnails)
+    // Rounded Play Icon SVG
     const ROUNDED_PLAY_SVG = `<svg viewBox="0 0 24 24"><path d="M7.5 5.6C7.5 4.72 8.46 4.18 9.21 4.64L19.01 10.64C19.73 11.08 19.73 12.12 19.01 12.56L9.21 18.56C8.46 19.02 7.5 18.48 7.5 17.6V5.6Z"/></svg>`;
 
     // Month Constants (supports JAN, FEB/FAB, MAR, APR/APRL, MAY, JUN, JUL, AUG, SEP, OCT, NOV, DEC)
@@ -1425,6 +1425,46 @@
       return null;
     }
 
+    // Parse full episode date to timestamp for sorting newer episodes on top
+    function parseEpisodeTimestamp(ep, fallbackYear) {
+      if (!ep) return 0;
+      const raw = ep.Release_Date || ep.Release_date || ep["Release Date"] || ep.Date || '';
+      const str = String(raw).trim();
+      if (!str) return 0;
+
+      // YYYY-MM-DD or YYYY/MM/DD
+      let m = str.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if (m) {
+        return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
+      }
+
+      // DD-MM-YYYY or DD/MM/YYYY
+      m = str.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+      if (m) {
+        return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])).getTime();
+      }
+
+      // Named month e.g. "24 Dec 2026", "Dec 24, 2026", or "24 Dec"
+      const upper = str.toUpperCase();
+      let foundMonth = null;
+      for (const [token, idx] of Object.entries(MONTH_TOKEN_MAP)) {
+        if (new RegExp(`\\b${token}\\b`).test(upper)) {
+          foundMonth = idx;
+          break;
+        }
+      }
+      if (foundMonth !== null) {
+        const yearM = upper.match(/\b(19\d{2}|20\d{2})\b/);
+        const yr = yearM ? Number(yearM[1]) : Number(fallbackYear || 0);
+        const dayM = upper.replace(/\b(19\d{2}|20\d{2})\b/, '').match(/\b([0-2]?\d|3[01])\b/);
+        const day = dayM ? Number(dayM[1]) : 1;
+        if (yr) return new Date(yr, foundMonth, day).getTime();
+      }
+
+      const parsed = Date.parse(str);
+      return isNaN(parsed) ? 0 : parsed;
+    }
+
     function buildTVShowYearMonthData(item) {
       const grouped = {};
       if (!item) return { grouped, years: [] };
@@ -1471,6 +1511,18 @@
         }
       }
 
+      // Sort episodes within each year/month so newer episodes come on top
+      for (const yr of Object.keys(grouped)) {
+        for (const mIdx of Object.keys(grouped[yr])) {
+          grouped[yr][mIdx].sort((a, b) => {
+            const tA = parseEpisodeTimestamp(a, yr);
+            const tB = parseEpisodeTimestamp(b, yr);
+            if (tA !== tB) return tB - tA;
+            return (b._epIndex ?? 0) - (a._epIndex ?? 0);
+          });
+        }
+      }
+
       const years = Object.keys(grouped).sort((a, b) => Number(b) - Number(a));
       return { grouped, years };
     }
@@ -1481,11 +1533,12 @@
         const months = Object.keys(tvEpisodesByYear[latestYr] || {}).map(Number).sort((a, b) => a - b);
         const latestMo = months[months.length - 1];
         const list = tvEpisodesByYear[latestYr]?.[latestMo] || [];
-        const latestEp = list[list.length - 1];
+        // list[0] is the newest episode because episodes are sorted newest-first
+        const latestEp = list[0];
         if (latestEp) {
           const epSeasonParam = latestEp._seasonKey ? `&season=${encodeURIComponent(latestEp._seasonKey)}` : '';
           const epMonthParam = latestEp._monthKey ? `&month=${encodeURIComponent(latestEp._monthKey)}` : '';
-          const epNum = (latestEp._epIndex ?? (list.length - 1)) + 1;
+          const epNum = (latestEp._epIndex ?? 0) + 1;
           const dateLabel = latestEp.Release_Date || latestEp.Release_date || latestEp["Release Date"] || `${MONTH_LABELS[latestMo]} ${latestYr}`;
           return {
             href: `1.html?watch=${currentItem.id}${epSeasonParam}${epMonthParam}&ep=${epNum}`,
@@ -1885,7 +1938,7 @@
 
       metaRow.innerHTML = metaParts.join(' <span class="sep">•</span> ');
 
-      // Render CTA Buttons (White Play/Subscribe + Dark Secondary)
+      // Render CTA Buttons
       renderCTAButtons();
 
       // Genres: pipe-separated white text inside horizontal carousel
@@ -2140,7 +2193,7 @@
       const chevronDown = `<svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>`;
       const chevronUp = `<svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6 1.41 1.41z"/></svg>`;
 
-      // TV Shows: Year & Months mode
+      // TV Shows with Date System: Year & Months mode (newer episodes on top)
       if (currentCollection === "TV Shows" && availableYears.length > 0) {
         epWrap.style.display = 'block';
         seasonTabsRow.style.display = 'none';
@@ -2210,7 +2263,7 @@
         return;
       }
 
-      // Fallback: Standard Seasons mode
+      // Standard Seasons mode (non-date shows keep standard ascending E1, E2, E3... order)
       yearPickerBtn.style.display = 'none';
       monthTabsRow.style.display = 'none';
       seasonTabsRow.style.display = 'flex';
