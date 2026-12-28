@@ -67,9 +67,7 @@
       pointer-events: none;
       border-bottom: 1px solid transparent;
     }
-    @media (max-width: 899px) {
-      .sticky-top-nav { padding: 0 16px; }
-    }
+    @media (max-width: 899px) { .sticky-top-nav { padding: 0 16px; } }
     .sticky-top-nav.scrolled {
       background: rgba(9, 10, 15, 0.9);
       backdrop-filter: blur(18px);
@@ -89,12 +87,8 @@
       opacity: 0;
       transform: translateY(8px);
       transition: opacity 0.28s var(--ease-out), transform 0.28s var(--ease-out);
-      will-change: opacity, transform;
     }
-    .sticky-top-nav.scrolled .sticky-nav-title {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .sticky-top-nav.scrolled .sticky-nav-title { opacity: 1; transform: translateY(0); }
 
     .nav-right-actions {
       display: flex;
@@ -119,17 +113,11 @@
       -webkit-backdrop-filter: blur(12px);
       transition: transform 0.18s var(--ease-out), background-color 0.18s ease, border-color 0.18s ease;
     }
-    .nav-close-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.35);
-      transform: scale(1.06);
-    }
+    .nav-close-btn:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.35); transform: scale(1.06); }
     .nav-close-btn:active { transform: scale(0.9); background: rgba(255,255,255,0.22); }
     .nav-close-btn svg { width: 20px; height: 20px; fill: #fff; }
 
-    /* ==========================================================
-       SKELETON LOADER
-       ========================================================== */
+    /* Skeleton Loader */
     .loader-wrap {
       min-height: 82vh;
       padding: 100px 48px 50px;
@@ -140,11 +128,7 @@
       background: radial-gradient(circle at 70% 35%, rgba(20, 128, 240, 0.08), transparent 60%);
     }
     @media (max-width: 899px) {
-      .loader-wrap {
-        min-height: auto;
-        padding: 0 16px 24px;
-        align-items: center;
-      }
+      .loader-wrap { min-height: auto; padding: 0 16px 24px; align-items: center; }
     }
     .skel {
       background: linear-gradient(90deg, #131620 25%, #1c2130 50%, #131620 75%);
@@ -160,27 +144,16 @@
     .skel-meta { width: 200px; height: 16px; border-radius: 6px; }
     .skel-cta  { width: 100%; max-width: 420px; height: 48px; }
     .skel-desc { width: 100%; max-width: 460px; height: 44px; }
-    .loader-error {
-      text-align: center;
-      padding: 160px 20px;
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 16px;
-    }
+    .loader-error { text-align: center; padding: 160px 20px; color: var(--text-muted); font-weight: 600; font-size: 16px; }
     @keyframes skelShimmer {
       0% { background-position: 200% 0; }
       100% { background-position: -200% 0; }
     }
 
     #previewMain { animation: pageReveal 0.28s var(--ease-out) forwards; }
-    @keyframes pageReveal {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+    @keyframes pageReveal { from { opacity: 0; } to { opacity: 1; } }
 
-    /* ==========================================================
-       HERO BILLBOARD SECTION
-       ========================================================== */
+    /* Hero Billboard */
     .hero-billboard-wrap {
       position: relative;
       width: 100%;
@@ -192,12 +165,7 @@
       overflow: hidden;
     }
     @media (max-width: 899px) {
-      .hero-billboard-wrap {
-        min-height: auto;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 0 0 18px;
-      }
+      .hero-billboard-wrap { min-height: auto; flex-direction: column; align-items: stretch; padding: 0 0 18px; }
     }
 
     .hero-media-box {
@@ -210,12 +178,7 @@
       z-index: 1;
     }
     @media (max-width: 899px) {
-      .hero-media-box {
-        position: relative;
-        aspect-ratio: 16/9;
-        border-radius: 0;
-        margin-bottom: 10px;
-      }
+      .hero-media-box { position: relative; aspect-ratio: 16/9; border-radius: 0; margin-bottom: 10px; }
     }
 
     .hero-banner-img {
@@ -225,11 +188,8 @@
       object-position: center 20%;
       opacity: 0;
       transition: opacity 0.35s var(--ease-out);
-      will-change: opacity;
     }
-    .hero-banner-img.loaded {
-      opacity: 1;
-    }
+    .hero-banner-img.loaded { opacity: 1; }
 
     .hero-trailer-host {
       position: absolute;
@@ -239,7 +199,6 @@
       transition: opacity 0.6s var(--ease-out);
       background: #000;
       overflow: hidden;
-      will-change: opacity;
     }
     .hero-trailer-host.playing { opacity: 1; }
     .hero-trailer-host iframe {
@@ -251,11 +210,7 @@
       pointer-events: none;
       border: none;
     }
-    .hero-trailer-host video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .hero-trailer-host video { width: 100%; height: 100%; object-fit: cover; }
 
     .hero-desktop-gradient {
       position: absolute;
@@ -301,9 +256,7 @@
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.45; transform: scale(0.8); }
     }
-    @media (max-width: 899px) {
-      .trailer-status-text { top: 14px; left: 16px; }
-    }
+    @media (max-width: 899px) { .trailer-status-text { top: 14px; left: 16px; } }
 
     .mute-toggle-btn {
       position: absolute;
@@ -323,11 +276,7 @@
       -webkit-backdrop-filter: blur(10px);
       transition: transform 0.18s var(--ease-out), background-color 0.18s ease, border-color 0.18s ease;
     }
-    .mute-toggle-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.4);
-      transform: scale(1.06);
-    }
+    .mute-toggle-btn:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.4); transform: scale(1.06); }
     .mute-toggle-btn:active { transform: scale(0.92); }
     .mute-toggle-btn svg { width: 18px; height: 18px; fill: #fff; }
     @media (max-width: 899px) {
@@ -352,12 +301,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
     @media (max-width: 899px) {
-      .billboard-foreground-content {
-        max-width: 100%;
-        align-items: stretch;
-        text-align: left;
-        padding: 0 16px;
-      }
+      .billboard-foreground-content { max-width: 100%; align-items: stretch; text-align: left; padding: 0 16px; }
     }
 
     .brand-logo-img {
@@ -369,12 +313,7 @@
       filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.85));
     }
     @media (max-width: 899px) {
-      .brand-logo-img {
-        align-self: center;
-        object-position: center;
-        max-width: 220px;
-        max-height: 82px;
-      }
+      .brand-logo-img { align-self: center; object-position: center; max-width: 220px; max-height: 82px; }
     }
 
     .title-fallback-text {
@@ -386,11 +325,8 @@
       text-shadow: 0 4px 24px rgba(0, 0, 0, 0.95);
       letter-spacing: -0.5px;
     }
-    @media (max-width: 899px) {
-      .title-fallback-text { font-size: 26px; text-align: center; }
-    }
+    @media (max-width: 899px) { .title-fallback-text { font-size: 26px; text-align: center; } }
 
-    /* Watchlist Indicator Tag */
     .watchlist-status-tag {
       display: none;
       align-items: center;
@@ -401,9 +337,7 @@
       margin-bottom: 10px;
     }
     .watchlist-status-tag svg { width: 14px; height: 14px; fill: #eab308; flex-shrink: 0; }
-    @media (max-width: 899px) {
-      .watchlist-status-tag { justify-content: center; }
-    }
+    @media (max-width: 899px) { .watchlist-status-tag { justify-content: center; } }
 
     .meta-pills-row {
       display: flex;
@@ -436,9 +370,7 @@
       max-width: 460px;
       margin-bottom: 18px;
     }
-    @media (max-width: 899px) {
-      .cta-buttons-stack { max-width: 100%; }
-    }
+    @media (max-width: 899px) { .cta-buttons-stack { max-width: 100%; } }
 
     .btn-primary-white {
       position: relative;
@@ -458,34 +390,16 @@
       cursor: pointer;
       border: none;
       overflow: hidden;
-      transition: transform 0.18s var(--ease-out), background-color 0.18s ease, box-shadow 0.2s ease;
+      transition: transform 0.18s var(--ease-out), background-color 0.18s ease;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
-    .btn-primary-white:hover {
-      background: #f1f5f9;
-      transform: translateY(-1px);
-    }
+    .btn-primary-white:hover { background: #f1f5f9; transform: translateY(-1px); }
     .btn-primary-white:active { transform: scale(0.98); }
     .btn-primary-white svg { width: 17px; height: 17px; fill: #0b0c10; flex-shrink: 0; }
-    .btn-primary-white .cta-sub-tag {
-      font-weight: 500;
-      color: #64748b;
-      font-size: 14px;
-    }
+    .btn-primary-white .cta-sub-tag { font-weight: 500; color: #64748b; font-size: 14px; }
 
-    .resume-progress-bar {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      height: 3.5px;
-      width: 100%;
-      background: rgba(15, 23, 42, 0.14);
-    }
-    .resume-progress-fill {
-      height: 100%;
-      background: var(--accent-blue);
-      border-radius: 0 2px 2px 0;
-    }
+    .resume-progress-bar { position: absolute; left: 0; bottom: 0; height: 3.5px; width: 100%; background: rgba(15, 23, 42, 0.14); }
+    .resume-progress-fill { height: 100%; background: var(--accent-blue); border-radius: 0 2px 2px 0; }
 
     .btn-secondary-dark {
       width: 100%;
@@ -505,17 +419,10 @@
       border: none;
       transition: transform 0.18s var(--ease-out), background-color 0.18s ease;
     }
-    .btn-secondary-dark:hover {
-      background: rgba(255, 255, 255, 0.16);
-      transform: translateY(-1px);
-    }
+    .btn-secondary-dark:hover { background: rgba(255, 255, 255, 0.16); transform: translateY(-1px); }
     .btn-secondary-dark:active { transform: scale(0.98); }
     .btn-secondary-dark svg { width: 16px; height: 16px; fill: #ffffff; flex-shrink: 0; }
-    .btn-secondary-dark .cta-sub-tag {
-      font-weight: 500;
-      color: var(--text-muted);
-      font-size: 13.5px;
-    }
+    .btn-secondary-dark .cta-sub-tag { font-weight: 500; color: var(--text-muted); font-size: 13.5px; }
 
     /* Genres Pipe-Separated Carousel */
     .genres-carousel-wrap {
@@ -539,22 +446,8 @@
       width: 100%;
     }
     .genres-carousel-track::-webkit-scrollbar { display: none; }
-
-    .genre-text-item {
-      flex: 0 0 auto;
-      scroll-snap-align: start;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #ffffff;
-      white-space: nowrap;
-    }
-    .genre-pipe-sep {
-      flex: 0 0 auto;
-      color: rgba(148, 163, 184, 0.45);
-      margin: 0 10px;
-      font-size: 13px;
-      font-weight: 400;
-    }
+    .genre-text-item { flex: 0 0 auto; scroll-snap-align: start; font-size: 13.5px; font-weight: 600; color: #ffffff; white-space: nowrap; }
+    .genre-pipe-sep { flex: 0 0 auto; color: rgba(148, 163, 184, 0.45); margin: 0 10px; font-size: 13px; }
 
     .carousel-nav-arrow {
       flex-shrink: 0;
@@ -573,38 +466,15 @@
     .carousel-nav-arrow:hover { background: rgba(255, 255, 255, 0.22); transform: scale(1.06); }
     .carousel-nav-arrow:active { transform: scale(0.92); }
     .carousel-nav-arrow svg { width: 16px; height: 16px; fill: currentColor; }
-    @media (max-width: 899px) {
-      .genres-carousel-wrap .carousel-nav-arrow { display: none; }
-    }
+    @media (max-width: 899px) { .genres-carousel-wrap .carousel-nav-arrow { display: none; } }
 
     /* Description + Inline "..more" */
-    .description-para {
-      font-size: 14px;
-      line-height: 1.55;
-      color: #94a3b8;
-      margin-bottom: 20px;
-      max-width: 540px;
-      font-weight: 400;
-    }
-    .desc-more-btn {
-      background: none;
-      border: none;
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 0 2px;
-      display: inline;
-      transition: color 0.15s ease;
-    }
+    .description-para { font-size: 14px; line-height: 1.55; color: #94a3b8; margin-bottom: 20px; max-width: 540px; }
+    .desc-more-btn { background: none; border: none; color: #ffffff; font-size: 14px; font-weight: 600; cursor: pointer; padding: 0 2px; display: inline; }
     .desc-more-btn:hover { color: #60a5fa; text-decoration: underline; }
 
-    /* Icon + Text Actions Row (Watchlist & Share only — NO Rate Now) */
-    .icon-actions-row {
-      display: flex;
-      align-items: center;
-      gap: 36px;
-    }
+    /* Icon + Text Actions Row (Watchlist & Share only) */
+    .icon-actions-row { display: flex; align-items: center; gap: 36px; }
     .icon-action-btn {
       background: none;
       border: none;
@@ -620,24 +490,15 @@
     .icon-action-btn:hover { color: #ffffff; transform: translateY(-1px); }
     .icon-action-btn:active { transform: scale(0.92); }
     .icon-action-btn svg { width: 22px; height: 22px; fill: currentColor; }
-    .icon-action-btn span {
-      font-size: 12px;
-      font-weight: 500;
-      color: #94a3b8;
-      letter-spacing: 0.1px;
-    }
-    .icon-action-btn.active { color: #60a5fa; }
-    .icon-action-btn.active span { color: #60a5fa; }
-
+    .icon-action-btn span { font-size: 12px; font-weight: 500; color: #94a3b8; }
+    .icon-action-btn.active, .icon-action-btn.active span { color: #60a5fa; }
     @keyframes bouncePop {
       0% { transform: scale(1); }
       40% { transform: scale(1.28) rotate(-8deg); }
       75% { transform: scale(0.92) rotate(4deg); }
       100% { transform: scale(1) rotate(0deg); }
     }
-    .icon-action-btn.animating svg {
-      animation: bouncePop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
+    .icon-action-btn.animating svg { animation: bouncePop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
 
     /* Lower Flow */
     .lower-content-container {
@@ -650,45 +511,18 @@
       content-visibility: auto;
       contain-intrinsic-size: 500px;
     }
-    @media (max-width: 899px) {
-      .lower-content-container { padding: 0 16px; margin: 12px auto 44px; }
-    }
+    @media (max-width: 899px) { .lower-content-container { padding: 0 16px; margin: 12px auto 44px; } }
 
-    .section-container { width: 100%; margin-bottom: 36px; text-align: left; }
-    .section-header-flex {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      gap: 12px;
-    }
-    .section-heading {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 14px;
-      color: #fff;
-      letter-spacing: -0.2px;
-    }
+    .section-container { width: 100%; margin-bottom: 34px; text-align: left; }
+    .section-header-flex { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 12px; }
+    .section-heading { font-size: 18px; font-weight: 700; margin-bottom: 14px; color: #fff; letter-spacing: -0.2px; }
     .section-header-flex .section-heading { margin-bottom: 0; }
-    .rec-carousel-arrows {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    @media (max-width: 899px) {
-      .rec-carousel-arrows { display: none; }
-    }
+    .rec-carousel-arrows { display: flex; align-items: center; gap: 8px; }
+    @media (max-width: 899px) { .rec-carousel-arrows { display: none; } }
 
-    /* TV Show Episodes List */
+    /* Episodes Section */
     .episodes-wrapper { display: none; }
-
-    .episodes-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      gap: 12px;
-    }
+    .episodes-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 12px; }
     .episodes-header-row .section-heading { margin-bottom: 0; }
 
     .year-picker-btn {
@@ -703,14 +537,12 @@
       cursor: pointer;
       padding: 5px 8px;
       border-radius: 8px;
-      transition: background-color 0.18s ease, transform 0.15s ease;
+      transition: background-color 0.18s ease;
     }
     .year-picker-btn:hover { background: rgba(255, 255, 255, 0.08); }
-    .year-picker-btn:active { transform: scale(0.96); }
     .year-picker-btn svg { width: 19px; height: 19px; fill: currentColor; }
 
-    .season-tab-row,
-    .month-tab-row {
+    .season-tab-row, .month-tab-row {
       display: flex;
       gap: 24px;
       border-bottom: 1px solid var(--border-color);
@@ -720,11 +552,9 @@
       scrollbar-width: none;
       scroll-behavior: smooth;
     }
-    .season-tab-row::-webkit-scrollbar,
-    .month-tab-row::-webkit-scrollbar { display: none; }
+    .season-tab-row::-webkit-scrollbar, .month-tab-row::-webkit-scrollbar { display: none; }
 
-    .season-btn,
-    .month-btn {
+    .season-btn, .month-btn {
       background: none;
       border: none;
       color: var(--text-muted);
@@ -736,12 +566,9 @@
       padding: 4px 2px 6px;
       transition: color 0.18s ease;
     }
-    .season-btn:hover,
-    .month-btn:hover { color: #e2e8f0; }
-    .season-btn.active,
-    .month-btn.active { color: #fff; font-weight: 700; }
-    .season-btn.active::after,
-    .month-btn.active::after {
+    .season-btn:hover, .month-btn:hover { color: #e2e8f0; }
+    .season-btn.active, .month-btn.active { color: #fff; font-weight: 700; }
+    .season-btn.active::after, .month-btn.active::after {
       content: '';
       position: absolute;
       bottom: -11px;
@@ -753,28 +580,12 @@
     }
 
     .episodes-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 960px) {
-      .episodes-list { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    }
+    @media (min-width: 960px) { .episodes-list { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
 
-    .ep-card {
-      display: flex;
-      align-items: center;
-      border-radius: 10px;
-      color: #fff;
-      transition: background-color 0.2s ease, transform 0.2s var(--ease-out);
-    }
+    .ep-card { display: flex; align-items: center; border-radius: 10px; color: #fff; transition: background-color 0.2s ease; }
     .ep-card:hover { background: rgba(255, 255, 255, 0.04); }
-    .ep-main-link {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex: 1;
-      min-width: 0;
-      padding: 4px;
-      text-decoration: none;
-      color: inherit;
-    }
+    .ep-main-link { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; padding: 4px; text-decoration: none; color: inherit; }
+
     .ep-thumb-wrap {
       position: relative;
       width: 142px;
@@ -786,21 +597,11 @@
       background-size: 200% 100%;
       animation: skelShimmer 1.3s infinite linear;
     }
-    .ep-thumb-wrap.thumb-ready {
-      background: #151821;
-      animation: none;
-    }
-    .ep-thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      transition: opacity 0.25s ease, transform 0.35s var(--ease-out);
-    }
+    .ep-thumb-wrap.thumb-ready { background: #151821; animation: none; }
+    .ep-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.25s ease, transform 0.35s var(--ease-out); }
     .ep-thumb-wrap.thumb-ready img { opacity: 1; }
     .ep-card:hover .ep-thumb-wrap img { transform: scale(1.05); }
 
-    /* Rounded Play Icon directly on thumbnail (NO background circle) */
     .ep-play-icon {
       position: absolute;
       bottom: 7px;
@@ -812,9 +613,7 @@
       justify-content: center;
       filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.85));
       pointer-events: none;
-      transition: transform 0.2s var(--ease-out);
     }
-    .ep-card:hover .ep-play-icon { transform: scale(1.15); }
     .ep-play-icon svg { width: 15px; height: 15px; fill: #ffffff; }
 
     .ep-info { flex: 1; min-width: 0; }
@@ -828,15 +627,7 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .ep-subtext {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 5px;
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .ep-subtext { font-size: 12.5px; color: var(--text-muted); margin-top: 5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .view-more-btn {
       display: flex;
@@ -859,8 +650,80 @@
     .view-more-btn:active { transform: scale(0.96); }
     .view-more-btn svg { width: 18px; height: 18px; fill: currentColor; }
 
-    /* Select Year Modal / Bottom Sheet */
-    .year-modal-overlay {
+    /* Recommendations Rows (Vertical Poster.v Cards) */
+    .rec-grid-2row {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(2, auto);
+      grid-auto-columns: 164px;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 2px 10px;
+      scrollbar-width: none;
+    }
+    .rec-grid-2row.single-row { grid-template-rows: auto; }
+    .rec-grid-2row::-webkit-scrollbar { display: none; }
+    @media (max-width: 599px) {
+      .rec-grid-2row { grid-auto-columns: calc((100vw - 32px - 20px) / 3.18); gap: 10px; }
+    }
+
+    .rec-v-scroll-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 2px 10px;
+      scrollbar-width: none;
+    }
+    .rec-v-scroll-row::-webkit-scrollbar { display: none; }
+    @media (max-width: 599px) { .rec-v-scroll-row { gap: 10px; } }
+
+    .rec-v-card {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 2/3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      scroll-snap-align: start;
+      text-decoration: none;
+      color: #fff;
+      transition: transform 0.24s var(--ease-out), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .rec-v-scroll-row .rec-v-card { flex: 0 0 auto; width: 164px; }
+    @media (max-width: 599px) {
+      .rec-v-scroll-row .rec-v-card { width: calc((100vw - 32px - 20px) / 3.18); border-radius: 8px; }
+    }
+    .rec-v-card:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, 0.3); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55); }
+    .rec-v-card:active { transform: scale(0.96); }
+    .rec-v-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s var(--ease-out); }
+    .rec-v-card:hover img { transform: scale(1.05); }
+
+    .rec-v-fallback-title {
+      display: none;
+      position: absolute;
+      inset: 0;
+      padding: 12px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #e2e8f0;
+      background: linear-gradient(160deg, #1a1f2e 0%, #0f121b 100%);
+    }
+    .rec-v-card.no-poster .rec-v-fallback-title { display: flex; }
+
+    /* Shared Modals (Year Modal & Description Modal) */
+    .year-modal-overlay, .desc-modal-overlay {
       position: fixed;
       inset: 0;
       z-index: 320;
@@ -875,54 +738,52 @@
       pointer-events: none;
       transition: opacity 0.25s var(--ease-out);
     }
-    .year-modal-overlay.open { opacity: 1; pointer-events: auto; }
+    .desc-modal-overlay { z-index: 300; }
+    .year-modal-overlay.open, .desc-modal-overlay.open { opacity: 1; pointer-events: auto; }
 
-    .year-modal-card {
+    .year-modal-card, .desc-modal-card {
       width: 100%;
-      max-width: 440px;
-      max-height: 78vh;
+      max-width: 480px;
+      max-height: 80vh;
       display: flex;
       flex-direction: column;
       background: #171a24;
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 20px;
-      padding: 22px 22px 18px;
+      padding: 22px 22px 20px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
       transform: translateY(18px) scale(0.97);
       transition: transform 0.28s var(--ease-out);
     }
-    .year-modal-overlay.open .year-modal-card { transform: translateY(0) scale(1); }
+    .desc-modal-card { max-width: 560px; overflow-y: auto; }
+    .year-modal-overlay.open .year-modal-card,
+    .desc-modal-overlay.open .desc-modal-card { transform: translateY(0) scale(1); }
 
-    .year-modal-header {
+    .year-modal-header, .desc-modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
       margin-bottom: 14px;
     }
-    .year-modal-title { font-size: 19px; font-weight: 700; color: #fff; }
-    .year-modal-close {
+    .year-modal-title, .desc-modal-title { font-size: 19px; font-weight: 700; color: #fff; line-height: 1.25; }
+    .year-modal-close, .desc-modal-close {
+      flex-shrink: 0;
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: transparent;
+      background: rgba(255, 255, 255, 0.08);
       border: none;
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background-color 0.18s ease;
     }
-    .year-modal-close:hover { background: rgba(255, 255, 255, 0.12); }
-    .year-modal-close svg { width: 22px; height: 22px; fill: #fff; }
+    .year-modal-close:hover, .desc-modal-close:hover { background: rgba(255, 255, 255, 0.18); }
+    .year-modal-close svg, .desc-modal-close svg { width: 20px; height: 20px; fill: #fff; }
 
-    .year-modal-list {
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding-bottom: 8px;
-    }
+    .year-modal-list { overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-bottom: 8px; }
     .year-option-row {
       width: 100%;
       background: transparent;
@@ -934,176 +795,21 @@
       padding: 14px 10px;
       border-radius: 12px;
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
     }
     .year-option-row:hover { background: rgba(255, 255, 255, 0.06); color: #e2e8f0; }
     .year-option-row.active { color: #ffffff; }
-    .year-option-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 17px;
-      font-weight: 700;
-    }
-    .year-check-slot {
-      width: 20px;
-      height: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .year-option-left { display: flex; align-items: center; gap: 14px; font-size: 17px; font-weight: 700; }
+    .year-check-slot { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; }
     .year-check-slot svg { width: 18px; height: 18px; fill: #ffffff; }
     .year-option-count { font-size: 14.5px; font-weight: 500; color: #94a3b8; }
-    .year-option-row.active .year-option-count { color: #cbd5e1; }
 
-    @media (max-width: 599px) {
-      .year-modal-overlay { align-items: flex-end; padding: 0; }
-      .year-modal-card {
-        max-width: 100%;
-        border-radius: 22px 22px 0 0;
-        max-height: 75vh;
-        padding: 22px 20px 26px;
-      }
-    }
-
-    /* 16:9 Recommendations Carousel */
-    .rec-scroll-row {
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      scroll-snap-type: x proximity;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-      padding: 4px 2px 14px;
-      scrollbar-width: none;
-    }
-    .rec-scroll-row::-webkit-scrollbar { display: none; }
-
-    .rec-16-9-card {
-      min-width: 240px;
-      width: 240px;
-      scroll-snap-align: start;
-      text-decoration: none;
-      color: #fff;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.24s var(--ease-out);
-      will-change: transform;
-    }
-    @media (max-width: 599px) {
-      .rec-16-9-card { min-width: 196px; width: 196px; }
-    }
-    .rec-16-9-card:hover { transform: translateY(-4px); }
-    .rec-16-9-card:active { transform: scale(0.96); }
-
-    .rec-16-9-thumb {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16/9;
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      margin-bottom: 8px;
-      transition: border-color 0.24s ease, box-shadow 0.24s ease;
-    }
-    .rec-16-9-card:hover .rec-16-9-thumb {
-      border-color: rgba(255, 255, 255, 0.3);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
-    }
-    .rec-16-9-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s var(--ease-out);
-    }
-    .rec-16-9-card:hover .rec-16-9-thumb img { transform: scale(1.05); }
-
-    .rec-title {
-      font-size: 13.5px;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .rec-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Description Popup Modal */
-    .desc-modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 300;
-      background: rgba(5, 6, 10, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s var(--ease-out);
-    }
-    .desc-modal-overlay.open { opacity: 1; pointer-events: auto; }
-    .desc-modal-card {
-      width: 100%;
-      max-width: 560px;
-      max-height: 82vh;
-      overflow-y: auto;
-      background: linear-gradient(180deg, #161a26 0%, #0f121b 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 20px;
-      padding: 24px 24px 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-      transform: translateY(18px) scale(0.96);
-      transition: transform 0.28s var(--ease-out);
-    }
-    .desc-modal-overlay.open .desc-modal-card { transform: translateY(0) scale(1); }
-    .desc-modal-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 12px;
-    }
-    .desc-modal-title { font-size: 20px; font-weight: 700; color: #fff; line-height: 1.25; }
-    .desc-modal-close {
-      flex-shrink: 0;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background-color 0.18s ease, transform 0.18s ease;
-    }
-    .desc-modal-close:hover { background: rgba(255, 255, 255, 0.2); transform: scale(1.06); }
-    .desc-modal-close svg { width: 18px; height: 18px; fill: #fff; }
     .desc-modal-meta { font-size: 13px; font-weight: 500; color: var(--text-muted); margin-bottom: 14px; }
     .desc-modal-body { font-size: 14.5px; line-height: 1.65; color: #cbd5e1; user-select: text; white-space: pre-line; }
-    .desc-modal-genres {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border-color);
-    }
+    .desc-modal-genres { display: flex; flex-wrap: wrap; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-color); }
+
     @media (max-width: 599px) {
-      .desc-modal-overlay { align-items: flex-end; padding: 0; }
-      .desc-modal-card { border-radius: 22px 22px 0 0; max-height: 85vh; padding: 22px 20px 30px; }
+      .year-modal-overlay, .desc-modal-overlay { align-items: flex-end; padding: 0; }
+      .year-modal-card, .desc-modal-card { max-width: 100%; border-radius: 22px 22px 0 0; max-height: 82vh; padding: 22px 20px 28px; }
     }
 
     .toast-box {
@@ -1153,8 +859,6 @@
 
     <!-- Hero Billboard Section -->
     <div class="hero-billboard-wrap">
-
-      <!-- Background Media Box (Banner Only + Trailer) -->
       <div class="hero-media-box" id="heroMediaBox">
         <img id="heroBanner" class="hero-banner-img" src="" alt="Banner" decoding="async" fetchpriority="high">
         <div id="heroTrailerHost" class="hero-trailer-host"></div>
@@ -1166,7 +870,6 @@
         </button>
       </div>
 
-      <!-- Foreground Content Box -->
       <div class="billboard-foreground-content">
         <img id="contentLogo" class="brand-logo-img" src="" alt="Logo" style="display: none;">
         <h1 id="contentTitle" class="title-fallback-text" style="display: none;"></h1>
@@ -1182,13 +885,12 @@
         <div class="description-para" id="contentDescription" style="display: none;"></div>
         <div class="icon-actions-row" id="iconActionsRow"></div>
       </div>
-
     </div>
 
     <!-- Lower Content (Episodes & Recommendations) -->
     <div class="lower-content-container">
 
-      <!-- TV Shows Episodes Section -->
+      <!-- TV Shows / Shows Episodes Section -->
       <div class="section-container episodes-wrapper" id="episodesSection">
         <div class="episodes-header-row">
           <div class="section-heading">Episodes</div>
@@ -1203,27 +905,58 @@
         <button class="view-more-btn" id="btnViewMoreEpisodes" style="display: none;"></button>
       </div>
 
-      <!-- 16:9 Recommendations Carousel -->
-      <div class="section-container">
+      <!-- 1. More Like This (main row) -->
+      <div class="section-container" id="recMoreLikeThisSection" style="display: none;">
         <div class="section-header-flex">
           <div class="section-heading">More Like This</div>
           <div class="rec-carousel-arrows">
-            <button type="button" class="carousel-nav-arrow" id="recPrevBtn" aria-label="Scroll recommendations left">
+            <button type="button" class="carousel-nav-arrow" id="recPrevBtn" aria-label="Scroll left">
               <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
             </button>
-            <button type="button" class="carousel-nav-arrow" id="recNextBtn" aria-label="Scroll recommendations right">
+            <button type="button" class="carousel-nav-arrow" id="recNextBtn" aria-label="Scroll right">
               <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
             </button>
           </div>
         </div>
-        <div class="rec-scroll-row" id="recommendationsGrid"></div>
+        <div class="rec-grid-2row" id="recommendationsGrid"></div>
+      </div>
+
+      <!-- 2. More in [Language] -->
+      <div class="section-container" id="recMoreLanguageSection" style="display: none;">
+        <div class="section-header-flex">
+          <div class="section-heading" id="recMoreLanguageTitle">More in Language</div>
+          <div class="rec-carousel-arrows">
+            <button type="button" class="carousel-nav-arrow" id="recLangPrevBtn" aria-label="Scroll left">
+              <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            </button>
+            <button type="button" class="carousel-nav-arrow" id="recLangNextBtn" aria-label="Scroll right">
+              <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="rec-v-scroll-row" id="recMoreLanguageGrid"></div>
+      </div>
+
+      <!-- 3. More from [Studio] -->
+      <div class="section-container" id="recMoreStudioSection" style="display: none;">
+        <div class="section-header-flex">
+          <div class="section-heading" id="recMoreStudioTitle">More from Studio</div>
+          <div class="rec-carousel-arrows">
+            <button type="button" class="carousel-nav-arrow" id="recStudioPrevBtn" aria-label="Scroll left">
+              <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            </button>
+            <button type="button" class="carousel-nav-arrow" id="recStudioNextBtn" aria-label="Scroll right">
+              <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="rec-v-scroll-row" id="recMoreStudioGrid"></div>
       </div>
 
     </div>
-
   </div>
 
-  <!-- Select Year Modal / Bottom Sheet -->
+  <!-- Select Year Modal -->
   <div class="year-modal-overlay" id="yearModalOverlay" aria-hidden="true">
     <div class="year-modal-card" role="dialog" aria-modal="true" aria-labelledby="yearModalTitle">
       <div class="year-modal-header">
@@ -1253,10 +986,19 @@
 
   <div class="toast-box" id="toastAlert"></div>
 
-  <!-- Firebase Scripts -->
+  <!-- Scripts -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getFirestore, doc, getDoc, getDocs, collection, updateDoc, arrayUnion, arrayRemove, query, where } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import {
+      resolveUserAgeLimit,
+      loadAndRenderRecommendations,
+      renderRecommendationsFromCatalog
+    } from "https://mn-systems.github.io/cleanup/systems/js/recommendation.js";
+    import {
+      parseMonthYearKey,
+      createEpisodesController
+    } from "https://mn-systems.github.io/cleanup/systems/js/ep.js";
 
     // 1. Content Database (internal-systems-46728)
     const contentConfig = {
@@ -1285,24 +1027,23 @@
     const userApp = initializeApp(userConfig, "userApp");
     const userDb = getFirestore(userApp);
 
-    // Rounded Play Icon SVG
     const ROUNDED_PLAY_SVG = `<svg viewBox="0 0 24 24"><path d="M7.5 5.6C7.5 4.72 8.46 4.18 9.21 4.64L19.01 10.64C19.73 11.08 19.73 12.12 19.01 12.56L9.21 18.56C8.46 19.02 7.5 18.48 7.5 17.6V5.6Z"/></svg>`;
 
-    const MONTH_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const MONTH_TOKEN_MAP = {
-      JAN: 0, JANUARY: 0,
-      FEB: 1, FAB: 1, FEBRUARY: 1,
-      MAR: 2, MARCH: 2,
-      APR: 3, APRL: 3, APRIL: 3,
-      MAY: 4,
-      JUN: 5, JUNE: 5,
-      JUL: 6, JULY: 6,
-      AUG: 7, AUGUST: 7,
-      SEP: 8, SEPT: 8, SEPTEMBER: 8,
-      OCT: 9, OCTOBER: 9,
-      NOV: 10, NOVEMBER: 10,
-      DEC: 11, DECEMBER: 11
-    };
+    const episodesCtrl = createEpisodesController({
+      elements: {
+        section: document.getElementById('episodesSection'),
+        yearPickerBtn: document.getElementById('yearPickerBtn'),
+        selectedYearText: document.getElementById('selectedYearText'),
+        monthTabsRow: document.getElementById('monthTabsRow'),
+        seasonTabsRow: document.getElementById('seasonTabsRow'),
+        listEl: document.getElementById('episodesList'),
+        viewMoreBtn: document.getElementById('btnViewMoreEpisodes'),
+        yearModalOverlay: document.getElementById('yearModalOverlay'),
+        yearModalCloseBtn: document.getElementById('yearModalCloseBtn'),
+        yearModalList: document.getElementById('yearModalList')
+      },
+      watchBaseUrl: '1.html?watch='
+    });
 
     // State
     let currentItem = null;
@@ -1314,19 +1055,13 @@
     let activeProfileIndex = 0;
     let userWatchlist = [];
     let userAuthorizedStudios = new Set();
+    let userAgeLimit = 18;
     let hasAccess = false;
     let trailerTimeout = null;
     let ytTrailerPlayer = null;
-    let currentSeasonKey = null;
-    let showAllEpisodes = false;
     let isMuted = true;
     let watchlistPending = false;
-
-    // TV Shows Year/Month State
-    let tvEpisodesByYear = {};
-    let availableYears = [];
-    let selectedYear = null;
-    let selectedMonthIdx = null;
+    let cachedCollectionCatalog = null;
 
     const urlParams = new URLSearchParams(window.location.search);
     const contentId = urlParams.get('preview') || urlParams.get('watch');
@@ -1335,9 +1070,7 @@
     window.addEventListener('scroll', () => {
       if (!scrollTicking) {
         requestAnimationFrame(() => {
-          const topNav = document.getElementById('stickyTopNav');
-          if (window.scrollY > 90) topNav.classList.add('scrolled');
-          else topNav.classList.remove('scrolled');
+          document.getElementById('stickyTopNav').classList.toggle('scrolled', window.scrollY > 90);
           scrollTicking = false;
         });
         scrollTicking = true;
@@ -1366,183 +1099,6 @@
         .replace(/"/g, '&quot;');
     }
 
-    function getBannerImage(c) {
-      if (!c) return '';
-      return safeUrl(c.Banner || c.banner || c.Backdrop || c.backdrop || '');
-    }
-
-    function getHorizontalImage(c) {
-      if (!c) return '';
-      return safeUrl(c["Poster.h"] || c.Poster_h || c.poster_h || c.Banner || c.banner || c.Poster || c["Poster.v"] || '');
-    }
-
-    function getEpisodeStreamUrl(ep) {
-      if (!ep) return '';
-      return safeUrl(ep.Stream || ep.stream || ep.Video || ep.video || ep.Link || ep.link || ep.URL || ep.url || '');
-    }
-
-    // Priority 1: Episode's own Banner / Thumbnail / Poster in Firestore array
-    function getEpisodeOwnBanner(ep) {
-      if (!ep) return '';
-      return safeUrl(
-        ep.Banner || ep.banner ||
-        ep.Thumbnail || ep.thumbnail ||
-        ep["Poster.h"] || ep.Poster_h ||
-        ep.Poster || ep.poster || ''
-      );
-    }
-
-    // Fast Rumble Thumbnail Resolver (ONLY runs when episode has NO Banner in Firestore)
-    const rumbleThumbCache = new Map();
-    const thumbTaskQueue = [];
-    let activeThumbTasks = 0;
-    let thumbObserver = null;
-
-    function runNextThumbTask() {
-      if (activeThumbTasks >= 3 || thumbTaskQueue.length === 0) return;
-      const task = thumbTaskQueue.shift();
-      activeThumbTasks++;
-      task().finally(() => {
-        activeThumbTasks--;
-        runNextThumbTask();
-      });
-    }
-
-    function captureHlsFrame(streamUrl) {
-      return new Promise((resolve) => {
-        let settled = false;
-        let hls = null;
-        const vid = document.createElement('video');
-        vid.crossOrigin = 'anonymous';
-        vid.muted = true;
-        vid.playsInline = true;
-        vid.preload = 'metadata';
-
-        const cleanup = (result) => {
-          if (settled) return;
-          settled = true;
-          clearTimeout(timer);
-          if (hls) {
-            try { hls.destroy(); } catch (e) {}
-          }
-          vid.removeAttribute('src');
-          try { vid.load(); } catch (e) {}
-          resolve(result);
-        };
-
-        const timer = setTimeout(() => cleanup(null), 3200);
-
-        const grabFrame = () => {
-          try {
-            if (!vid.videoWidth || !vid.videoHeight) return cleanup(null);
-            const canvas = document.createElement('canvas');
-            const w = Math.min(320, vid.videoWidth);
-            const h = Math.round((w / vid.videoWidth) * vid.videoHeight);
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(vid, 0, 0, w, h);
-            cleanup(canvas.toDataURL('image/jpeg', 0.75));
-          } catch (e) {
-            cleanup(null);
-          }
-        };
-
-        // Grab immediately on first decoded frame (no slow extra seek)
-        vid.addEventListener('loadeddata', grabFrame, { once: true });
-        vid.addEventListener('error', () => cleanup(null), { once: true });
-
-        if (typeof Hls !== 'undefined' && Hls.isSupported() && streamUrl.includes('.m3u8')) {
-          hls = new Hls({
-            enableWorker: true,
-            startPosition: 1,
-            startLevel: 0,
-            maxBufferLength: 1,
-            maxMaxBufferLength: 2,
-            maxBufferSize: 1500000
-          });
-          hls.on(Hls.Events.MANIFEST_PARSED, () => {
-            try { hls.currentLevel = 0; hls.loadLevel = 0; } catch (e) {}
-          });
-          hls.on(Hls.Events.ERROR, (_, data) => {
-            if (data.fatal) cleanup(null);
-          });
-          hls.loadSource(streamUrl);
-          hls.attachMedia(vid);
-        } else if (vid.canPlayType('application/vnd.apple.mpegurl') || !streamUrl.includes('.m3u8')) {
-          vid.src = streamUrl;
-        } else {
-          cleanup(null);
-        }
-      });
-    }
-
-    async function fetchRumbleThumbnail(streamUrl) {
-      if (!streamUrl) return null;
-      if (rumbleThumbCache.has(streamUrl)) return rumbleThumbCache.get(streamUrl);
-
-      let result = null;
-
-      if (/rumble\.com\/(v[a-z0-9]+|embed\/)/i.test(streamUrl) && !streamUrl.includes('.m3u8')) {
-        try {
-          const res = await fetch(`https://rumble.com/api/Media/oembed.json?url=${encodeURIComponent(streamUrl)}`);
-          if (res.ok) {
-            const data = await res.json();
-            if (data?.thumbnail_url) result = safeUrl(data.thumbnail_url);
-          }
-        } catch (e) {}
-      }
-
-      if (!result && (streamUrl.includes('.m3u8') || /\.(mp4|webm)(\?|$)/i.test(streamUrl))) {
-        result = await captureHlsFrame(streamUrl);
-      }
-
-      rumbleThumbCache.set(streamUrl, result);
-      return result;
-    }
-
-    function observeEpisodeRumbleThumbs(container) {
-      if (thumbObserver) thumbObserver.disconnect();
-
-      const imgs = container.querySelectorAll('img[data-stream]');
-      if (imgs.length === 0) return;
-
-      const enqueueImg = (imgEl) => {
-        const streamUrl = imgEl.dataset.stream;
-        if (!streamUrl) return;
-
-        if (rumbleThumbCache.has(streamUrl)) {
-          const cached = rumbleThumbCache.get(streamUrl);
-          if (cached) imgEl.src = cached;
-          return;
-        }
-
-        thumbTaskQueue.push(async () => {
-          if (!document.body.contains(imgEl)) return;
-          const thumb = await fetchRumbleThumbnail(streamUrl);
-          if (thumb && document.body.contains(imgEl)) {
-            imgEl.src = thumb;
-          }
-        });
-        runNextThumbTask();
-      };
-
-      if ('IntersectionObserver' in window) {
-        thumbObserver = new IntersectionObserver((entries, obs) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              obs.unobserve(entry.target);
-              enqueueImg(entry.target);
-            }
-          });
-        }, { rootMargin: '180px 0px' });
-
-        imgs.forEach(img => thumbObserver.observe(img));
-      } else {
-        imgs.forEach(enqueueImg);
-      }
-    }
-
     function extractYouTubeId(url) {
       if (!url) return null;
       try {
@@ -1550,176 +1106,10 @@
         if (u.hostname.includes('youtu.be')) return u.pathname.slice(1).split('/')[0];
         if (u.hostname.includes('youtube.com') || u.hostname.includes('m.youtube.com')) {
           if (u.pathname === '/watch') return u.searchParams.get('v');
-          if (u.pathname.startsWith('/embed/')) return u.pathname.split('/')[2];
-          if (u.pathname.startsWith('/shorts/')) return u.pathname.split('/')[2];
+          if (u.pathname.startsWith('/embed/') || u.pathname.startsWith('/shorts/')) return u.pathname.split('/')[2];
         }
       } catch (e) {
         if (/^[a-zA-Z0-9_-]{11}$/.test(url.trim())) return url.trim();
-      }
-      return null;
-    }
-
-    function parseMonthYearKey(key) {
-      const m = String(key || '').trim().match(/^([A-Za-z]+)[-_ ]+(\d{4})$/);
-      if (!m) return null;
-      const monthIdx = MONTH_TOKEN_MAP[m[1].toUpperCase()];
-      if (monthIdx === undefined) return null;
-      return { monthIdx, year: m[2] };
-    }
-
-    function parseDateToYearMonth(val) {
-      if (!val) return null;
-      const str = String(val).trim();
-
-      const keyMatch = parseMonthYearKey(str);
-      if (keyMatch) return keyMatch;
-
-      let m = str.match(/^(\d{4})[-/](\d{1,2})(?:[-/]\d{1,2})?/);
-      if (m) {
-        const monthIdx = parseInt(m[2], 10) - 1;
-        if (monthIdx >= 0 && monthIdx <= 11) return { year: m[1], monthIdx };
-      }
-
-      m = str.match(/^\d{1,2}[-/](\d{1,2})[-/](\d{4})/);
-      if (m) {
-        const monthIdx = parseInt(m[1], 10) - 1;
-        if (monthIdx >= 0 && monthIdx <= 11) return { year: m[2], monthIdx };
-      }
-
-      const upper = str.toUpperCase();
-      const yearMatch = upper.match(/\b(19\d{2}|20\d{2})\b/);
-      if (yearMatch) {
-        for (const [token, idx] of Object.entries(MONTH_TOKEN_MAP)) {
-          if (new RegExp(`\\b${token}\\b`).test(upper)) {
-            return { year: yearMatch[1], monthIdx: idx };
-          }
-        }
-      }
-      return null;
-    }
-
-    function parseEpisodeTimestamp(ep, fallbackYear) {
-      if (!ep) return 0;
-      const raw = ep.Release_Date || ep.Release_date || ep["Release Date"] || ep.Date || '';
-      const str = String(raw).trim();
-      if (!str) return 0;
-
-      let m = str.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
-      if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
-
-      m = str.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
-      if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])).getTime();
-
-      const upper = str.toUpperCase();
-      let foundMonth = null;
-      for (const [token, idx] of Object.entries(MONTH_TOKEN_MAP)) {
-        if (new RegExp(`\\b${token}\\b`).test(upper)) {
-          foundMonth = idx;
-          break;
-        }
-      }
-      if (foundMonth !== null) {
-        const yearM = upper.match(/\b(19\d{2}|20\d{2})\b/);
-        const yr = yearM ? Number(yearM[1]) : Number(fallbackYear || 0);
-        const dayM = upper.replace(/\b(19\d{2}|20\d{2})\b/, '').match(/\b([0-2]?\d|3[01])\b/);
-        const day = dayM ? Number(dayM[1]) : 1;
-        if (yr) return new Date(yr, foundMonth, day).getTime();
-      }
-
-      const parsed = Date.parse(str);
-      return isNaN(parsed) ? 0 : parsed;
-    }
-
-    function buildTVShowYearMonthData(item) {
-      const grouped = {};
-      if (!item) return { grouped, years: [] };
-
-      const addEp = (year, monthIdx, epObj, seasonKey, monthKey, epIndex) => {
-        if (!epObj || typeof epObj !== 'object') return;
-        if (!grouped[year]) grouped[year] = {};
-        if (!grouped[year][monthIdx]) grouped[year][monthIdx] = [];
-        grouped[year][monthIdx].push({
-          ...epObj,
-          _seasonKey: seasonKey || '',
-          _monthKey: monthKey || '',
-          _epIndex: epIndex
-        });
-      };
-
-      const seasonKeys = Object.keys(item).filter(k => k.toLowerCase().startsWith('season'));
-
-      for (const sKey of seasonKeys) {
-        const val = item[sKey];
-
-        if (val && typeof val === 'object' && !Array.isArray(val)) {
-          for (const [mKey, epArr] of Object.entries(val)) {
-            const parsed = parseMonthYearKey(mKey);
-            if (parsed && Array.isArray(epArr)) {
-              epArr.forEach((ep, idx) => addEp(parsed.year, parsed.monthIdx, ep, sKey, mKey, idx));
-            }
-          }
-        } else if (Array.isArray(val)) {
-          val.forEach((ep, idx) => {
-            const rawDate = ep?.Release_Date || ep?.Release_date || ep?.["Release Date"] || ep?.Date || '';
-            const parsed = parseDateToYearMonth(rawDate);
-            if (parsed) {
-              addEp(parsed.year, parsed.monthIdx, ep, sKey, '', idx);
-            }
-          });
-        }
-      }
-
-      for (const [k, val] of Object.entries(item)) {
-        const parsed = parseMonthYearKey(k);
-        if (parsed && Array.isArray(val)) {
-          val.forEach((ep, idx) => addEp(parsed.year, parsed.monthIdx, ep, '', k, idx));
-        }
-      }
-
-      for (const yr of Object.keys(grouped)) {
-        for (const mIdx of Object.keys(grouped[yr])) {
-          grouped[yr][mIdx].sort((a, b) => {
-            const tA = parseEpisodeTimestamp(a, yr);
-            const tB = parseEpisodeTimestamp(b, yr);
-            if (tA !== tB) return tB - tA;
-            return (b._epIndex ?? 0) - (a._epIndex ?? 0);
-          });
-        }
-      }
-
-      const years = Object.keys(grouped).sort((a, b) => Number(b) - Number(a));
-      return { grouped, years };
-    }
-
-    function getLatestEpisodeInfo() {
-      if (currentCollection === "TV Shows" && availableYears.length > 0) {
-        const latestYr = availableYears[0];
-        const months = Object.keys(tvEpisodesByYear[latestYr] || {}).map(Number).sort((a, b) => a - b);
-        const latestMo = months[months.length - 1];
-        const list = tvEpisodesByYear[latestYr]?.[latestMo] || [];
-        const latestEp = list[0];
-        if (latestEp) {
-          const epSeasonParam = latestEp._seasonKey ? `&season=${encodeURIComponent(latestEp._seasonKey)}` : '';
-          const epMonthParam = latestEp._monthKey ? `&month=${encodeURIComponent(latestEp._monthKey)}` : '';
-          const epNum = (latestEp._epIndex ?? 0) + 1;
-          const dateLabel = latestEp.Release_Date || latestEp.Release_date || latestEp["Release Date"] || `${MONTH_LABELS[latestMo]} ${latestYr}`;
-          return {
-            href: `1.html?watch=${currentItem.id}${epSeasonParam}${epMonthParam}&ep=${epNum}`,
-            subTag: dateLabel
-          };
-        }
-      }
-
-      const seasons = Object.keys(currentItem).filter(k => k.toLowerCase().startsWith('season'));
-      if (seasons.length > 0) {
-        const lastSeason = seasons[seasons.length - 1];
-        const arr = Array.isArray(currentItem[lastSeason]) ? currentItem[lastSeason] : [];
-        const sNum = lastSeason.replace(/\D/g, '') || '1';
-        const epNum = Math.max(1, arr.length);
-        return {
-          href: `1.html?watch=${currentItem.id}&season=${encodeURIComponent(lastSeason)}&ep=${epNum}`,
-          subTag: `S${sNum} E${epNum}`
-        };
       }
       return null;
     }
@@ -1760,77 +1150,14 @@
     document.getElementById('descModalOverlay').onclick = (e) => {
       if (e.target.id === 'descModalOverlay') closeDescriptionModal();
     };
-
-    function openYearModal() {
-      const overlay = document.getElementById('yearModalOverlay');
-      const list = document.getElementById('yearModalList');
-
-      list.innerHTML = availableYears.map(yr => {
-        const monthsMap = tvEpisodesByYear[yr] || {};
-        const totalEps = Object.values(monthsMap).reduce((sum, arr) => sum + arr.length, 0);
-        const isActive = yr === selectedYear;
-
-        return `
-          <button type="button" class="year-option-row ${isActive ? 'active' : ''}" data-year="${escapeHtml(yr)}">
-            <span class="year-option-left">
-              <span class="year-check-slot">
-                ${isActive ? '<svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>' : ''}
-              </span>
-              <span>${escapeHtml(yr)}</span>
-            </span>
-            <span class="year-option-count">${totalEps} Episode${totalEps === 1 ? '' : 's'}</span>
-          </button>
-        `;
-      }).join('');
-
-      list.querySelectorAll('.year-option-row').forEach(btn => {
-        btn.onclick = () => {
-          const yr = btn.dataset.year;
-          if (yr !== selectedYear) {
-            selectedYear = yr;
-            const monthsInYear = Object.keys(tvEpisodesByYear[selectedYear] || {}).map(Number).sort((a, b) => a - b);
-            if (!monthsInYear.includes(selectedMonthIdx)) {
-              selectedMonthIdx = monthsInYear[monthsInYear.length - 1] ?? null;
-            }
-            showAllEpisodes = false;
-            renderEpisodesSection();
-          }
-          closeYearModal();
-        };
-      });
-
-      overlay.classList.add('open');
-      overlay.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('modal-open');
-    }
-
-    function closeYearModal() {
-      const overlay = document.getElementById('yearModalOverlay');
-      overlay.classList.remove('open');
-      overlay.setAttribute('aria-hidden', 'true');
-      if (!document.getElementById('descModalOverlay').classList.contains('open')) {
-        document.body.classList.remove('modal-open');
-      }
-    }
-
-    document.getElementById('yearPickerBtn').onclick = openYearModal;
-    document.getElementById('yearModalCloseBtn').onclick = closeYearModal;
-    document.getElementById('yearModalOverlay').onclick = (e) => {
-      if (e.target.id === 'yearModalOverlay') closeYearModal();
-    };
-
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeDescriptionModal();
-        closeYearModal();
-      }
+      if (e.key === 'Escape') closeDescriptionModal();
     });
 
     function resolveActiveProfileIndex(profiles) {
       if (!Array.isArray(profiles) || profiles.length === 0) return -1;
 
-      const idxKeys = ['active_profile_index', 'activeProfileIndex', 'profile_index', 'selected_profile_index'];
-      for (const k of idxKeys) {
+      for (const k of ['active_profile_index', 'activeProfileIndex', 'profile_index', 'selected_profile_index']) {
         const val = localStorage.getItem(k);
         if (val !== null && val !== '' && !isNaN(Number(val))) {
           const parsed = Number(val);
@@ -1838,8 +1165,7 @@
         }
       }
 
-      const profKeys = ['active_profile', 'selected_profile', 'current_profile', 'hotstar_profile'];
-      for (const k of profKeys) {
+      for (const k of ['active_profile', 'selected_profile', 'current_profile', 'hotstar_profile']) {
         try {
           const raw = localStorage.getItem(k);
           if (!raw) continue;
@@ -1877,7 +1203,19 @@
       localStorage.setItem('active_user', JSON.stringify(currentUser));
     }
 
-    // Synchronous instant read from localStorage so UI renders immediately (0ms)
+    function getRecElements() {
+      return {
+        mltSection: document.getElementById('recMoreLikeThisSection'),
+        mltGrid: document.getElementById('recommendationsGrid'),
+        langSection: document.getElementById('recMoreLanguageSection'),
+        langTitle: document.getElementById('recMoreLanguageTitle'),
+        langGrid: document.getElementById('recMoreLanguageGrid'),
+        studioSection: document.getElementById('recMoreStudioSection'),
+        studioTitle: document.getElementById('recMoreStudioTitle'),
+        studioGrid: document.getElementById('recMoreStudioGrid')
+      };
+    }
+
     function loadUserFromLocalInstant() {
       try {
         const stored = localStorage.getItem('active_user') || localStorage.getItem('user') || localStorage.getItem('UARM');
@@ -1891,15 +1229,20 @@
         }
       } catch (e) {}
 
-      if (!currentUser) return;
+      if (!currentUser) {
+        userAgeLimit = resolveUserAgeLimit(null, null);
+        return;
+      }
 
       if (Array.isArray(currentUser.Profiles) && currentUser.Profiles.length > 0) {
         userProfiles = currentUser.Profiles;
         activeProfileIndex = resolveActiveProfileIndex(userProfiles);
         const prof = userProfiles[activeProfileIndex];
         userWatchlist = Array.isArray(prof?.Watchlist) ? [...prof.Watchlist] : [];
+        userAgeLimit = resolveUserAgeLimit(currentUser, prof);
       } else {
         userWatchlist = Array.isArray(currentUser.Watchlist) ? [...currentUser.Watchlist] : [];
+        userAgeLimit = resolveUserAgeLimit(currentUser, null);
       }
     }
 
@@ -1910,8 +1253,7 @@
         let uData = null;
 
         if (currentUser["UARMS ID"] || currentUser.UARMS_ID || currentUser.id) {
-          const uId = currentUser["UARMS ID"] || currentUser.UARMS_ID || currentUser.id;
-          userDocRef = doc(userDb, "UARM", uId);
+          userDocRef = doc(userDb, "UARM", currentUser["UARMS ID"] || currentUser.UARMS_ID || currentUser.id);
           const snap = await getDoc(userDocRef);
           if (snap.exists()) uData = snap.data();
         } else if (currentUser.Lotus) {
@@ -1928,16 +1270,26 @@
           }
         }
 
+        let ageChanged = false;
         if (uData) {
           currentUser = { ...currentUser, ...uData };
+          let freshAgeLimit = userAgeLimit;
+
           if (Array.isArray(uData.Profiles) && uData.Profiles.length > 0) {
             userProfiles = uData.Profiles;
             activeProfileIndex = resolveActiveProfileIndex(userProfiles);
             const prof = userProfiles[activeProfileIndex];
             userWatchlist = Array.isArray(prof?.Watchlist) ? [...prof.Watchlist] : [];
+            freshAgeLimit = resolveUserAgeLimit(currentUser, prof);
           } else {
             userProfiles = null;
             userWatchlist = Array.isArray(uData.Watchlist) ? [...uData.Watchlist] : userWatchlist;
+            freshAgeLimit = resolveUserAgeLimit(currentUser, null);
+          }
+
+          if (freshAgeLimit !== userAgeLimit) {
+            userAgeLimit = freshAgeLimit;
+            ageChanged = true;
           }
           localStorage.setItem('active_user', JSON.stringify(currentUser));
         }
@@ -1945,22 +1297,18 @@
         const userPlanIds = Array.isArray(currentUser.Plans) ? currentUser.Plans : (currentUser.Plan ? [currentUser.Plan] : []);
         const freshStudios = new Set();
 
-        const planPromises = userPlanIds.map(async (planId) => {
+        await Promise.all(userPlanIds.map(async (planId) => {
           if (!planId) return;
           try {
             let pSnap = await getDoc(doc(userDb, "Plans & Subscriptions", planId));
-            if (!pSnap.exists()) {
-              pSnap = await getDoc(doc(userDb, "Plans & Subscription", planId));
-            }
+            if (!pSnap.exists()) pSnap = await getDoc(doc(userDb, "Plans & Subscription", planId));
             if (pSnap.exists()) {
               const pData = pSnap.data();
               const studios = Array.isArray(pData.Studio) ? pData.Studio : (pData.Studios || []);
               studios.forEach(s => freshStudios.add(String(s).trim().toLowerCase()));
             }
           } catch (err) {}
-        });
-
-        await Promise.all(planPromises);
+        }));
 
         if (userPlanIds.length > 0) {
           userAuthorizedStudios = freshStudios;
@@ -1974,21 +1322,25 @@
             renderCTAButtons();
           }
           updateWatchlistButtonState();
+          if (ageChanged && cachedCollectionCatalog) {
+            renderRecommendationsFromCatalog({
+              catalog: cachedCollectionCatalog,
+              currentItem,
+              userAgeLimit,
+              elements: getRecElements()
+            });
+          }
         }
       } catch (err) {}
     }
 
     function checkContentAccess(content) {
       if (!content) return false;
-      const contentStudio = String(content.Studio || content.Partner || content.Channel || content["Channel"] || '').trim().toLowerCase();
-
+      const contentStudio = String(content.Studio || content.Partner || content.Channel || '').trim().toLowerCase();
       if (!contentStudio || contentStudio === 'free' || contentStudio === 'open') return true;
       if (userAuthorizedStudios.has(contentStudio)) return true;
-
       for (const authStudio of userAuthorizedStudios) {
-        if (contentStudio.includes(authStudio) || authStudio.includes(contentStudio)) {
-          return true;
-        }
+        if (contentStudio.includes(authStudio) || authStudio.includes(contentStudio)) return true;
       }
       return false;
     }
@@ -2028,18 +1380,7 @@
 
       if (currentCollection === "TV Shows" || currentCollection === "Shows" || seasons.length > 0 || hasMonthKeys) {
         contentType = 'show';
-        currentSeasonKey = seasons[0] || 'Season 1';
-
-        if (currentCollection === "TV Shows") {
-          const parsedTV = buildTVShowYearMonthData(currentItem);
-          tvEpisodesByYear = parsedTV.grouped;
-          availableYears = parsedTV.years;
-          if (availableYears.length > 0) {
-            selectedYear = availableYears[0];
-            const monthsInYear = Object.keys(tvEpisodesByYear[selectedYear]).map(Number).sort((a, b) => a - b);
-            selectedMonthIdx = monthsInYear[monthsInYear.length - 1] ?? null;
-          }
-        }
+        episodesCtrl.setData({ item: currentItem, collectionName: currentCollection });
       } else if (currentCollection === "Movies") {
         contentType = 'movie';
       } else {
@@ -2058,26 +1399,20 @@
       if (showName) document.title = `${showName} - Hotstar`;
 
       const bannerImg = document.getElementById('heroBanner');
-      const primaryBanner = getBannerImage(currentItem);
+      const primaryBanner = safeUrl(currentItem.Banner || currentItem.banner || currentItem.Backdrop || currentItem.backdrop || '');
       const fallbackPoster = safeUrl(currentItem.Poster || '');
 
       bannerImg.classList.remove('loaded');
       bannerImg.onload = () => bannerImg.classList.add('loaded');
       bannerImg.onerror = () => {
-        if (fallbackPoster && bannerImg.src !== fallbackPoster) {
-          bannerImg.src = fallbackPoster;
-        } else {
-          bannerImg.classList.add('loaded');
-        }
+        if (fallbackPoster && bannerImg.src !== fallbackPoster) bannerImg.src = fallbackPoster;
+        else bannerImg.classList.add('loaded');
       };
 
       if (primaryBanner) bannerImg.src = primaryBanner;
       else if (fallbackPoster) bannerImg.src = fallbackPoster;
       else bannerImg.classList.add('loaded');
-
-      if (bannerImg.complete && bannerImg.naturalWidth > 0) {
-        bannerImg.classList.add('loaded');
-      }
+      if (bannerImg.complete && bannerImg.naturalWidth > 0) bannerImg.classList.add('loaded');
 
       const logoImg = document.getElementById('contentLogo');
       const titleFallback = document.getElementById('contentTitle');
@@ -2089,10 +1424,7 @@
         titleFallback.style.display = 'none';
         logoImg.onerror = () => {
           logoImg.style.display = 'none';
-          if (showName) {
-            titleFallback.innerText = showName;
-            titleFallback.style.display = 'block';
-          }
+          if (showName) { titleFallback.innerText = showName; titleFallback.style.display = 'block'; }
         };
       } else if (showName) {
         logoImg.style.display = 'none';
@@ -2122,7 +1454,9 @@
       const duration = currentItem.Duration || currentItem.duration || currentItem.Runtime || currentItem.runtime;
       if (duration) { metaParts.push(`<span>${escapeHtml(duration)}</span>`); plainMetaParts.push(duration); }
 
-      const lang = Array.isArray(currentItem.Language) ? currentItem.Language.join(', ') : (currentItem.Language || currentItem.Langauge);
+      const lang = Array.isArray(currentItem.Langauge || currentItem.Language)
+        ? (currentItem.Langauge || currentItem.Language).join(', ')
+        : (currentItem.Langauge || currentItem.Language);
       if (lang) { metaParts.push(`<span>${escapeHtml(lang)}</span>`); plainMetaParts.push(lang); }
 
       const rating = currentItem.Rating || currentItem.rating || currentItem.IMDb || currentItem.imdb;
@@ -2132,7 +1466,7 @@
 
       renderCTAButtons();
 
-      // Genres: pipe-separated white text inside horizontal carousel
+      // Genres pipe-separated carousel
       const genresEl = document.getElementById('genresTagsLine');
       const rawGenres = currentItem.Genres || currentItem.genres || '';
       const genreItems = rawGenres
@@ -2145,9 +1479,7 @@
         ).join('');
 
         genresEl.innerHTML = `
-          <div class="genres-carousel-track" id="genresCarouselTrack">
-            ${itemsHtml}
-          </div>
+          <div class="genres-carousel-track" id="genresCarouselTrack">${itemsHtml}</div>
           ${genreItems.length > 3 ? `
           <button type="button" class="carousel-nav-arrow" id="genrePrevBtn" aria-label="Scroll genres left">
             <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
@@ -2167,7 +1499,7 @@
         genresEl.style.display = 'none';
       }
 
-      // Description with "..more" popup trigger if long
+      // Description with "..more" popup
       const descEl = document.getElementById('contentDescription');
       const rawDesc = String(currentItem.Discription || currentItem.Description || currentItem.description || '').trim();
       const MAX_DESC_CHARS = 155;
@@ -2196,18 +1528,14 @@
       renderIconActions();
       updateWatchlistButtonState();
 
-      if (contentType === 'show') {
-        renderEpisodesSection();
-      } else {
-        document.getElementById('episodesSection').style.display = 'none';
-      }
+      if (contentType === 'show') episodesCtrl.render();
+      else episodesCtrl.hide();
     }
 
     function renderCTAButtons() {
       const ctaBox = document.getElementById('ctaContainer');
-      let html = '';
-
       const firstEpTag = contentType === 'show' ? 'S1 E1' : '';
+      let html = '';
 
       if (!hasAccess) {
         const studioParam = currentItem.Studio || currentItem.Channel || currentItem.Partner || '';
@@ -2220,15 +1548,15 @@
         `;
       } else {
         let resumeKey = currentItem.id;
-        if (contentType === 'show' && currentSeasonKey) {
-          resumeKey = `${currentItem.id}_${currentSeasonKey}_ep0`;
+        const activeSeason = episodesCtrl.getActiveSeasonKey();
+        if (contentType === 'show' && activeSeason) {
+          resumeKey = `${currentItem.id}_${activeSeason}_ep0`;
         }
         const savedTime = parseFloat(localStorage.getItem(`progress_${resumeKey}`) || '0');
         const hasWatchedBefore = savedTime > 15;
 
         if (hasWatchedBefore && contentType !== 'live') {
-          const latestInfo = contentType === 'show' ? getLatestEpisodeInfo() : null;
-
+          const latestInfo = contentType === 'show' ? episodesCtrl.getLatestEpisodeInfo() : null;
           html = `
             <a class="btn-primary-white" href="1.html?watch=${currentItem.id}&action=resume">
               ${ROUNDED_PLAY_SVG}
@@ -2297,7 +1625,6 @@
         }
 
         const ytId = extractYouTubeId(trailerUrl);
-
         if (ytId) {
           if (typeof YT === 'undefined' || !YT.Player) {
             trailerStatusText.innerText = "TRAILER UNAVAILABLE";
@@ -2341,8 +1668,7 @@
           trailerStatusText.classList.add('live-dot');
           trailerStatusText.style.display = "flex";
 
-          const vid = document.getElementById('videoTrailerEl');
-          vid.onended = () => {
+          document.getElementById('videoTrailerEl').onended = () => {
             host.classList.remove('playing');
             trailerStatusText.style.display = 'none';
           };
@@ -2368,174 +1694,6 @@
         : '<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>';
     };
 
-    function buildEpisodeCardHtml({ ep, href, subtext, defaultTitle, showFallbackThumb }) {
-      const epBanner = getEpisodeOwnBanner(ep); // Priority 1: Banner from episode object
-      const streamUrl = epBanner ? '' : getEpisodeStreamUrl(ep); // Only use Rumble when Banner is missing
-      const cachedRumble = streamUrl ? rumbleThumbCache.get(streamUrl) : null;
-      const initialThumb = epBanner || cachedRumble || showFallbackThumb;
-      const needsRumble = !epBanner && streamUrl && !cachedRumble;
-
-      return `
-        <div class="ep-card">
-          <a class="ep-main-link" href="${href}">
-            <div class="ep-thumb-wrap">
-              <img
-                src="${initialThumb}"
-                ${needsRumble ? `data-stream="${escapeHtml(streamUrl)}"` : ''}
-                alt="${escapeHtml(ep.Name || defaultTitle)}"
-                loading="lazy"
-                decoding="async"
-                onload="this.parentElement.classList.add('thumb-ready')"
-                onerror="this.parentElement.classList.add('thumb-ready'); if('${showFallbackThumb}' && this.src!=='${showFallbackThumb}') this.src='${showFallbackThumb}';"
-              >
-              <div class="ep-play-icon">${ROUNDED_PLAY_SVG}</div>
-            </div>
-            <div class="ep-info">
-              <div class="ep-name">${escapeHtml(ep.Name || ep.Title || defaultTitle)}</div>
-              <div class="ep-subtext">${escapeHtml(subtext)}</div>
-            </div>
-          </a>
-        </div>
-      `;
-    }
-
-    function renderEpisodesSection() {
-      const epWrap = document.getElementById('episodesSection');
-      const yearPickerBtn = document.getElementById('yearPickerBtn');
-      const selectedYearText = document.getElementById('selectedYearText');
-      const monthTabsRow = document.getElementById('monthTabsRow');
-      const seasonTabsRow = document.getElementById('seasonTabsRow');
-      const listEl = document.getElementById('episodesList');
-      const viewMoreBtn = document.getElementById('btnViewMoreEpisodes');
-
-      const showFallbackThumb = getHorizontalImage(currentItem) || safeUrl(currentItem.Banner || currentItem.Poster || '');
-      const chevronDown = `<svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>`;
-      const chevronUp = `<svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6 1.41 1.41z"/></svg>`;
-
-      // TV Shows with Date System: Year & Months mode (newer episodes on top)
-      if (currentCollection === "TV Shows" && availableYears.length > 0) {
-        epWrap.style.display = 'block';
-        seasonTabsRow.style.display = 'none';
-        yearPickerBtn.style.display = 'inline-flex';
-        monthTabsRow.style.display = 'flex';
-
-        selectedYearText.innerText = selectedYear;
-
-        const monthsMap = tvEpisodesByYear[selectedYear] || {};
-        const availableMonths = Object.keys(monthsMap).map(Number).sort((a, b) => a - b);
-
-        if (selectedMonthIdx === null || !availableMonths.includes(selectedMonthIdx)) {
-          selectedMonthIdx = availableMonths[availableMonths.length - 1] ?? 0;
-        }
-
-        monthTabsRow.innerHTML = availableMonths.map(mIdx => `
-          <button type="button" class="month-btn ${mIdx === selectedMonthIdx ? 'active' : ''}" onclick="window.selectMonthTab(${mIdx})">
-            ${MONTH_LABELS[mIdx]}
-          </button>
-        `).join('');
-
-        requestAnimationFrame(() => {
-          const activeTab = monthTabsRow.querySelector('.month-btn.active');
-          if (activeTab) {
-            activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-          }
-        });
-
-        const epList = monthsMap[selectedMonthIdx] || [];
-        const limit = showAllEpisodes ? epList.length : 8;
-        const slice = epList.slice(0, limit);
-
-        listEl.innerHTML = slice.map((ep, idx) => {
-          const epDate = ep.Release_Date || ep.Release_date || ep["Release Date"] || `${MONTH_LABELS[selectedMonthIdx]} ${selectedYear}`;
-          const epSeasonParam = ep._seasonKey ? `&season=${encodeURIComponent(ep._seasonKey)}` : '';
-          const epMonthParam = ep._monthKey ? `&month=${encodeURIComponent(ep._monthKey)}` : '';
-          const epNum = (ep._epIndex ?? idx) + 1;
-          const seasonPrefix = ep._seasonKey ? `S${ep._seasonKey.replace(/\D/g, '') || '1'} E${epNum} • ` : '';
-
-          return buildEpisodeCardHtml({
-            ep,
-            href: `1.html?watch=${currentItem.id}${epSeasonParam}${epMonthParam}&ep=${epNum}`,
-            subtext: `${seasonPrefix}${epDate}${ep.Duration ? ` • ${ep.Duration}` : ''}`,
-            defaultTitle: `Episode ${epNum}`,
-            showFallbackThumb
-          });
-        }).join('');
-
-        observeEpisodeRumbleThumbs(listEl);
-
-        if (epList.length > 8) {
-          viewMoreBtn.style.display = 'flex';
-          viewMoreBtn.innerHTML = showAllEpisodes ? `${chevronUp}<span>View Less</span>` : `${chevronDown}<span>View More</span>`;
-          viewMoreBtn.onclick = () => {
-            showAllEpisodes = !showAllEpisodes;
-            renderEpisodesSection();
-          };
-        } else {
-          viewMoreBtn.style.display = 'none';
-        }
-        return;
-      }
-
-      // Standard Seasons mode
-      yearPickerBtn.style.display = 'none';
-      monthTabsRow.style.display = 'none';
-      seasonTabsRow.style.display = 'flex';
-
-      const seasons = Object.keys(currentItem).filter(k => k.toLowerCase().startsWith('season'));
-      if (seasons.length === 0) {
-        epWrap.style.display = 'none';
-        return;
-      }
-
-      epWrap.style.display = 'block';
-      seasonTabsRow.innerHTML = seasons.map(s => `
-        <button class="season-btn ${s === currentSeasonKey ? 'active' : ''}" onclick="window.selectSeasonTab('${s}')">
-          ${escapeHtml(s)}
-        </button>
-      `).join('');
-
-      const rawSeasonVal = currentItem[currentSeasonKey];
-      const epList = Array.isArray(rawSeasonVal) ? rawSeasonVal : [];
-      const seasonNum = currentSeasonKey.replace(/\D/g, '') || '1';
-      const limit = showAllEpisodes ? epList.length : 6;
-      const slice = epList.slice(0, limit);
-
-      listEl.innerHTML = slice.map((ep, idx) =>
-        buildEpisodeCardHtml({
-          ep,
-          href: `1.html?watch=${currentItem.id}&season=${encodeURIComponent(currentSeasonKey)}&ep=${idx + 1}`,
-          subtext: `S${seasonNum} E${idx + 1}${ep.Duration ? ` • ${ep.Duration}` : ''}`,
-          defaultTitle: `Episode ${idx + 1}`,
-          showFallbackThumb
-        })
-      ).join('');
-
-      observeEpisodeRumbleThumbs(listEl);
-
-      if (epList.length > 6) {
-        viewMoreBtn.style.display = 'flex';
-        viewMoreBtn.innerHTML = showAllEpisodes ? `${chevronUp}<span>View Less</span>` : `${chevronDown}<span>View More</span>`;
-        viewMoreBtn.onclick = () => {
-          showAllEpisodes = !showAllEpisodes;
-          renderEpisodesSection();
-        };
-      } else {
-        viewMoreBtn.style.display = 'none';
-      }
-    }
-
-    window.selectMonthTab = function(monthIdx) {
-      selectedMonthIdx = monthIdx;
-      showAllEpisodes = false;
-      renderEpisodesSection();
-    };
-
-    window.selectSeasonTab = function(seasonKey) {
-      currentSeasonKey = seasonKey;
-      showAllEpisodes = false;
-      renderEpisodesSection();
-    };
-
     function updateWatchlistButtonState() {
       const btn = document.getElementById('btnWatchlist');
       const statusTag = document.getElementById('watchlistStatusTag');
@@ -2554,7 +1712,6 @@
       if (wlBtn) {
         wlBtn.onclick = async () => {
           if (watchlistPending) return;
-
           wlBtn.classList.remove('animating');
           void wlBtn.offsetWidth;
           wlBtn.classList.add('animating');
@@ -2565,18 +1722,13 @@
               currentUser = stored ? JSON.parse(stored) : null;
             } catch (e) {}
           }
-
-          if (!currentUser) {
-            showToast("Please login to save to Watchlist");
-            return;
-          }
+          if (!currentUser) { showToast("Please login to save to Watchlist"); return; }
 
           const isAdded = userWatchlist.includes(currentItem.id);
-          const updatedWatchlist = isAdded
+          userWatchlist = isAdded
             ? userWatchlist.filter(id => id !== currentItem.id)
             : [...new Set([...userWatchlist, currentItem.id])];
 
-          userWatchlist = updatedWatchlist;
           syncLocalWatchlist(userProfiles, activeProfileIndex, userWatchlist);
           updateWatchlistButtonState();
           showToast(isAdded ? "Removed from Watchlist" : "Added to Watchlist");
@@ -2639,13 +1791,7 @@
         shareBtn.onclick = async () => {
           const shareUrl = `${window.location.origin}${window.location.pathname}?preview=${currentItem.id}`;
           if (navigator.share) {
-            try {
-              await navigator.share({
-                title: currentItem.Name || "Hotstar",
-                text: `Watch ${currentItem.Name} on Hotstar!`,
-                url: shareUrl
-              });
-            } catch (e) {}
+            try { await navigator.share({ title: currentItem.Name || "Hotstar", text: `Watch ${currentItem.Name} on Hotstar!`, url: shareUrl }); } catch (e) {}
           } else if (navigator.clipboard) {
             await navigator.clipboard.writeText(shareUrl);
             showToast("Link copied to clipboard!");
@@ -2655,69 +1801,24 @@
     }
 
     async function fetchRecommendations() {
-      const grid = document.getElementById('recommendationsGrid');
-      const recPrev = document.getElementById('recPrevBtn');
-      const recNext = document.getElementById('recNextBtn');
-      if (recPrev) recPrev.onclick = () => grid.scrollBy({ left: -520, behavior: 'smooth' });
-      if (recNext) recNext.onclick = () => grid.scrollBy({ left: 520, behavior: 'smooth' });
-
-      try {
-        const snap = await getDocs(collection(contentDb, currentCollection));
-        let items = [];
-        snap.forEach(d => {
-          if (d.id !== currentItem.id) items.push({ id: d.id, ...d.data() });
-        });
-
-        const targetGenres = String(currentItem.Genres || currentItem.genres || '').toLowerCase().split(/[,/|]+/).map(s => s.trim()).filter(Boolean);
-        const targetStudio = String(currentItem.Studio || currentItem.Channel || '').toLowerCase();
-        const targetAge = String(currentItem.Age_Rating || '').toLowerCase();
-
-        items.sort((a, b) => {
-          let scoreA = 0;
-          let scoreB = 0;
-
-          const aG = String(a.Genres || a.genres || '').toLowerCase();
-          const bG = String(b.Genres || b.genres || '').toLowerCase();
-          for (const g of targetGenres) {
-            if (aG.includes(g)) scoreA += 10;
-            if (bG.includes(g)) scoreB += 10;
-          }
-
-          if (targetStudio && String(a.Studio || a.Channel || '').toLowerCase().includes(targetStudio)) scoreA += 15;
-          if (targetStudio && String(b.Studio || b.Channel || '').toLowerCase().includes(targetStudio)) scoreB += 15;
-
-          if (targetAge && String(a.Age_Rating || '').toLowerCase() === targetAge) scoreA += 5;
-          if (targetAge && String(b.Age_Rating || '').toLowerCase() === targetAge) scoreB += 5;
-
-          return scoreB - scoreA;
-        });
-
-        grid.innerHTML = items.slice(0, 14).map(c => {
-          const primary = getHorizontalImage(c);
-          const fallback = safeUrl(c.Banner || c.Poster || '');
-          const genres = c.Genres || c.genres || c.Language || '';
-
-          return `
-            <a class="rec-16-9-card" href="preview.html?preview=${c.id}">
-              <div class="rec-16-9-thumb">
-                <img src="${primary}" alt="${escapeHtml(c.Name || 'Title')}" loading="lazy" decoding="async" onerror="if(this.src!=='${fallback}') this.src='${fallback}';">
-              </div>
-              <div class="rec-title">${escapeHtml(c.Name || 'Title')}</div>
-              ${genres ? `<div class="rec-sub">${escapeHtml(genres)}</div>` : ''}
-            </a>
-          `;
-        }).join('');
-      } catch (err) {}
+      cachedCollectionCatalog = await loadAndRenderRecommendations({
+        db: contentDb,
+        collectionName: currentCollection,
+        currentItem,
+        userAgeLimit,
+        elements: getRecElements(),
+        arrows: [
+          [document.getElementById('recPrevBtn'), document.getElementById('recNextBtn'), document.getElementById('recommendationsGrid')],
+          [document.getElementById('recLangPrevBtn'), document.getElementById('recLangNextBtn'), document.getElementById('recMoreLanguageGrid')],
+          [document.getElementById('recStudioPrevBtn'), document.getElementById('recStudioNextBtn'), document.getElementById('recMoreStudioGrid')]
+        ]
+      });
     }
 
     async function start() {
-      // 1. Synchronous instant local user check (0ms)
       loadUserFromLocalInstant();
-
-      // 2. Start userDb sync in background WITHOUT blocking content rendering
       loadUserSubscriptionPlan();
 
-      // 3. Render immediately as soon as content document arrives
       const item = await fetchContentData(contentId);
       if (!item) return;
 
