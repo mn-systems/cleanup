@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://www.youtube.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <!-- YouTube IFrame API & Hls.js (for .m3u8 episode frame thumbnails) -->
+  <!-- YouTube IFrame API & Hls.js (for fallback .m3u8 episode frame thumbnails) -->
   <script src="https://www.youtube.com/iframe_api" async></script>
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" async></script>
 
   <style>
     :root {
@@ -136,30 +136,30 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      gap: 16px;
+      gap: 14px;
       background: radial-gradient(circle at 70% 35%, rgba(20, 128, 240, 0.08), transparent 60%);
     }
     @media (max-width: 899px) {
       .loader-wrap {
         min-height: auto;
-        padding: 20px 16px;
+        padding: 0 16px 24px;
         align-items: center;
       }
     }
     .skel {
       background: linear-gradient(90deg, #131620 25%, #1c2130 50%, #131620 75%);
       background-size: 200% 100%;
-      animation: skelShimmer 1.4s infinite linear;
+      animation: skelShimmer 1.2s infinite linear;
       border-radius: 10px;
     }
     .skel-banner-mob { display: none; }
     @media (max-width: 899px) {
-      .skel-banner-mob { display: block; width: 100%; aspect-ratio: 16/9; border-radius: 14px; margin-bottom: 12px; }
+      .skel-banner-mob { display: block; width: calc(100% + 32px); aspect-ratio: 16/9; border-radius: 0; margin-bottom: 10px; }
     }
-    .skel-logo { width: 240px; height: 60px; }
-    .skel-meta { width: 220px; height: 18px; border-radius: 6px; }
+    .skel-logo { width: 220px; height: 56px; }
+    .skel-meta { width: 200px; height: 16px; border-radius: 6px; }
     .skel-cta  { width: 100%; max-width: 420px; height: 48px; }
-    .skel-desc { width: 100%; max-width: 460px; height: 48px; }
+    .skel-desc { width: 100%; max-width: 460px; height: 44px; }
     .loader-error {
       text-align: center;
       padding: 160px 20px;
@@ -172,7 +172,7 @@
       100% { background-position: -200% 0; }
     }
 
-    #previewMain { animation: pageReveal 0.45s var(--ease-out) forwards; }
+    #previewMain { animation: pageReveal 0.28s var(--ease-out) forwards; }
     @keyframes pageReveal {
       from { opacity: 0; }
       to { opacity: 1; }
@@ -224,13 +224,11 @@
       object-fit: cover;
       object-position: center 20%;
       opacity: 0;
-      transform: scale(1.02);
-      transition: opacity 0.65s var(--ease-out), transform 0.85s var(--ease-out);
-      will-change: opacity, transform;
+      transition: opacity 0.35s var(--ease-out);
+      will-change: opacity;
     }
     .hero-banner-img.loaded {
       opacity: 1;
-      transform: scale(1);
     }
 
     .hero-trailer-host {
@@ -238,7 +236,7 @@
       inset: 0;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.75s var(--ease-out);
+      transition: opacity 0.6s var(--ease-out);
       background: #000;
       overflow: hidden;
       will-change: opacity;
@@ -347,10 +345,10 @@
       flex-direction: column;
       align-items: flex-start;
       text-align: left;
-      animation: contentSlideUp 0.55s var(--ease-out) forwards;
+      animation: contentSlideUp 0.35s var(--ease-out) forwards;
     }
     @keyframes contentSlideUp {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
     @media (max-width: 899px) {
@@ -784,14 +782,22 @@
       aspect-ratio: 16/9;
       border-radius: 8px;
       overflow: hidden;
+      background: linear-gradient(90deg, #131620 25%, #1c2130 50%, #131620 75%);
+      background-size: 200% 100%;
+      animation: skelShimmer 1.3s infinite linear;
+    }
+    .ep-thumb-wrap.thumb-ready {
       background: #151821;
+      animation: none;
     }
     .ep-thumb-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.35s var(--ease-out);
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.35s var(--ease-out);
     }
+    .ep-thumb-wrap.thumb-ready img { opacity: 1; }
     .ep-card:hover .ep-thumb-wrap img { transform: scale(1.05); }
 
     /* Rounded Play Icon directly on thumbnail (NO background circle) */
@@ -1282,7 +1288,6 @@
     // Rounded Play Icon SVG
     const ROUNDED_PLAY_SVG = `<svg viewBox="0 0 24 24"><path d="M7.5 5.6C7.5 4.72 8.46 4.18 9.21 4.64L19.01 10.64C19.73 11.08 19.73 12.12 19.01 12.56L9.21 18.56C8.46 19.02 7.5 18.48 7.5 17.6V5.6Z"/></svg>`;
 
-    // Month Constants (supports JAN, FEB/FAB, MAR, APR/APRL, MAY, JUN, JUL, AUG, SEP, OCT, NOV, DEC)
     const MONTH_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const MONTH_TOKEN_MAP = {
       JAN: 0, JANUARY: 0,
@@ -1371,34 +1376,30 @@
       return safeUrl(c["Poster.h"] || c.Poster_h || c.poster_h || c.Banner || c.banner || c.Poster || c["Poster.v"] || '');
     }
 
-    // Episode Thumbnail Priority:
-    // 1. Rumble Stream thumbnail (resolved lazily if available)
-    // 2. Episode Banner / Thumbnail / Poster in Firestore
-    // 3. Show's default horizontal image
     function getEpisodeStreamUrl(ep) {
       if (!ep) return '';
       return safeUrl(ep.Stream || ep.stream || ep.Video || ep.video || ep.Link || ep.link || ep.URL || ep.url || '');
     }
 
-    function getEpisodeFirestoreThumb(ep, showFallbackThumb) {
-      if (!ep) return showFallbackThumb;
-      const epOwn = safeUrl(
+    // Priority 1: Episode's own Banner / Thumbnail / Poster in Firestore array
+    function getEpisodeOwnBanner(ep) {
+      if (!ep) return '';
+      return safeUrl(
         ep.Banner || ep.banner ||
         ep.Thumbnail || ep.thumbnail ||
         ep["Poster.h"] || ep.Poster_h ||
         ep.Poster || ep.poster || ''
       );
-      return epOwn || showFallbackThumb;
     }
 
-    // Rumble Thumbnail Resolver (oEmbed + Hls.js first-frame capture with concurrency limit)
+    // Fast Rumble Thumbnail Resolver (ONLY runs when episode has NO Banner in Firestore)
     const rumbleThumbCache = new Map();
     const thumbTaskQueue = [];
     let activeThumbTasks = 0;
     let thumbObserver = null;
 
     function runNextThumbTask() {
-      if (activeThumbTasks >= 2 || thumbTaskQueue.length === 0) return;
+      if (activeThumbTasks >= 3 || thumbTaskQueue.length === 0) return;
       const task = thumbTaskQueue.shift();
       activeThumbTasks++;
       task().finally(() => {
@@ -1415,7 +1416,7 @@
         vid.crossOrigin = 'anonymous';
         vid.muted = true;
         vid.playsInline = true;
-        vid.preload = 'auto';
+        vid.preload = 'metadata';
 
         const cleanup = (result) => {
           if (settled) return;
@@ -1429,43 +1430,39 @@
           resolve(result);
         };
 
-        const timer = setTimeout(() => cleanup(null), 6500);
+        const timer = setTimeout(() => cleanup(null), 3200);
 
         const grabFrame = () => {
           try {
             if (!vid.videoWidth || !vid.videoHeight) return cleanup(null);
             const canvas = document.createElement('canvas');
-            const w = Math.min(360, vid.videoWidth);
+            const w = Math.min(320, vid.videoWidth);
             const h = Math.round((w / vid.videoWidth) * vid.videoHeight);
             canvas.width = w;
             canvas.height = h;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(vid, 0, 0, w, h);
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
-            cleanup(dataUrl);
+            cleanup(canvas.toDataURL('image/jpeg', 0.75));
           } catch (e) {
             cleanup(null);
           }
         };
 
-        vid.addEventListener('loadeddata', () => {
-          try {
-            const target = isFinite(vid.duration) && vid.duration > 4 ? 3 : 0.5;
-            vid.currentTime = target;
-          } catch (e) {
-            grabFrame();
-          }
-        }, { once: true });
-
-        vid.addEventListener('seeked', grabFrame, { once: true });
+        // Grab immediately on first decoded frame (no slow extra seek)
+        vid.addEventListener('loadeddata', grabFrame, { once: true });
         vid.addEventListener('error', () => cleanup(null), { once: true });
 
         if (typeof Hls !== 'undefined' && Hls.isSupported() && streamUrl.includes('.m3u8')) {
           hls = new Hls({
             enableWorker: true,
-            startPosition: 2,
-            maxBufferLength: 2,
-            maxMaxBufferLength: 4
+            startPosition: 1,
+            startLevel: 0,
+            maxBufferLength: 1,
+            maxMaxBufferLength: 2,
+            maxBufferSize: 1500000
+          });
+          hls.on(Hls.Events.MANIFEST_PARSED, () => {
+            try { hls.currentLevel = 0; hls.loadLevel = 0; } catch (e) {}
           });
           hls.on(Hls.Events.ERROR, (_, data) => {
             if (data.fatal) cleanup(null);
@@ -1486,7 +1483,6 @@
 
       let result = null;
 
-      // 1. If Rumble page/embed URL, try Rumble oEmbed JSON
       if (/rumble\.com\/(v[a-z0-9]+|embed\/)/i.test(streamUrl) && !streamUrl.includes('.m3u8')) {
         try {
           const res = await fetch(`https://rumble.com/api/Media/oembed.json?url=${encodeURIComponent(streamUrl)}`);
@@ -1497,7 +1493,6 @@
         } catch (e) {}
       }
 
-      // 2. If .m3u8 or direct video URL (Rumble Storage / 1a-1791 / etc.), try extracting a frame
       if (!result && (streamUrl.includes('.m3u8') || /\.(mp4|webm)(\?|$)/i.test(streamUrl))) {
         result = await captureHlsFrame(streamUrl);
       }
@@ -1540,7 +1535,7 @@
               enqueueImg(entry.target);
             }
           });
-        }, { rootMargin: '200px 0px' });
+        }, { rootMargin: '180px 0px' });
 
         imgs.forEach(img => thumbObserver.observe(img));
       } else {
@@ -1610,14 +1605,10 @@
       if (!str) return 0;
 
       let m = str.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
-      if (m) {
-        return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
-      }
+      if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
 
       m = str.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
-      if (m) {
-        return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])).getTime();
-      }
+      if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])).getTime();
 
       const upper = str.toUpperCase();
       let foundMonth = null;
@@ -1886,11 +1877,19 @@
       localStorage.setItem('active_user', JSON.stringify(currentUser));
     }
 
-    async function loadUserSubscriptionPlan() {
+    // Synchronous instant read from localStorage so UI renders immediately (0ms)
+    function loadUserFromLocalInstant() {
       try {
         const stored = localStorage.getItem('active_user') || localStorage.getItem('user') || localStorage.getItem('UARM');
         currentUser = stored ? JSON.parse(stored) : null;
       } catch (e) { currentUser = null; }
+
+      try {
+        const cachedStudios = JSON.parse(localStorage.getItem('cached_authorized_studios') || '[]');
+        if (Array.isArray(cachedStudios)) {
+          cachedStudios.forEach(s => userAuthorizedStudios.add(String(s).trim().toLowerCase()));
+        }
+      } catch (e) {}
 
       if (!currentUser) return;
 
@@ -1902,6 +1901,10 @@
       } else {
         userWatchlist = Array.isArray(currentUser.Watchlist) ? [...currentUser.Watchlist] : [];
       }
+    }
+
+    async function loadUserSubscriptionPlan() {
+      if (!currentUser) return;
 
       try {
         let uData = null;
@@ -1940,6 +1943,7 @@
         }
 
         const userPlanIds = Array.isArray(currentUser.Plans) ? currentUser.Plans : (currentUser.Plan ? [currentUser.Plan] : []);
+        const freshStudios = new Set();
 
         const planPromises = userPlanIds.map(async (planId) => {
           if (!planId) return;
@@ -1951,12 +1955,26 @@
             if (pSnap.exists()) {
               const pData = pSnap.data();
               const studios = Array.isArray(pData.Studio) ? pData.Studio : (pData.Studios || []);
-              studios.forEach(s => userAuthorizedStudios.add(String(s).trim().toLowerCase()));
+              studios.forEach(s => freshStudios.add(String(s).trim().toLowerCase()));
             }
           } catch (err) {}
         });
 
         await Promise.all(planPromises);
+
+        if (userPlanIds.length > 0) {
+          userAuthorizedStudios = freshStudios;
+          localStorage.setItem('cached_authorized_studios', JSON.stringify([...freshStudios]));
+        }
+
+        if (currentItem) {
+          const newAccess = checkContentAccess(currentItem);
+          if (newAccess !== hasAccess) {
+            hasAccess = newAccess;
+            renderCTAButtons();
+          }
+          updateWatchlistButtonState();
+        }
       } catch (err) {}
     }
 
@@ -2056,6 +2074,10 @@
       if (primaryBanner) bannerImg.src = primaryBanner;
       else if (fallbackPoster) bannerImg.src = fallbackPoster;
       else bannerImg.classList.add('loaded');
+
+      if (bannerImg.complete && bannerImg.naturalWidth > 0) {
+        bannerImg.classList.add('loaded');
+      }
 
       const logoImg = document.getElementById('contentLogo');
       const titleFallback = document.getElementById('contentTitle');
@@ -2346,6 +2368,37 @@
         : '<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>';
     };
 
+    function buildEpisodeCardHtml({ ep, href, subtext, defaultTitle, showFallbackThumb }) {
+      const epBanner = getEpisodeOwnBanner(ep); // Priority 1: Banner from episode object
+      const streamUrl = epBanner ? '' : getEpisodeStreamUrl(ep); // Only use Rumble when Banner is missing
+      const cachedRumble = streamUrl ? rumbleThumbCache.get(streamUrl) : null;
+      const initialThumb = epBanner || cachedRumble || showFallbackThumb;
+      const needsRumble = !epBanner && streamUrl && !cachedRumble;
+
+      return `
+        <div class="ep-card">
+          <a class="ep-main-link" href="${href}">
+            <div class="ep-thumb-wrap">
+              <img
+                src="${initialThumb}"
+                ${needsRumble ? `data-stream="${escapeHtml(streamUrl)}"` : ''}
+                alt="${escapeHtml(ep.Name || defaultTitle)}"
+                loading="lazy"
+                decoding="async"
+                onload="this.parentElement.classList.add('thumb-ready')"
+                onerror="this.parentElement.classList.add('thumb-ready'); if('${showFallbackThumb}' && this.src!=='${showFallbackThumb}') this.src='${showFallbackThumb}';"
+              >
+              <div class="ep-play-icon">${ROUNDED_PLAY_SVG}</div>
+            </div>
+            <div class="ep-info">
+              <div class="ep-name">${escapeHtml(ep.Name || ep.Title || defaultTitle)}</div>
+              <div class="ep-subtext">${escapeHtml(subtext)}</div>
+            </div>
+          </a>
+        </div>
+      `;
+    }
+
     function renderEpisodesSection() {
       const epWrap = document.getElementById('episodesSection');
       const yearPickerBtn = document.getElementById('yearPickerBtn');
@@ -2393,30 +2446,19 @@
         const slice = epList.slice(0, limit);
 
         listEl.innerHTML = slice.map((ep, idx) => {
-          const streamUrl = getEpisodeStreamUrl(ep);
-          const cachedRumble = streamUrl ? rumbleThumbCache.get(streamUrl) : null;
-          const firestoreThumb = getEpisodeFirestoreThumb(ep, showFallbackThumb);
-          const initialThumb = cachedRumble || firestoreThumb;
           const epDate = ep.Release_Date || ep.Release_date || ep["Release Date"] || `${MONTH_LABELS[selectedMonthIdx]} ${selectedYear}`;
           const epSeasonParam = ep._seasonKey ? `&season=${encodeURIComponent(ep._seasonKey)}` : '';
           const epMonthParam = ep._monthKey ? `&month=${encodeURIComponent(ep._monthKey)}` : '';
           const epNum = (ep._epIndex ?? idx) + 1;
           const seasonPrefix = ep._seasonKey ? `S${ep._seasonKey.replace(/\D/g, '') || '1'} E${epNum} • ` : '';
 
-          return `
-            <div class="ep-card">
-              <a class="ep-main-link" href="1.html?watch=${currentItem.id}${epSeasonParam}${epMonthParam}&ep=${epNum}">
-                <div class="ep-thumb-wrap">
-                  <img src="${initialThumb}" ${streamUrl && !cachedRumble ? `data-stream="${escapeHtml(streamUrl)}"` : ''} alt="${escapeHtml(ep.Name || '')}" loading="lazy" onerror="if(this.src!=='${showFallbackThumb}') this.src='${showFallbackThumb}';">
-                  <div class="ep-play-icon">${ROUNDED_PLAY_SVG}</div>
-                </div>
-                <div class="ep-info">
-                  <div class="ep-name">${escapeHtml(ep.Name || ep.Title || `Episode ${epNum}`)}</div>
-                  <div class="ep-subtext">${escapeHtml(seasonPrefix + epDate)}${ep.Duration ? ` • ${escapeHtml(ep.Duration)}` : ''}</div>
-                </div>
-              </a>
-            </div>
-          `;
+          return buildEpisodeCardHtml({
+            ep,
+            href: `1.html?watch=${currentItem.id}${epSeasonParam}${epMonthParam}&ep=${epNum}`,
+            subtext: `${seasonPrefix}${epDate}${ep.Duration ? ` • ${ep.Duration}` : ''}`,
+            defaultTitle: `Episode ${epNum}`,
+            showFallbackThumb
+          });
         }).join('');
 
         observeEpisodeRumbleThumbs(listEl);
@@ -2434,7 +2476,7 @@
         return;
       }
 
-      // Standard Seasons mode (non-date shows keep standard ascending E1, E2, E3... order)
+      // Standard Seasons mode
       yearPickerBtn.style.display = 'none';
       monthTabsRow.style.display = 'none';
       seasonTabsRow.style.display = 'flex';
@@ -2458,27 +2500,15 @@
       const limit = showAllEpisodes ? epList.length : 6;
       const slice = epList.slice(0, limit);
 
-      listEl.innerHTML = slice.map((ep, idx) => {
-        const streamUrl = getEpisodeStreamUrl(ep);
-        const cachedRumble = streamUrl ? rumbleThumbCache.get(streamUrl) : null;
-        const firestoreThumb = getEpisodeFirestoreThumb(ep, showFallbackThumb);
-        const initialThumb = cachedRumble || firestoreThumb;
-
-        return `
-          <div class="ep-card">
-            <a class="ep-main-link" href="1.html?watch=${currentItem.id}&season=${encodeURIComponent(currentSeasonKey)}&ep=${idx + 1}">
-              <div class="ep-thumb-wrap">
-                <img src="${initialThumb}" ${streamUrl && !cachedRumble ? `data-stream="${escapeHtml(streamUrl)}"` : ''} alt="${escapeHtml(ep.Name || '')}" loading="lazy" onerror="if(this.src!=='${showFallbackThumb}') this.src='${showFallbackThumb}';">
-                <div class="ep-play-icon">${ROUNDED_PLAY_SVG}</div>
-              </div>
-              <div class="ep-info">
-                <div class="ep-name">${escapeHtml(ep.Name || `Episode ${idx + 1}`)}</div>
-                <div class="ep-subtext">S${seasonNum} E${idx + 1}${ep.Duration ? ` • ${escapeHtml(ep.Duration)}` : ''}</div>
-              </div>
-            </a>
-          </div>
-        `;
-      }).join('');
+      listEl.innerHTML = slice.map((ep, idx) =>
+        buildEpisodeCardHtml({
+          ep,
+          href: `1.html?watch=${currentItem.id}&season=${encodeURIComponent(currentSeasonKey)}&ep=${idx + 1}`,
+          subtext: `S${seasonNum} E${idx + 1}${ep.Duration ? ` • ${ep.Duration}` : ''}`,
+          defaultTitle: `Episode ${idx + 1}`,
+          showFallbackThumb
+        })
+      ).join('');
 
       observeEpisodeRumbleThumbs(listEl);
 
@@ -2681,11 +2711,14 @@
     }
 
     async function start() {
-      const [, item] = await Promise.all([
-        loadUserSubscriptionPlan(),
-        fetchContentData(contentId)
-      ]);
+      // 1. Synchronous instant local user check (0ms)
+      loadUserFromLocalInstant();
 
+      // 2. Start userDb sync in background WITHOUT blocking content rendering
+      loadUserSubscriptionPlan();
+
+      // 3. Render immediately as soon as content document arrives
+      const item = await fetchContentData(contentId);
       if (!item) return;
 
       hasAccess = checkContentAccess(currentItem);
