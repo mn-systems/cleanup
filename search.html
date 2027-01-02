@@ -194,7 +194,7 @@
       border-color: #5c6479;
     }
 
-    /* FILTERS BAR (Age_Rating, Rating, Language, Release_Date, Studio) */
+    /* FILTERS BAR */
     .filters-section {
       margin-bottom: 16px;
     }
@@ -347,7 +347,30 @@
       opacity: 0.85;
     }
 
-    /* MORE LIKE THIS (FIXED 2:3 VERTICAL POSTERS IN HORIZONTAL SCROLL) */
+    /* EPISODES SECTION */
+    .episodes-wrapper {
+      display: none;
+      margin-bottom: 24px;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .ep-badge {
+      position: absolute;
+      left: 6px;
+      bottom: 6px;
+      background: rgba(15, 16, 20, 0.82);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* MORE LIKE THIS (HORIZONTAL SCROLL OF VERTICAL POSTERS) */
     .more-like-wrapper {
       display: none;
       margin-bottom: 24px;
@@ -412,7 +435,7 @@
       text-overflow: ellipsis;
     }
 
-    /* 16:9 GRID (FIXED 16:9 POSTER CONTAINERS) */
+    /* 16:9 GRID (EPISODES, MORE RESULTS & BROWSE) */
     .results-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -434,6 +457,7 @@
     }
 
     .poster-wrap {
+      position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       border-radius: 8px;
@@ -510,7 +534,7 @@
       <svg class="search-icon" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
       </svg>
-      <input type="text" id="searchInput" class="search-input" placeholder="Search for movies, shows..." autocomplete="off" />
+      <input type="text" id="searchInput" class="search-input" placeholder="Search for movies, shows, episodes..." autocomplete="off" />
       <button id="clearBtn" class="clear-btn">&#x2715;</button>
     </div>
 
@@ -588,6 +612,12 @@
       </a>
     </div>
 
+    <!-- Matching Episodes -->
+    <div id="episodesWrapper" class="episodes-wrapper">
+      <div class="section-title" id="episodesTitle">Episodes</div>
+      <div id="episodesGrid" class="results-grid"></div>
+    </div>
+
     <!-- More Like This (Similar Genres, Name & Language) -->
     <div id="moreLikeWrapper" class="more-like-wrapper">
       <div class="section-title">More Like This</div>
@@ -599,7 +629,7 @@
 
     <!-- Results Grid (16:9 Landscape) -->
     <div id="resultsGrid" class="results-grid"></div>
-    <div id="noResults" class="no-results">No movies or shows found matching your search or filters.</div>
+    <div id="noResults" class="no-results">No movies, shows, or episodes found matching your search.</div>
 
   </div>
 
@@ -622,6 +652,7 @@
     const db = getFirestore(app);
 
     let allItems = [];
+    let allEpisodes = [];
     let debounceTimer = null;
     const STORAGE_KEY = "recent_searches_hotstar";
     const FALLBACK_POSTER = "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=640&q=60";
@@ -636,6 +667,9 @@
     const topMeta = document.getElementById("topMeta");
     const topBadge = document.getElementById("topBadge");
     const topPlayBtn = document.getElementById("topPlayBtn");
+    const episodesWrapper = document.getElementById("episodesWrapper");
+    const episodesTitle = document.getElementById("episodesTitle");
+    const episodesGrid = document.getElementById("episodesGrid");
     const moreLikeWrapper = document.getElementById("moreLikeWrapper");
     const moreLikeScroll = document.getElementById("moreLikeScroll");
     const gridTitle = document.getElementById("gridTitle");
@@ -715,16 +749,124 @@
         }
       }
       const match = String(val).match(/\b(19|20)\d{2}\b/);
-      return match ? match[0] : String(val).trim();
+      return match ? match[0] : "";
     }
 
-    function populateFilterOptions(items) {
+    function formatReleaseDateText(val) {
+      if (!val) return "";
+      if (typeof val === "object") {
+        if (typeof val.toDate === "function") {
+          return val.toDate().toLocaleDateString();
+        }
+        if (typeof val.seconds === "number") {
+          return new Date(val.seconds * 1000).toLocaleDateString();
+        }
+      }
+      return String(val).trim();
+    }
+
+    function isPlainObject(val) {
+      return val && typeof val === "object" && !Array.isArray(val) && typeof val.toDate !== "function";
+    }
+
+    // EXTRACT EPISODES FROM FIRESTORE TV SHOW DOCUMENTS (handles root numeric maps like 15, 16, 25, Episodes arrays/maps, Seasons, etc.)
+    function extractEpisodesFromShow(showItem, rawData) {
+      const episodes = [];
+      const skipKeys = new Set(["Poster", "Banner", "Tags", "Genres", "Language", "Studio"]);
+
+      function visit(node, keyName, pathHint) {
+        if (!node || typeof node !== "object") return;
+
+        if (Array.isArray(node)) {
+          node.forEach((child, idx) => {
+            visit(child, String(idx + 1), pathHint);
+          });
+          return;
+        }
+
+        if (!isPlainObject(node)) return;
+
+        const hasEpisodeIdentity = Boolean(node.Name || node.Title);
+        const hasEpisodeFields = ("Stream" in node) || ("Release_Date" in node) || ("Episode" in node) || ("Ep" in node);
+        const isNumericKey = /^\d+$/.test(keyName) || /^ep\s*\d+/i.test(keyName);
+
+        if (hasEpisodeIdentity && (hasEpisodeFields || isNumericKey || pathHint === "episodes")) {
+          const epNum = node.Episode || node.Ep || node.Number || (isNumericKey ? keyName : "");
+          const epName = String(node.Name || node.Title || `Episode ${epNum || ""}`).trim();
+          const epReleaseRaw = node.Release_Date || rawData.Release_Date || "";
+          const epReleaseYear = extractReleaseYear(epReleaseRaw) || showItem._releaseYear;
+          const epReleaseLabel = formatReleaseDateText(epReleaseRaw);
+
+          const epPosterH = node["Poster.h"] || (node.Poster && node.Poster.h) || node.Thumbnail || node.Image || getHorizontalPoster(rawData);
+          const epPosterV = node["Poster.v"] || (node.Poster && node.Poster.v) || node.Thumbnail || node.Image || getVerticalPoster(rawData);
+
+          const epSearchIndex = [
+            showItem.id,
+            showItem._name,
+            epName,
+            epNum ? `episode ${epNum} ep ${epNum} e${epNum}` : "episode",
+            safeString(epReleaseLabel),
+            safeString(epReleaseYear),
+            safeString(rawData.Genres),
+            safeString(rawData.Language),
+            safeString(rawData.Studio),
+            safeString(rawData.Age_Rating),
+            safeString(node.Description || node.Discription || rawData.Discription || rawData.Description)
+          ].join(" ");
+
+          episodes.push({
+            id: showItem.id,
+            _showId: showItem.id,
+            _showName: showItem._name,
+            _collection: showItem._collection,
+            _isEpisode: true,
+            _episodeKey: keyName,
+            _episodeNumber: epNum ? String(epNum) : "",
+            _name: epName,
+            _stream: node.Stream || "",
+            _releaseDateLabel: epReleaseLabel,
+            _releaseYear: epReleaseYear,
+            _posterH: epPosterH,
+            _posterV: epPosterV,
+            _genres: showItem._genres,
+            _languages: showItem._languages,
+            _studios: showItem._studios,
+            _ageRating: showItem._ageRating,
+            _ratingNum: showItem._ratingNum,
+            _nameWords: tokenizeWords(epName),
+            Genres: rawData.Genres,
+            Language: rawData.Language,
+            Studio: rawData.Studio,
+            Age_Rating: rawData.Age_Rating,
+            Rating: rawData.Rating,
+            _searchIndex: epSearchIndex
+          });
+          return;
+        }
+
+        Object.entries(node).forEach(([childKey, childVal]) => {
+          if (skipKeys.has(childKey)) return;
+          const nextHint = /episode/i.test(childKey) ? "episodes" : pathHint;
+          visit(childVal, childKey, nextHint);
+        });
+      }
+
+      Object.entries(rawData).forEach(([key, val]) => {
+        if (skipKeys.has(key)) return;
+        const hint = /episode/i.test(key) ? "episodes" : "";
+        visit(val, key, hint);
+      });
+
+      return episodes;
+    }
+
+    function populateFilterOptions(items, episodes) {
       const ageMap = new Map();
       const langMap = new Map();
       const yearSet = new Set();
       const studioMap = new Map();
 
-      items.forEach(item => {
+      [...items, ...episodes].forEach(item => {
         if (item.Age_Rating) {
           const raw = String(item.Age_Rating).trim();
           if (raw) ageMap.set(raw.toLowerCase(), raw);
@@ -808,6 +950,8 @@
         );
 
         allItems = [];
+        allEpisodes = [];
+
         snapshots.forEach(({ colName, snap }) => {
           if (!snap) return;
           snap.forEach((docSnap) => {
@@ -828,9 +972,10 @@
               safeString(colName)
             ].join(" ");
 
-            allItems.push({
+            const showItem = {
               id: docSnap.id,
               _collection: colName,
+              _isEpisode: false,
               _name: String(itemName),
               _genres: tokenizeList(data.Genres),
               _languages: tokenizeList(data.Language),
@@ -841,11 +986,19 @@
               _nameWords: tokenizeWords(itemName),
               ...data,
               _searchIndex: searchableIndex
-            });
+            };
+
+            allItems.push(showItem);
+
+            // Extract nested episodes from document
+            const extractedEps = extractEpisodesFromShow(showItem, data);
+            if (extractedEps.length > 0) {
+              allEpisodes.push(...extractedEps);
+            }
           });
         });
 
-        populateFilterOptions(allItems);
+        populateFilterOptions(allItems, allEpisodes);
         applySearchAndFilters();
       } catch (error) {
         console.error("Firestore Read Error:", error);
@@ -854,6 +1007,7 @@
     }
 
     function getVerticalPoster(item) {
+      if (item._isEpisode && item._posterV) return item._posterV;
       if (item["Poster.v"]) return item["Poster.v"];
       if (item.Poster && item.Poster.v) return item.Poster.v;
       if (item["Poster.h"]) return item["Poster.h"];
@@ -863,6 +1017,7 @@
     }
 
     function getHorizontalPoster(item) {
+      if (item._isEpisode && item._posterH) return item._posterH;
       if (item["Poster.h"]) return item["Poster.h"];
       if (item.Poster && item.Poster.h) return item.Poster.h;
       if (item.Banner) return item.Banner;
@@ -877,9 +1032,15 @@
       return String(val);
     }
 
-    function navigateToPreview(itemId) {
-      if (!itemId) return;
-      window.location.href = `preview.html?watch=${encodeURIComponent(itemId)}`;
+    function navigateToPreview(item) {
+      if (!item || !item.id) return;
+      if (item._isEpisode) {
+        const targetShowId = item._showId || item.id;
+        const epParam = item._episodeKey ? `&ep=${encodeURIComponent(item._episodeKey)}` : "";
+        window.location.href = `preview.html?watch=${encodeURIComponent(targetShowId)}${epParam}`;
+      } else {
+        window.location.href = `preview.html?watch=${encodeURIComponent(item.id)}`;
+      }
     }
 
     function getActiveFilters() {
@@ -925,7 +1086,8 @@
     }
 
     function getMoreLikeThisItems(topItem, filters) {
-      const topKey = `${topItem._collection}::${topItem.id}`;
+      const topShowId = topItem._isEpisode ? topItem._showId : topItem.id;
+      const topKey = `${topItem._collection}::${topShowId}`;
 
       const scored = allItems
         .filter(item => `${item._collection}::${item.id}` !== topKey)
@@ -955,12 +1117,12 @@
       return scored;
     }
 
-    function getMoreResultsItems(topItem, remainingMatches, filters) {
-      const topKey = `${topItem._collection}::${topItem.id}`;
-      const seenKeys = new Set([topKey]);
+    function getMoreResultsItems(topItem, remainingShowsAndMovies, filters) {
+      const topKey = topItem._isEpisode ? "" : `${topItem._collection}::${topItem.id}`;
+      const seenKeys = new Set(topKey ? [topKey] : []);
       const combined = [];
 
-      remainingMatches.forEach(item => {
+      remainingShowsAndMovies.forEach(item => {
         const key = `${item._collection}::${item.id}`;
         if (!seenKeys.has(key)) {
           seenKeys.add(key);
@@ -988,48 +1150,129 @@
       return combined;
     }
 
-    function renderResults(items, isSearchQuery = false, filters = {}) {
+    function renderEpisodesSection(matchedEpisodes) {
+      episodesGrid.innerHTML = "";
+      if (!matchedEpisodes || matchedEpisodes.length === 0) {
+        episodesWrapper.style.display = "none";
+        return;
+      }
+
+      episodesWrapper.style.display = "block";
+      episodesTitle.textContent = `Episodes (${matchedEpisodes.length})`;
+
+      matchedEpisodes.forEach(ep => {
+        const card = document.createElement("div");
+        card.className = "movie-card";
+
+        const posterUrl = getHorizontalPoster(ep);
+        const epBadgeLabel = ep._episodeNumber ? `Ep ${ep._episodeNumber}` : "Episode";
+        const metaText = [ep._showName, ep._releaseDateLabel || ep._releaseYear]
+          .filter(Boolean)
+          .join(" • ");
+
+        card.innerHTML = `
+          <div class="poster-wrap">
+            <img class="poster-img" src="${posterUrl}" alt="" loading="lazy" />
+            <span class="ep-badge">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <span class="ep-badge-text"></span>
+            </span>
+          </div>
+          <div class="movie-details">
+            <div class="movie-title"></div>
+            <div class="movie-meta"></div>
+          </div>
+        `;
+
+        card.querySelector(".ep-badge-text").textContent = epBadgeLabel;
+        card.querySelector(".movie-title").textContent = ep._name;
+        card.querySelector(".movie-meta").textContent = metaText;
+
+        const imgEl = card.querySelector(".poster-img");
+        imgEl.onerror = () => { imgEl.src = FALLBACK_POSTER; };
+
+        card.addEventListener("click", () => navigateToPreview(ep));
+        episodesGrid.appendChild(card);
+      });
+    }
+
+    function renderResults(matchedItems, matchedEpisodes, isSearchQuery = false, filters = {}) {
       resultsGrid.innerHTML = "";
       moreLikeScroll.innerHTML = "";
 
-      if (!items || items.length === 0) {
+      const hasAnyMatch = (matchedItems && matchedItems.length > 0) || (matchedEpisodes && matchedEpisodes.length > 0);
+      if (!hasAnyMatch) {
         noResults.style.display = "block";
         topResult.style.display = "none";
+        episodesWrapper.style.display = "none";
         moreLikeWrapper.style.display = "none";
         gridTitle.style.display = "none";
         return;
       }
 
       noResults.style.display = "none";
-      let gridItems = items;
+      let gridItems = matchedItems;
 
-      if (isSearchQuery && items.length > 0) {
-        const topItem = items[0];
-        topResult.style.display = "block";
+      if (isSearchQuery) {
+        // Choose top match: best-ranked show/movie or best-ranked episode if episode scored higher
+        const topShowOrMovie = matchedItems[0] || null;
+        const topEp = matchedEpisodes[0] || null;
 
-        topPoster.src = getVerticalPoster(topItem);
-        topPoster.onerror = () => { topPoster.src = FALLBACK_POSTER; };
-        topTitle.textContent = topItem._name || "Untitled";
+        let topItem = topShowOrMovie;
+        let remainingShows = matchedItems.slice(1);
+        let episodesToShow = matchedEpisodes;
 
-        const metaArr = [];
-        if (topItem.Rating) metaArr.push(`★ ${topItem.Rating}`);
-        if (topItem._releaseYear) metaArr.push(topItem._releaseYear);
-        if (topItem.Age_Rating) metaArr.push(topItem.Age_Rating);
-        if (topItem.Studio) metaArr.push(formatDisplayList(topItem.Studio));
-        if (topItem.Language) metaArr.push(formatDisplayList(topItem.Language));
-        topMeta.textContent = metaArr.join(" • ") || topItem._collection;
+        if (!topShowOrMovie || (topEp && topEp._rank > topShowOrMovie._rank)) {
+          topItem = topEp;
+          remainingShows = matchedItems;
+          episodesToShow = matchedEpisodes.slice(1);
+        }
 
-        const genreText = formatDisplayList(topItem.Genres);
-        topBadge.textContent = genreText || topItem._collection;
+        // 1. TOP EXACT MATCH IN VERTICAL
+        if (topItem) {
+          topResult.style.display = "block";
+          topPoster.src = getVerticalPoster(topItem);
+          topPoster.onerror = () => { topPoster.src = FALLBACK_POSTER; };
 
-        topPlayBtn.onclick = (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          navigateToPreview(topItem.id);
-        };
-        topResult.onclick = () => navigateToPreview(topItem.id);
+          if (topItem._isEpisode) {
+            const epPrefix = topItem._episodeNumber ? `Ep ${topItem._episodeNumber}: ` : "";
+            topTitle.textContent = `${epPrefix}${topItem._name}`;
+            const metaArr = [
+              topItem._showName,
+              topItem._releaseDateLabel || topItem._releaseYear,
+              formatDisplayList(topItem.Language)
+            ].filter(Boolean);
+            topMeta.textContent = metaArr.join(" • ");
+            topBadge.textContent = formatDisplayList(topItem.Genres) || "Episode";
+          } else {
+            topTitle.textContent = topItem._name || "Untitled";
+            const metaArr = [];
+            if (topItem.Rating) metaArr.push(`★ ${topItem.Rating}`);
+            if (topItem._releaseYear) metaArr.push(topItem._releaseYear);
+            if (topItem.Age_Rating) metaArr.push(topItem.Age_Rating);
+            if (topItem.Studio) metaArr.push(formatDisplayList(topItem.Studio));
+            if (topItem.Language) metaArr.push(formatDisplayList(topItem.Language));
+            topMeta.textContent = metaArr.join(" • ") || topItem._collection;
+            topBadge.textContent = formatDisplayList(topItem.Genres) || topItem._collection;
+          }
 
-        const moreLikeItems = getMoreLikeThisItems(topItem, filters);
+          topPlayBtn.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            navigateToPreview(topItem);
+          };
+          topResult.onclick = () => navigateToPreview(topItem);
+        } else {
+          topResult.style.display = "none";
+        }
+
+        // 2. MATCHING EPISODES SECTION
+        renderEpisodesSection(episodesToShow);
+
+        // 3. MORE LIKE THIS (Vertical Posters: Similar Genres, Name & Language)
+        const moreLikeItems = topItem ? getMoreLikeThisItems(topItem, filters) : [];
         if (moreLikeItems.length > 0) {
           moreLikeWrapper.style.display = "block";
           moreLikeItems.forEach((mltItem) => {
@@ -1053,22 +1296,24 @@
             const imgEl = card.querySelector(".mlt-poster");
             imgEl.onerror = () => { imgEl.src = FALLBACK_POSTER; };
 
-            card.addEventListener("click", () => navigateToPreview(mltItem.id));
+            card.addEventListener("click", () => navigateToPreview(mltItem));
             moreLikeScroll.appendChild(card);
           });
         } else {
           moreLikeWrapper.style.display = "none";
         }
 
-        gridItems = getMoreResultsItems(topItem, items.slice(1), filters);
+        // 4. MORE RESULTS (16:9 Grid: Remaining Matches + Genre Results)
+        gridItems = topItem ? getMoreResultsItems(topItem, remainingShows, filters) : remainingShows;
         gridTitle.style.display = gridItems.length > 0 ? "block" : "none";
         gridTitle.textContent = "More Results";
       } else {
         topResult.style.display = "none";
+        episodesWrapper.style.display = "none";
         moreLikeWrapper.style.display = "none";
         gridTitle.style.display = hasActiveFilters(filters) ? "block" : "none";
         if (hasActiveFilters(filters)) {
-          gridTitle.textContent = `Filtered Results (${items.length})`;
+          gridTitle.textContent = `Filtered Results (${matchedItems.length})`;
         }
       }
 
@@ -1104,9 +1349,35 @@
         const imgEl = card.querySelector(".poster-img");
         imgEl.onerror = () => { imgEl.src = FALLBACK_POSTER; };
 
-        card.addEventListener("click", () => navigateToPreview(item.id));
+        card.addEventListener("click", () => navigateToPreview(item));
         resultsGrid.appendChild(card);
       });
+    }
+
+    function scoreItemMatch(item, q, terms) {
+      const nameLower = item._name.toLowerCase();
+      let rank = 0;
+
+      if (nameLower === q) rank += 1000;
+      else if (nameLower.startsWith(q)) rank += 500;
+      else if (nameLower.includes(q)) rank += 250;
+      else if (terms.every(t => nameLower.includes(t))) rank += 150;
+
+      if (!item._isEpisode) {
+        if (item._genres.some(g => g.includes(q))) rank += 40;
+        if (item._languages.some(l => l.includes(q))) rank += 20;
+        // Slight priority for main show/movie when tied on exact title
+        rank += 10;
+      } else {
+        if (item._episodeNumber && (`ep ${item._episodeNumber}` === q || `episode ${item._episodeNumber}` === q || item._episodeNumber === q)) {
+          rank += 600;
+        }
+        if (item._showName.toLowerCase().includes(q)) {
+          rank += 100;
+        }
+      }
+
+      return rank;
     }
 
     function applySearchAndFilters() {
@@ -1114,37 +1385,34 @@
       const filters = getActiveFilters();
       updateFilterUIState();
 
-      const filteredPool = allItems.filter(item => matchesFilters(item, filters));
+      const filteredItems = allItems.filter(item => matchesFilters(item, filters));
 
       if (!q) {
         clearBtn.style.display = "none";
-        renderResults(filteredPool, false, filters);
+        renderResults(filteredItems, [], false, filters);
         return;
       }
 
       clearBtn.style.display = "block";
       const terms = q.split(/\s+/).filter(t => t.length > 0);
 
-      const matched = filteredPool
+      const matchedItems = filteredItems
         .filter(item => terms.every(term => item._searchIndex.includes(term)))
-        .map(item => {
-          const nameLower = item._name.toLowerCase();
-          let rank = 0;
+        .map(item => ({ ...item, _rank: scoreItemMatch(item, q, terms) }))
+        .sort((a, b) => b._rank - a._rank);
 
-          if (nameLower === q) rank += 1000;
-          else if (nameLower.startsWith(q)) rank += 500;
-          else if (nameLower.includes(q)) rank += 250;
-          else if (terms.every(t => nameLower.includes(t))) rank += 150;
+      const matchedEpisodes = allEpisodes
+        .filter(ep => matchesFilters(ep, filters))
+        .filter(ep => terms.every(term => ep._searchIndex.includes(term)))
+        .map(ep => ({ ...ep, _rank: scoreItemMatch(ep, q, terms) }))
+        .sort((a, b) => {
+          if (b._rank !== a._rank) return b._rank - a._rank;
+          const numA = parseInt(a._episodeNumber, 10) || 0;
+          const numB = parseInt(b._episodeNumber, 10) || 0;
+          return numB - numA;
+        });
 
-          if (item._genres.some(g => g.includes(q))) rank += 40;
-          if (item._languages.some(l => l.includes(q))) rank += 20;
-
-          return { item, rank };
-        })
-        .sort((a, b) => b.rank - a.rank)
-        .map(entry => entry.item);
-
-      renderResults(matched, true, filters);
+      renderResults(matchedItems, matchedEpisodes, true, filters);
     }
 
     searchInput.addEventListener("input", () => {
